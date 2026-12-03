@@ -186,11 +186,17 @@
       }
     }
 
-    /* Bottom-only fade so transparent studio PNG cutouts sit seamlessly on any surface */
+    /* Bottom + subtle side-edge feather so wide sleeve cutouts blend seamlessly without hard frame lines */
     .portrait-mask,
     .portrait-bottom-fade {
-      -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 84%, transparent 100%);
-      mask-image: linear-gradient(to bottom, #000 0%, #000 84%, transparent 100%);
+      -webkit-mask-image:
+        linear-gradient(to bottom, #000 0%, #000 84%, transparent 100%),
+        linear-gradient(to right, transparent 0%, #000 4%, #000 96%, transparent 100%);
+      -webkit-mask-composite: source-in;
+      mask-image:
+        linear-gradient(to bottom, #000 0%, #000 84%, transparent 100%),
+        linear-gradient(to right, transparent 0%, #000 4%, #000 96%, transparent 100%);
+      mask-composite: intersect;
     }
 
     /* Apple-inspired fluid scroll reveal with optional stagger delay */
@@ -531,7 +537,7 @@
         </div>
       </div>
       <button id="hero-rotate-btn" type="button"
-        class="inline-flex items-center gap-1 px-2.5 h-9 rounded-[11px] bg-white/[0.08] border border-white/15 hover:bg-white/15 hover:border-stylo-cream/40 text-[11px] font-semibold uppercase tracking-wider text-stylo-bone transition-colors shrink-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-stylo-cream"
+        class="hidden items-center gap-1 px-2.5 h-9 rounded-[11px] bg-white/[0.08] border border-white/15 hover:bg-white/15 hover:border-stylo-cream/40 text-[11px] font-semibold uppercase tracking-wider text-stylo-bone transition-colors shrink-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-stylo-cream"
         aria-label="Rotate hero model between front and back view">
         <span aria-hidden="true">&#8635;</span>
         <span id="hero-rotate-label">Back</span>
@@ -1198,7 +1204,7 @@
             teeDetail: 'Bone Cream 320 GSM + Crimson Piping',
             capDetail: 'Crimson 280 GSM + Cream Stitch',
             image: './assets/hero-capsule.png',
-            backImage: './assets/hero-capsule-back.png'
+            backImage: null
           },
           'obsidian-cream': {
             key: 'obsidian-cream',
@@ -2042,10 +2048,16 @@
         });
 
         function toggleHeroView(forceView) {
-          heroView = forceView ? (forceView === 'back' ? 'back' : 'front') : (heroView === 'front' ? 'back' : 'front');
           var heroImg = document.getElementById('hero-portrait');
           var heroLbl = document.getElementById('hero-rotate-label');
           var bone = COLORWAYS['bone-crimson'];
+          if (!bone || !bone.backImage) {
+            heroView = 'front';
+            if (heroImg && bone) heroImg.src = bone.image;
+            if (heroLbl) heroLbl.textContent = 'Back';
+            return heroView;
+          }
+          heroView = forceView ? (forceView === 'back' ? 'back' : 'front') : (heroView === 'front' ? 'back' : 'front');
           if (heroImg && bone) {
             heroImg.src = heroView === 'back' ? bone.backImage : bone.image;
             heroImg.alt = heroView === 'back'
