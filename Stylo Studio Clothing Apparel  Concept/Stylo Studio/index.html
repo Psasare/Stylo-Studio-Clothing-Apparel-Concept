@@ -679,10 +679,9 @@
           <!-- Right: Price + Size Selector + Swatches + Bottom-Right Next Colorway Preview (z-30) -->
           <div class="relative z-30 order-3 lg:col-span-3 flex flex-col items-start lg:items-end justify-between h-full gap-8 lg:gap-10">
             <div class="w-full flex flex-col items-start lg:items-end">
-              <div class="flex flex-wrap items-center gap-2.5 lg:justify-end">
+              <div class="flex items-baseline gap-3">
                 <p id="orbit-price" class="text-3xl sm:text-4xl xl:text-[42px] font-extrabold tracking-tight text-stylo-bone">GHC200</p>
                 <p id="orbit-compare-price" class="hidden text-lg font-semibold text-stylo-muted line-through">GHC320</p>
-                <span id="orbit-stock-badge" class="px-2.5 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-400/30 text-[10px] font-semibold uppercase tracking-wider text-emerald-200">In Stock</span>
               </div>
 
               <div id="orbit-size-wrap" class="mt-6 w-full lg:max-w-[280px]">
@@ -711,32 +710,6 @@
                 <button type="button" data-orbit-swatch="obsidian-cream" aria-label="Orbit Obsidian / Cream" class="w-7 h-7 rounded-full border border-white/30 opacity-80 hover:opacity-100" style="background:#161618"></button>
                 <button type="button" data-orbit-swatch="wine-bone" aria-label="Orbit Wine / Bone" class="w-7 h-7 rounded-full border border-white/30 opacity-80 hover:opacity-100" style="background:#5a0d0d"></button>
                 <button type="button" data-orbit-swatch="sand-crimson" aria-label="Orbit Sand / Crimson" class="w-7 h-7 rounded-full border border-white/30 opacity-80 hover:opacity-100" style="background:#cbbba0"></button>
-              </div>
-
-              <!-- 2-Piece Set Preferred Tee + Cap Mix Combination -->
-              <div id="orbit-mix-wrap" class="hidden mt-5 w-full lg:max-w-[280px] rounded-2xl bg-white/[0.04] border border-white/10 p-3.5 space-y-2.5">
-                <div class="flex items-center justify-between gap-2">
-                  <span class="text-[10px] font-semibold uppercase tracking-wider text-stylo-cream/85">Mix Set Colors</span>
-                  <span id="orbit-mix-label" class="text-[10px] text-stylo-muted truncate">Matched Set</span>
-                </div>
-                <div class="flex items-center justify-between gap-2">
-                  <span class="text-[11px] text-stylo-muted font-medium">Tee</span>
-                  <div class="flex items-center gap-2">
-                    <button type="button" data-orbit-mix-tee="bone-crimson" aria-label="Mix Bone Cream Tee" class="w-6 h-6 rounded-full border border-white/30" style="background:#efe2b8"></button>
-                    <button type="button" data-orbit-mix-tee="obsidian-cream" aria-label="Mix Obsidian Black Tee" class="w-6 h-6 rounded-full border border-white/30" style="background:#161618"></button>
-                    <button type="button" data-orbit-mix-tee="wine-bone" aria-label="Mix Deep Wine Tee" class="w-6 h-6 rounded-full border border-white/30" style="background:#5a0d0d"></button>
-                    <button type="button" data-orbit-mix-tee="sand-crimson" aria-label="Mix Warm Sandstone Tee" class="w-6 h-6 rounded-full border border-white/30" style="background:#cbbba0"></button>
-                  </div>
-                </div>
-                <div class="flex items-center justify-between gap-2">
-                  <span class="text-[11px] text-stylo-muted font-medium">Cap</span>
-                  <div class="flex items-center gap-2">
-                    <button type="button" data-orbit-mix-cap="bone-crimson" aria-label="Mix Crimson Cap" class="w-6 h-6 rounded-full border border-white/30" style="background:#a3181a"></button>
-                    <button type="button" data-orbit-mix-cap="obsidian-cream" aria-label="Mix Obsidian Black Cap" class="w-6 h-6 rounded-full border border-white/30" style="background:#161618"></button>
-                    <button type="button" data-orbit-mix-cap="wine-bone" aria-label="Mix Bone Cream Cap" class="w-6 h-6 rounded-full border border-white/30" style="background:#efe2b8"></button>
-                    <button type="button" data-orbit-mix-cap="sand-crimson" aria-label="Mix Warm Sandstone Cap" class="w-6 h-6 rounded-full border border-white/30" style="background:#cbbba0"></button>
-                  </div>
-                </div>
               </div>
             </div>
 
@@ -1079,29 +1052,6 @@
                   <span class="truncate">Sand / Crimson</span>
                 </button>
               </div>
-
-              <!-- Optional Mix Tee + Cap Combination inside Quick Configure Set -->
-              <div id="bag-mix-section" class="mt-3 rounded-xl bg-white/[0.03] border border-white/10 p-3 space-y-2">
-                <p class="text-[10px] font-semibold uppercase tracking-wider text-stylo-cream/85">Or Mix Tee &amp; Cap Colors</p>
-                <div class="flex items-center justify-between gap-2">
-                  <span class="text-[11px] text-stylo-muted">Tee</span>
-                  <div class="flex items-center gap-2">
-                    <button type="button" data-bag-mix-tee="bone-crimson" aria-label="Bag Mix Bone Cream Tee" class="w-5 h-5 rounded-full border border-white/30" style="background:#efe2b8"></button>
-                    <button type="button" data-bag-mix-tee="obsidian-cream" aria-label="Bag Mix Obsidian Black Tee" class="w-5 h-5 rounded-full border border-white/30" style="background:#161618"></button>
-                    <button type="button" data-bag-mix-tee="wine-bone" aria-label="Bag Mix Deep Wine Tee" class="w-5 h-5 rounded-full border border-white/30" style="background:#5a0d0d"></button>
-                    <button type="button" data-bag-mix-tee="sand-crimson" aria-label="Bag Mix Warm Sandstone Tee" class="w-5 h-5 rounded-full border border-white/30" style="background:#cbbba0"></button>
-                  </div>
-                </div>
-                <div class="flex items-center justify-between gap-2">
-                  <span class="text-[11px] text-stylo-muted">Cap</span>
-                  <div class="flex items-center gap-2">
-                    <button type="button" data-bag-mix-cap="bone-crimson" aria-label="Bag Mix Crimson Cap" class="w-5 h-5 rounded-full border border-white/30" style="background:#a3181a"></button>
-                    <button type="button" data-bag-mix-cap="obsidian-cream" aria-label="Bag Mix Obsidian Black Cap" class="w-5 h-5 rounded-full border border-white/30" style="background:#161618"></button>
-                    <button type="button" data-bag-mix-cap="wine-bone" aria-label="Bag Mix Bone Cream Cap" class="w-5 h-5 rounded-full border border-white/30" style="background:#efe2b8"></button>
-                    <button type="button" data-bag-mix-cap="sand-crimson" aria-label="Bag Mix Warm Sandstone Cap" class="w-5 h-5 rounded-full border border-white/30" style="background:#cbbba0"></button>
-                  </div>
-                </div>
-              </div>
             </div>
 
             <!-- Size Selector + Collapsible Size Guide -->
@@ -1433,15 +1383,10 @@
             key: 'bone-crimson',
             name: 'Bone Cream / Crimson',
             shortName: 'Bone / Crimson',
-            teeName: 'Bone Cream Tee',
-            capName: 'Crimson Cap',
             swatch: '#efe2b8',
             accent: '#a3181a',
-            capSwatch: '#a3181a',
             teeDetail: 'Bone Cream 320 GSM + Crimson Piping',
             capDetail: 'Crimson 280 GSM + Cream Stitch',
-            teeInStock: true,
-            capInStock: true,
             image: './assets/hero-capsule.webp',
             backImage: null
           },
@@ -1449,15 +1394,10 @@
             key: 'obsidian-cream',
             name: 'Obsidian Black / Cream',
             shortName: 'Obsidian / Cream',
-            teeName: 'Obsidian Black Tee',
-            capName: 'Obsidian Cap',
             swatch: '#161618',
             accent: '#efe2b8',
-            capSwatch: '#161618',
             teeDetail: 'Obsidian Black 320 GSM + Cream Piping',
             capDetail: 'Obsidian Black 280 GSM + Cream Stitch',
-            teeInStock: true,
-            capInStock: true,
             image: './assets/obsidian-cream.webp',
             backImage: null
           },
@@ -1465,15 +1405,10 @@
             key: 'wine-bone',
             name: 'Deep Wine / Bone',
             shortName: 'Wine / Bone',
-            teeName: 'Deep Wine Tee',
-            capName: 'Bone Cream Cap',
             swatch: '#5a0d0d',
             accent: '#efe2b8',
-            capSwatch: '#efe2b8',
             teeDetail: 'Deep Wine 320 GSM + Bone Piping',
             capDetail: 'Bone Cream 280 GSM + Wine Stitch',
-            teeInStock: true,
-            capInStock: true,
             image: './assets/wine-bone.webp',
             backImage: null
           },
@@ -1481,15 +1416,10 @@
             key: 'sand-crimson',
             name: 'Warm Sandstone / Crimson',
             shortName: 'Sand / Crimson',
-            teeName: 'Warm Sandstone Tee',
-            capName: 'Sandstone Cap',
             swatch: '#cbbba0',
             accent: '#a3181a',
-            capSwatch: '#cbbba0',
             teeDetail: 'Warm Sandstone 320 GSM + Crimson Piping',
             capDetail: 'Warm Sandstone 280 GSM + Crimson Stitch',
-            teeInStock: true,
-            capInStock: true,
             image: './assets/sand-crimson.webp',
             backImage: null
           }
@@ -1541,93 +1471,6 @@
           return (catalog || CATALOG).find(function (p) { return p.id === productId; }) || null;
         }
 
-        function composeSetColorwayKey(teeKey, capKey) {
-          if (!COLORWAYS[teeKey]) teeKey = 'bone-crimson';
-          if (!COLORWAYS[capKey]) capKey = teeKey;
-          return teeKey === capKey ? teeKey : ('mix:' + teeKey + '+' + capKey);
-        }
-
-        function resolveCartColorway(colorwayKey, productId, colorways) {
-          var cols = colorways || COLORWAYS;
-          var keyStr = String(colorwayKey || '');
-          if (keyStr.indexOf('mix:') === 0) {
-            var parts = keyStr.slice(4).split(/[+ ]/);
-            var teeKey = parts[0];
-            var capKey = parts[1];
-            var teeCol = cols[teeKey];
-            var capCol = cols[capKey];
-            if (!teeCol || !capCol) return null;
-            if (teeKey === capKey) {
-              var sameAvailable = productId === 'tee'
-                ? teeCol.teeInStock !== false
-                : (productId === 'cap' ? teeCol.capInStock !== false : (teeCol.teeInStock !== false && teeCol.capInStock !== false));
-              return {
-                key: teeKey,
-                isMix: false,
-                teeKey: teeKey,
-                capKey: teeKey,
-                teeCol: teeCol,
-                capCol: teeCol,
-                name: teeCol.name,
-                shortName: teeCol.shortName,
-                swatch: teeCol.swatch,
-                capSwatch: teeCol.capSwatch || teeCol.accent,
-                image: teeCol.image,
-                backImage: teeCol.backImage,
-                teeDetail: teeCol.teeDetail,
-                capDetail: teeCol.capDetail,
-                available: sameAvailable
-              };
-            }
-            var teeLbl = teeCol.teeName || teeCol.shortName + ' Tee';
-            var capLbl = capCol.capName || capCol.shortName + ' Cap';
-            return {
-              key: 'mix:' + teeKey + '+' + capKey,
-              isMix: true,
-              teeKey: teeKey,
-              capKey: capKey,
-              teeCol: teeCol,
-              capCol: capCol,
-              name: teeLbl + ' + ' + capLbl,
-              shortName: teeLbl.replace(' Tee', '') + ' Tee + ' + capLbl,
-              swatch: teeCol.swatch,
-              capSwatch: capCol.capSwatch || capCol.accent,
-              image: teeCol.image,
-              backImage: null,
-              teeDetail: teeLbl + ' + ' + capLbl,
-              capDetail: capLbl,
-              available: teeCol.teeInStock !== false && capCol.capInStock !== false
-            };
-          }
-          var col = cols[keyStr];
-          if (!col) return null;
-          var avail = productId === 'tee'
-            ? col.teeInStock !== false
-            : (productId === 'cap' ? col.capInStock !== false : (col.teeInStock !== false && col.capInStock !== false));
-          return {
-            key: col.key,
-            isMix: false,
-            teeKey: col.key,
-            capKey: col.key,
-            teeCol: col,
-            capCol: col,
-            name: col.name,
-            shortName: col.shortName,
-            swatch: col.swatch,
-            capSwatch: col.capSwatch || col.accent,
-            image: col.image,
-            backImage: col.backImage,
-            teeDetail: col.teeDetail,
-            capDetail: col.capDetail,
-            available: avail
-          };
-        }
-
-        function isColorAvailable(productId, colorwayKey, colorways) {
-          var resolved = resolveCartColorway(colorwayKey, productId, colorways);
-          return Boolean(resolved && resolved.available);
-        }
-
         function recommendShirtSize(heightCm, weightKg, fitPref) {
           var h = Math.max(145, Math.min(210, Number(heightCm) || 175));
           var w = Math.max(42, Math.min(140, Number(weightKg) || 72));
@@ -1657,9 +1500,9 @@
             var idx = pair.indexOf('=');
             if (idx === -1) return;
             var k = decodeURIComponent(pair.slice(0, idx)).toLowerCase();
-            var v = decodeURIComponent(pair.slice(idx + 1));
+            var v = decodeURIComponent(pair.slice(idx + 1).replace(/\+/g, ' '));
             if (k === 'piece' && findProduct(CATALOG, v)) out.productId = v;
-            if (k === 'color' && (COLORWAYS[v] || (v.indexOf('mix:') === 0 && resolveCartColorway(v, 'set', COLORWAYS)))) out.colorway = v;
+            if (k === 'color' && COLORWAYS[v]) out.colorway = v;
             if (k === 'size') {
               var up = v.toUpperCase();
               if (VALID_SIZES.indexOf(up) !== -1) out.size = up;
@@ -1673,8 +1516,7 @@
           if (typeof window !== 'undefined' && window.location && window.location.origin && window.location.origin !== 'null') {
             base = window.location.origin + (window.location.pathname || '/');
           }
-          var resolved = resolveCartColorway(colorway, piece, COLORWAYS);
-          var col = resolved ? resolved.key : 'bone-crimson';
+          var col = COLORWAYS[colorway] ? colorway : 'bone-crimson';
           var pid = findProduct(CATALOG, piece) ? piece : 'tee';
           var sz = VALID_SIZES.indexOf(String(size || '').toUpperCase()) !== -1 ? String(size).toUpperCase() : 'M';
           return base + '?piece=' + encodeURIComponent(pid) + '&color=' + encodeURIComponent(col) + '&size=' + encodeURIComponent(sz);
@@ -1702,12 +1544,12 @@
           var cat = catalog || CATALOG;
           var cols = colorways || COLORWAYS;
           var product = findProduct(cat, entry && entry.id);
-          var resolved = product ? resolveCartColorway(entry && entry.colorway, product.id, cols) : null;
-          if (!product || !resolved || !resolved.available) return list;
+          var colorway = cols[entry && entry.colorway];
+          if (!product || !colorway) return list;
 
           var sizeLabel = normalizeSizeLabel(product.hasSize, entry.sizeLabel);
           var qty = clampQty(entry.qty);
-          var key = buildCartKey(product.id, resolved.key, sizeLabel);
+          var key = buildCartKey(product.id, colorway.key, sizeLabel);
           var existing = list.find(function (item) {
             return buildCartKey(item.id, item.colorway, item.sizeLabel) === key;
           });
@@ -1718,9 +1560,9 @@
             list.push({
               id: product.id,
               name: product.name,
-              colorway: resolved.key,
-              colorwayName: resolved.name,
-              swatch: resolved.swatch,
+              colorway: colorway.key,
+              colorwayName: colorway.name,
+              swatch: colorway.swatch,
               sizeLabel: sizeLabel,
               price: product.price,
               qty: qty
@@ -2170,49 +2012,15 @@
         function syncBagUI() {
           var draftTotal = state.price * state.qty;
           var sizeLabel = state.hasSize ? 'Size ' + state.size : 'One Size';
-          var resolved = resolveCartColorway(state.colorway, state.productId, COLORWAYS) || resolveCartColorway('bone-crimson', state.productId, COLORWAYS);
-          if (previewImgEl && resolved) {
-            previewImgEl.src = resolved.image;
-            previewImgEl.alt = state.label + ' in ' + resolved.name;
+          var col = COLORWAYS[state.colorway] || COLORWAYS['bone-crimson'];
+          if (previewImgEl && col) {
+            previewImgEl.src = col.image;
+            previewImgEl.alt = state.label + ' in ' + col.name;
           }
-          if (summaryEl && resolved) {
-            summaryEl.textContent = state.label + ' \u2022 ' + resolved.shortName + ' \u2022 ' + sizeLabel;
-          }
+          if (summaryEl) summaryEl.textContent = state.label + ' \u2022 ' + col.shortName + ' \u2022 ' + sizeLabel;
           if (unitPriceEl) unitPriceEl.textContent = STORE_CONFIG.currency + state.price;
           if (qtyEl) qtyEl.textContent = String(state.qty);
-          if (confirmBtn) {
-            var isAvail = Boolean(resolved && resolved.available);
-            confirmBtn.disabled = !isAvail;
-            confirmBtn.textContent = isAvail
-              ? ('ADD TO BAG - ' + STORE_CONFIG.currency + draftTotal)
-              : 'OUT OF STOCK';
-          }
-          var bagMixEl = document.getElementById('bag-mix-section');
-          if (bagMixEl) {
-            bagMixEl.classList.toggle('hidden', state.productId !== 'set');
-          }
-          if (resolved) {
-            document.querySelectorAll('[data-bag-mix-tee]').forEach(function (b) {
-              var k = b.getAttribute('data-bag-mix-tee');
-              var c = COLORWAYS[k];
-              var inStock = Boolean(c && c.teeInStock !== false);
-              var act = k === resolved.teeKey;
-              b.disabled = !inStock;
-              b.className = 'w-5 h-5 rounded-full border border-white/30 transition-all '
-                + (act ? 'ring-2 ring-stylo-cream ring-offset-2 ring-offset-[#100202] ' : 'opacity-75 hover:opacity-100 ')
-                + (!inStock ? 'opacity-25 cursor-not-allowed' : '');
-            });
-            document.querySelectorAll('[data-bag-mix-cap]').forEach(function (b) {
-              var k = b.getAttribute('data-bag-mix-cap');
-              var c = COLORWAYS[k];
-              var inStock = Boolean(c && c.capInStock !== false);
-              var act = k === resolved.capKey;
-              b.disabled = !inStock;
-              b.className = 'w-5 h-5 rounded-full border border-white/30 transition-all '
-                + (act ? 'ring-2 ring-stylo-cream ring-offset-2 ring-offset-[#100202] ' : 'opacity-75 hover:opacity-100 ')
-                + (!inStock ? 'opacity-25 cursor-not-allowed' : '');
-            });
-          }
+          if (confirmBtn) confirmBtn.textContent = 'ADD TO BAG - ' + STORE_CONFIG.currency + draftTotal;
 
           if (sizeSection && capSizeNote) {
             sizeSection.classList.toggle('hidden', !state.hasSize);
@@ -2446,17 +2254,13 @@
         });
 
         function setBagColorway(colorwayKey) {
-          var resolved = resolveCartColorway(colorwayKey, state.productId, COLORWAYS);
-          if (!resolved) return;
-          state.colorway = resolved.key;
+          if (!COLORWAYS[colorwayKey]) return;
+          state.colorway = colorwayKey;
           document.querySelectorAll('.bag-color-pill').forEach(function (b) {
-            var k = b.getAttribute('data-bag-color');
-            var avail = isColorAvailable(state.productId, k, COLORWAYS);
-            var isMatch = !resolved.isMix && k === resolved.key;
-            b.disabled = !avail;
+            var isMatch = b.getAttribute('data-bag-color') === colorwayKey;
             b.className = isMatch
               ? 'bag-color-pill flex items-center gap-2 px-3 py-2 rounded-xl border border-stylo-cream bg-stylo-cream/10 text-stylo-bone text-xs font-semibold transition-all'
-              : 'bag-color-pill flex items-center gap-2 px-3 py-2 rounded-xl border border-white/10 bg-white/[0.03] text-stylo-muted hover:border-white/25 text-xs font-medium transition-all ' + (!avail ? 'opacity-40 cursor-not-allowed' : '');
+              : 'bag-color-pill flex items-center gap-2 px-3 py-2 rounded-xl border border-white/10 bg-white/[0.03] text-stylo-muted hover:border-white/25 text-xs font-medium transition-all';
           });
           syncBagUI();
         }
@@ -2464,18 +2268,6 @@
         document.querySelectorAll('.bag-color-pill').forEach(function (btn) {
           btn.addEventListener('click', function () {
             setBagColorway(btn.getAttribute('data-bag-color') || 'bone-crimson');
-          });
-        });
-        document.querySelectorAll('[data-bag-mix-tee]').forEach(function (btn) {
-          btn.addEventListener('click', function () {
-            var cur = resolveCartColorway(state.colorway, 'set', COLORWAYS) || { capKey: 'bone-crimson' };
-            setBagColorway(composeSetColorwayKey(btn.getAttribute('data-bag-mix-tee'), cur.capKey));
-          });
-        });
-        document.querySelectorAll('[data-bag-mix-cap]').forEach(function (btn) {
-          btn.addEventListener('click', function () {
-            var cur = resolveCartColorway(state.colorway, 'set', COLORWAYS) || { teeKey: 'bone-crimson' };
-            setBagColorway(composeSetColorwayKey(cur.teeKey, btn.getAttribute('data-bag-mix-cap')));
           });
         });
 
@@ -2543,13 +2335,7 @@
         var heroView = 'front';
         var cardSelections = {};
         CATALOG.forEach(function (item) {
-          cardSelections[item.id] = {
-            colorway: item.defaultColorway,
-            teeKey: item.defaultColorway,
-            capKey: item.defaultColorway,
-            size: 'M',
-            view: 'front'
-          };
+          cardSelections[item.id] = { colorway: item.defaultColorway, size: 'M', view: 'front' };
         });
 
         function toggleHeroView(forceView) {
@@ -2608,25 +2394,13 @@
         }
 
         function setProductColorway(productId, colorwayKey) {
-          var sel = cardSelections[productId];
-          var resolved = sel ? resolveCartColorway(colorwayKey, productId, COLORWAYS) : null;
-          if (sel && resolved) {
-            sel.colorway = resolved.key;
-            sel.teeKey = resolved.teeKey;
-            sel.capKey = resolved.capKey;
-            if (!resolved.backImage) sel.view = 'front';
+          if (cardSelections[productId] && COLORWAYS[colorwayKey]) {
+            cardSelections[productId].colorway = colorwayKey;
+            if (!COLORWAYS[colorwayKey].backImage) {
+              cardSelections[productId].view = 'front';
+            }
             renderCollectionGrid();
           }
-        }
-
-        function setProductMix(productId, teeKey, capKey) {
-          var sel = cardSelections[productId];
-          if (!sel) return;
-          if (teeKey && COLORWAYS[teeKey]) sel.teeKey = teeKey;
-          if (capKey && COLORWAYS[capKey]) sel.capKey = capKey;
-          sel.colorway = composeSetColorwayKey(sel.teeKey, sel.capKey);
-          sel.view = 'front';
-          renderCollectionGrid();
         }
 
         function toggleProductView(productId, forceView) {
@@ -2656,9 +2430,7 @@
 
           visibleItems.forEach(function (product) {
             var sel = cardSelections[product.id];
-            var col = resolveCartColorway(sel.colorway, product.id, COLORWAYS)
-              || resolveCartColorway(product.defaultColorway, product.id, COLORWAYS);
-            var isAvail = Boolean(col && col.available);
+            var col = COLORWAYS[sel.colorway] || COLORWAYS[product.defaultColorway];
             var hasBackPhoto = Boolean(product.hasSize && col.backImage);
             var isBack = hasBackPhoto && sel.view === 'back';
             var card = document.createElement('article');
@@ -2669,45 +2441,16 @@
 
             var swatchButtonsHtml = Object.keys(COLORWAYS).map(function (key) {
               var c = COLORWAYS[key];
-              var cAvail = isColorAvailable(product.id, c.key, COLORWAYS);
-              var isSelected = !col.isMix && c.key === col.key;
+              var isSelected = c.key === col.key;
               var ringClass = isSelected
                 ? 'ring-2 ring-stylo-cream ring-offset-2 ring-offset-[#160303] scale-105'
-                : (cAvail ? 'opacity-80 hover:opacity-100 hover:scale-105' : 'opacity-30 cursor-not-allowed');
-              return '<button type="button" data-swatch-btn="' + c.key + '" ' + (!cAvail ? 'disabled ' : '')
-                + 'aria-label="Select ' + c.name + ' colorway' + (!cAvail ? ' (Out of stock)' : '') + '" aria-pressed="' + String(isSelected) + '" '
+                : 'opacity-80 hover:opacity-100 hover:scale-105';
+              return '<button type="button" data-swatch-btn="' + c.key + '" aria-label="Select ' + c.name + ' colorway" aria-pressed="' + String(isSelected) + '" '
                 + 'class="w-7 h-7 rounded-full border border-white/25 grid place-items-center transition-all ' + ringClass + '" '
                 + 'style="background:' + c.swatch + '">'
                 + '<span class="w-2.5 h-2.5 rounded-full border border-black/25" style="background:' + c.accent + '"></span>'
                 + '</button>';
             }).join('');
-
-            function buildCardMixRow(roleLabel, attrName, activeKey, swatchField, stockField) {
-              var dots = Object.keys(COLORWAYS).map(function (k) {
-                var c = COLORWAYS[k];
-                var ok = c[stockField] !== false;
-                var act = k === activeKey;
-                var cls = act
-                  ? 'ring-2 ring-stylo-cream ring-offset-2 ring-offset-[#160303]'
-                  : (ok ? 'opacity-75 hover:opacity-100' : 'opacity-25 cursor-not-allowed');
-                return '<button type="button" ' + attrName + '="' + c.key + '" ' + (!ok ? 'disabled ' : '')
-                  + 'aria-label="' + roleLabel + ' ' + c.shortName + '" aria-pressed="' + String(act) + '" '
-                  + 'class="w-5 h-5 rounded-full border border-white/25 transition-all ' + cls + '" '
-                  + 'style="background:' + (c[swatchField] || c.swatch) + '"></button>';
-              }).join('');
-              return '<div class="flex items-center justify-between gap-2">'
-                + '<span class="text-[10px] font-semibold uppercase tracking-wider text-stylo-muted">' + roleLabel + '</span>'
-                + '<div class="flex items-center gap-2">' + dots + '</div>'
-                + '</div>';
-            }
-
-            var mixPickerHtml = product.id === 'set'
-              ? '<div class="mt-4 pt-3 border-t border-white/[0.08] space-y-2">'
-                + '  <span class="block text-[10px] font-semibold uppercase tracking-wider text-stylo-cream/85">Or mix Tee + Cap colors</span>'
-                + buildCardMixRow('Tee', 'data-card-mix-tee', sel.teeKey, 'swatch', 'teeInStock')
-                + buildCardMixRow('Cap', 'data-card-mix-cap', sel.capKey, 'capSwatch', 'capInStock')
-                + '</div>'
-              : '';
 
             var sizeControlsHtml = '';
             if (product.hasSize) {
@@ -2767,10 +2510,6 @@
 
             var stageActionAttr = hasBackPhoto ? 'data-stage-rotate role="button" tabindex="0" title="Click or tap to rotate between front and back view"' : '';
 
-            var stockBadgeHtml = isAvail
-              ? '<span class="px-2.5 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/30 text-[10px] font-semibold uppercase tracking-wider text-emerald-200">In Stock</span>'
-              : '<span class="px-2.5 py-1 rounded-full bg-rose-500/15 border border-rose-400/30 text-[10px] font-semibold uppercase tracking-wider text-rose-200">Sold Out</span>';
-
             card.innerHTML = ''
               + '<div class="flex flex-col ' + (isSingle ? '' : 'mb-6') + '">'
               + '  <div ' + stageActionAttr + ' class="relative w-full aspect-square flex items-end justify-center ' + (hasBackPhoto ? 'cursor-pointer' : '') + '">'
@@ -2783,7 +2522,6 @@
               + '    <div class="flex items-center justify-between gap-3 mb-3">'
               + '      <div class="flex flex-wrap items-center gap-2">'
               + '        <span class="px-3 py-1 rounded-full bg-stylo-cream/10 border border-stylo-cream/25 text-[10px] font-semibold uppercase tracking-widest text-stylo-cream">' + product.badge + '</span>'
-              + stockBadgeHtml
               + inBagHtml
               + '      </div>'
               + '      <span class="text-base sm:text-lg font-bold text-stylo-cream">' + STORE_CONFIG.currency + product.price + compareHtml + '</span>'
@@ -2796,13 +2534,12 @@
               + '        <span data-color-detail class="text-[11px] text-stylo-muted truncate">' + detailText + '</span>'
               + '      </div>'
               + '      <div class="flex flex-wrap items-center gap-3">' + swatchButtonsHtml + '</div>'
-              + mixPickerHtml
               + '    </div>'
               + sizeControlsHtml
               + '  </div>'
               + '  <div class="mt-7 flex items-center gap-3">'
-              + '    <button type="button" data-card-add="' + product.id + '" ' + (!isAvail ? 'disabled ' : '') + 'class="flex-1 bg-stylo-cream text-stylo-deep font-bold text-xs sm:text-sm py-3.5 px-4 rounded-full transition-all duration-200 ' + (isAvail ? 'hover:scale-[1.02] active:scale-[0.98]' : 'opacity-40 cursor-not-allowed') + ' focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-stylo-cream">' + (isAvail ? ('Add to Bag &mdash; ' + STORE_CONFIG.currency + product.price) : 'Out of Stock') + '</button>'
-              + '    <button type="button" data-card-order="' + product.id + '" ' + (!isAvail ? 'disabled ' : '') + 'class="px-5 py-3.5 rounded-full bg-white/[0.06] border border-white/15 ' + (isAvail ? 'hover:bg-white/12' : 'opacity-40 cursor-not-allowed') + ' text-xs font-semibold text-stylo-bone transition-colors">Order Now</button>'
+              + '    <button type="button" data-card-add="' + product.id + '" class="flex-1 bg-stylo-cream text-stylo-deep font-bold text-xs sm:text-sm py-3.5 px-4 rounded-full transition-all duration-200 hover:scale-[1.02] active:scale-[0.98] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-stylo-cream">Add to Bag &mdash; ' + STORE_CONFIG.currency + product.price + '</button>'
+              + '    <button type="button" data-card-order="' + product.id + '" class="px-5 py-3.5 rounded-full bg-white/[0.06] border border-white/15 hover:bg-white/12 text-xs font-semibold text-stylo-bone transition-colors">Order Now</button>'
               + '  </div>'
               + '</div>';
 
@@ -2830,16 +2567,6 @@
             card.querySelectorAll('[data-swatch-btn]').forEach(function (swBtn) {
               swBtn.addEventListener('click', function () {
                 setProductColorway(product.id, swBtn.getAttribute('data-swatch-btn'));
-              });
-            });
-            card.querySelectorAll('[data-card-mix-tee]').forEach(function (mBtn) {
-              mBtn.addEventListener('click', function () {
-                setProductMix(product.id, mBtn.getAttribute('data-card-mix-tee'), null);
-              });
-            });
-            card.querySelectorAll('[data-card-mix-cap]').forEach(function (mBtn) {
-              mBtn.addEventListener('click', function () {
-                setProductMix(product.id, null, mBtn.getAttribute('data-card-mix-cap'));
               });
             });
 
@@ -3094,22 +2821,12 @@
           'sand-crimson': 'radial-gradient(54% 54% at 50% 48%, rgba(190, 158, 120, 0.18) 0%, rgba(110, 78, 52, 0.07) 46%, rgba(28, 4, 3, 0) 76%)'
         };
 
-        var initialResolvedLook = initialLook.colorway
-          ? resolveCartColorway(initialLook.colorway, initialLook.productId || 'tee', COLORWAYS)
-          : null;
-        var initialOrbitIdx = initialResolvedLook ? ORBIT_ORDER.indexOf(initialResolvedLook.teeKey) : 0;
+        var initialOrbitIdx = initialLook.colorway ? ORBIT_ORDER.indexOf(initialLook.colorway) : 0;
         var orbitState = {
           index: initialOrbitIdx !== -1 ? initialOrbitIdx : 0,
-          teeKey: initialResolvedLook ? initialResolvedLook.teeKey : 'bone-crimson',
-          capKey: initialResolvedLook ? initialResolvedLook.capKey : 'bone-crimson',
           productId: initialLook.productId || 'tee',
           size: state.size || 'M'
         };
-        function getOrbitColorwayKey() {
-          return orbitState.productId === 'set'
-            ? composeSetColorwayKey(orbitState.teeKey, orbitState.capKey)
-            : (ORBIT_ORDER[orbitState.index] || 'bone-crimson');
-        }
         CATALOG.forEach(function (item) {
           if (cardSelections[item.id]) cardSelections[item.id].size = state.size || 'M';
         });
@@ -3232,62 +2949,36 @@
         function renderOrbitShowcase(direction, prevColorKey) {
           var key = ORBIT_ORDER[orbitState.index] || 'bone-crimson';
           var nextKey = ORBIT_ORDER[(orbitState.index + 1) % ORBIT_ORDER.length];
-          var product = findProduct(CATALOG, orbitState.productId) || CATALOG[0];
-          var activeKey = getOrbitColorwayKey();
-          var resolved = resolveCartColorway(activeKey, product.id, COLORWAYS)
-            || resolveCartColorway(key, product.id, COLORWAYS);
+          var col = COLORWAYS[key];
           var nextCol = COLORWAYS[nextKey];
-          if (!resolved || !nextCol || !product) return;
+          var product = findProduct(CATALOG, orbitState.productId) || CATALOG[0];
+          if (!col || !nextCol || !product) return;
 
-          var isAvail = Boolean(resolved.available);
           if (orbitAuraEl && ORBIT_AURAS[key]) {
             orbitAuraEl.style.background = ORBIT_AURAS[key];
           }
           if (orbitCountEl) {
             orbitCountEl.textContent = '0' + (orbitState.index + 1) + ' / 0' + ORBIT_ORDER.length;
           }
-          if (orbitColorLabelEl) orbitColorLabelEl.textContent = resolved.name;
+          if (orbitColorLabelEl) orbitColorLabelEl.textContent = col.name;
           if (orbitTitleEl) orbitTitleEl.textContent = product.name;
           if (orbitCopyEl) {
             orbitCopyEl.textContent = product.category === 'cap'
-              ? resolved.capDetail + ' \u2022 ' + product.description
+              ? col.capDetail + ' \u2022 ' + product.description
               : product.description;
           }
           if (orbitTaglineEl) {
             orbitTaglineEl.textContent = product.category === 'cap'
               ? 'Structured twill crown, raised shield crest'
-              : (product.category === 'set'
-                ? (resolved.isMix ? ('Custom combo: ' + resolved.name) : 'Matched 320 GSM tee & 280 GSM cap uniform')
-                : 'Heavyweight 320 GSM form, effortless drape');
+              : (product.category === 'set' ? 'Matched 320 GSM tee & 280 GSM cap uniform' : 'Heavyweight 320 GSM form, effortless drape');
           }
           if (orbitPriceEl) orbitPriceEl.textContent = STORE_CONFIG.currency + product.price;
           if (orbitCompareEl) {
             orbitCompareEl.textContent = product.comparePrice ? (STORE_CONFIG.currency + product.comparePrice) : '';
             orbitCompareEl.classList.toggle('hidden', !product.comparePrice);
           }
-          var stockBadgeEl = document.getElementById('orbit-stock-badge');
-          if (stockBadgeEl) {
-            stockBadgeEl.textContent = isAvail ? 'In Stock' : 'Sold Out';
-            stockBadgeEl.className = isAvail
-              ? 'px-2.5 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-400/30 text-[10px] font-semibold uppercase tracking-wider text-emerald-200'
-              : 'px-2.5 py-0.5 rounded-full bg-rose-500/15 border border-rose-400/30 text-[10px] font-semibold uppercase tracking-wider text-rose-200';
-          }
           if (orbitAddBtn) {
-            orbitAddBtn.disabled = !isAvail;
-            orbitAddBtn.textContent = isAvail
-              ? ('Add to Bag \u2014 ' + STORE_CONFIG.currency + product.price)
-              : 'Out of Stock';
-          }
-          if (orbitOrderBtn) {
-            orbitOrderBtn.disabled = !isAvail;
-          }
-          var orbitMixWrap = document.getElementById('orbit-mix-wrap');
-          var orbitMixLbl = document.getElementById('orbit-mix-label');
-          if (orbitMixWrap) {
-            orbitMixWrap.classList.toggle('hidden', product.id !== 'set');
-          }
-          if (orbitMixLbl) {
-            orbitMixLbl.textContent = resolved.isMix ? 'Custom Mix' : 'Matched Set';
+            orbitAddBtn.textContent = 'Add to Bag \u2014 ' + STORE_CONFIG.currency + product.price;
           }
           if (orbitSizeWrap && orbitCapFit) {
             orbitSizeWrap.classList.toggle('hidden', !product.hasSize);
@@ -3302,8 +2993,8 @@
           }
 
           if (orbitActiveImg) {
-            orbitActiveImg.src = resolved.image;
-            orbitActiveImg.alt = product.name + ' in ' + resolved.name;
+            orbitActiveImg.src = col.image;
+            orbitActiveImg.alt = product.name + ' in ' + col.name;
           }
           if (orbitActiveWrap && direction) {
             orbitActiveWrap.classList.remove('orbit-in-fwd', 'orbit-in-rev');
@@ -3323,31 +3014,10 @@
           }
 
           document.querySelectorAll('[data-orbit-swatch]').forEach(function (sw) {
-            var swKey = sw.getAttribute('data-orbit-swatch');
-            var swAvail = isColorAvailable(product.id, swKey, COLORWAYS);
-            var isAct = !resolved.isMix && swKey === key;
-            sw.disabled = !swAvail;
+            var isAct = sw.getAttribute('data-orbit-swatch') === key;
             sw.className = isAct
               ? 'w-7 h-7 rounded-full border border-white/30 ring-2 ring-stylo-cream ring-offset-2 ring-offset-[#100202] transition-all'
-              : 'w-7 h-7 rounded-full border border-white/30 ' + (swAvail ? 'opacity-80 hover:opacity-100' : 'opacity-25 cursor-not-allowed') + ' transition-all';
-          });
-          document.querySelectorAll('[data-orbit-mix-tee]').forEach(function (mb) {
-            var k = mb.getAttribute('data-orbit-mix-tee');
-            var avail = Boolean(COLORWAYS[k] && COLORWAYS[k].teeInStock !== false);
-            var act = k === orbitState.teeKey;
-            mb.disabled = !avail;
-            mb.className = 'w-6 h-6 rounded-full border border-white/30 transition-all '
-              + (act ? 'ring-2 ring-stylo-cream ring-offset-2 ring-offset-[#100202] ' : 'opacity-80 hover:opacity-100 ')
-              + (!avail ? 'opacity-25 cursor-not-allowed' : '');
-          });
-          document.querySelectorAll('[data-orbit-mix-cap]').forEach(function (mb) {
-            var k = mb.getAttribute('data-orbit-mix-cap');
-            var avail = Boolean(COLORWAYS[k] && COLORWAYS[k].capInStock !== false);
-            var act = k === orbitState.capKey;
-            mb.disabled = !avail;
-            mb.className = 'w-6 h-6 rounded-full border border-white/30 transition-all '
-              + (act ? 'ring-2 ring-stylo-cream ring-offset-2 ring-offset-[#100202] ' : 'opacity-80 hover:opacity-100 ')
-              + (!avail ? 'opacity-25 cursor-not-allowed' : '');
+              : 'w-7 h-7 rounded-full border border-white/30 opacity-80 hover:opacity-100 transition-all';
           });
           document.querySelectorAll('[data-orbit-product]').forEach(function (tb) {
             var isAct = tb.getAttribute('data-orbit-product') === orbitState.productId;
@@ -3374,36 +3044,17 @@
           var prevKey = ORBIT_ORDER[orbitState.index];
           var step = dir < 0 ? -1 : 1;
           orbitState.index = (orbitState.index + step + ORBIT_ORDER.length) % ORBIT_ORDER.length;
-          var nextKey = ORBIT_ORDER[orbitState.index];
-          orbitState.teeKey = nextKey;
-          orbitState.capKey = nextKey;
           renderOrbitShowcase(step, prevKey);
-          return nextKey;
+          return ORBIT_ORDER[orbitState.index];
         }
 
         function setOrbitColorway(colorwayKey) {
           var targetIdx = ORBIT_ORDER.indexOf(colorwayKey);
-          if (targetIdx === -1) return;
+          if (targetIdx === -1 || targetIdx === orbitState.index) return;
           var prevKey = ORBIT_ORDER[orbitState.index];
-          var dir = targetIdx !== orbitState.index ? (targetIdx > orbitState.index ? 1 : -1) : 0;
+          var dir = targetIdx > orbitState.index ? 1 : -1;
           orbitState.index = targetIdx;
-          orbitState.teeKey = colorwayKey;
-          orbitState.capKey = colorwayKey;
           renderOrbitShowcase(dir, prevKey);
-        }
-
-        function setOrbitMix(teeKey, capKey) {
-          var prevKey = ORBIT_ORDER[orbitState.index];
-          if (teeKey && COLORWAYS[teeKey]) {
-            orbitState.teeKey = teeKey;
-            var idx = ORBIT_ORDER.indexOf(teeKey);
-            if (idx !== -1) orbitState.index = idx;
-          }
-          if (capKey && COLORWAYS[capKey]) {
-            orbitState.capKey = capKey;
-          }
-          orbitState.productId = 'set';
-          renderOrbitShowcase(prevKey !== ORBIT_ORDER[orbitState.index] ? 1 : 0, prevKey);
         }
 
         function setOrbitProduct(productId) {
@@ -3429,16 +3080,6 @@
         document.querySelectorAll('[data-orbit-dot]').forEach(function (dot) {
           dot.addEventListener('click', function () {
             setOrbitColorway(dot.getAttribute('data-orbit-dot'));
-          });
-        });
-        document.querySelectorAll('[data-orbit-mix-tee]').forEach(function (mb) {
-          mb.addEventListener('click', function () {
-            setOrbitMix(mb.getAttribute('data-orbit-mix-tee'), null);
-          });
-        });
-        document.querySelectorAll('[data-orbit-mix-cap]').forEach(function (mb) {
-          mb.addEventListener('click', function () {
-            setOrbitMix(null, mb.getAttribute('data-orbit-mix-cap'));
           });
         });
 
@@ -3647,15 +3288,15 @@
         }
         if (orbitShareBtn) {
           orbitShareBtn.addEventListener('click', function () {
-            var colKey = getOrbitColorwayKey();
-            var resolved = resolveCartColorway(colKey, orbitState.productId, COLORWAYS);
+            var colKey = ORBIT_ORDER[orbitState.index] || 'bone-crimson';
+            var col = COLORWAYS[colKey];
             var url = buildLookShareUrl(orbitState.productId, colKey, orbitState.size);
             if (typeof navigator !== 'undefined' && typeof navigator.share === 'function') {
-              navigator.share({ title: 'Stylo Studio - ' + (resolved ? resolved.name : 'Look'), url: url }).catch(function () {});
+              navigator.share({ title: 'Stylo Studio - ' + (col ? col.name : 'Look'), url: url }).catch(function () {});
               return;
             }
             copyOrderText(url).then(function (ok) {
-              showToast(ok ? ('Copied ' + (resolved ? resolved.shortName : 'Look') + ' link') : 'Copy link: ' + url);
+              showToast(ok ? ('Copied ' + (col ? col.shortName : 'Look') + ' link') : 'Copy link: ' + url);
             });
           });
         }
@@ -3692,8 +3333,7 @@
         if (orbitAddBtn) {
           orbitAddBtn.addEventListener('click', function () {
             var prod = findProduct(CATALOG, orbitState.productId) || CATALOG[0];
-            var colKey = getOrbitColorwayKey();
-            if (!isColorAvailable(prod.id, colKey, COLORWAYS)) return;
+            var colKey = ORBIT_ORDER[orbitState.index];
             var sz = prod.hasSize ? 'Size ' + orbitState.size : 'One Size';
             addItemToBag(prod.id, colKey, sz, 1);
           });
@@ -3701,8 +3341,7 @@
         if (orbitOrderBtn) {
           orbitOrderBtn.addEventListener('click', function () {
             var prod = findProduct(CATALOG, orbitState.productId) || CATALOG[0];
-            var colKey = getOrbitColorwayKey();
-            if (!isColorAvailable(prod.id, colKey, COLORWAYS)) return;
+            var colKey = ORBIT_ORDER[orbitState.index];
             var sz = prod.hasSize ? 'Size ' + orbitState.size : 'One Size';
             selectPieceButton(prod.id);
             setBagColorway(colKey);
@@ -3722,11 +3361,6 @@
         window.StyloStorefront.setProductColorway = setProductColorway;
         window.StyloStorefront.orbitStep = orbitStep;
         window.StyloStorefront.setOrbitProduct = setOrbitProduct;
-        window.StyloStorefront.composeSetColorwayKey = composeSetColorwayKey;
-        window.StyloStorefront.resolveCartColorway = resolveCartColorway;
-        window.StyloStorefront.isColorAvailable = isColorAvailable;
-        window.StyloStorefront.setOrbitMix = setOrbitMix;
-        window.StyloStorefront.setProductMix = setProductMix;
         window.StyloStorefront.recommendShirtSize = recommendShirtSize;
         window.StyloStorefront.applyGlobalSize = applyGlobalSize;
         window.StyloStorefront.parseLookQuery = parseLookQuery;
@@ -3737,9 +3371,7 @@
         window.StyloStorefront.getOrbitState = function () {
           return {
             index: orbitState.index,
-            colorway: getOrbitColorwayKey(),
-            teeKey: orbitState.teeKey,
-            capKey: orbitState.capKey,
+            colorway: ORBIT_ORDER[orbitState.index],
             productId: orbitState.productId,
             size: orbitState.size
           };
