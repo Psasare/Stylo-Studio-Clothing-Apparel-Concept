@@ -179,6 +179,11 @@
       }
     }
 
+    .collection-portrait-mask {
+      -webkit-mask-image: radial-gradient(88% 84% at 50% 48%, #000 58%, rgba(0, 0, 0, 0.72) 78%, transparent 100%);
+      mask-image: radial-gradient(88% 84% at 50% 48%, #000 58%, rgba(0, 0, 0, 0.72) 78%, transparent 100%);
+    }
+
     /* Apple-inspired fluid scroll reveal with optional stagger delay */
     .reveal {
       opacity: 0;
@@ -501,7 +506,7 @@
         </div>
       </div>
 
-      <div id="collection-grid" class="grid grid-cols-1 md:grid-cols-3 gap-5 md:gap-6"></div>
+      <div id="collection-grid" class="grid grid-cols-1 md:grid-cols-3 gap-10 md:gap-8 lg:gap-12"></div>
     </section>
 
     <!-- 2. Row of Three Apple Bento Feature Cards (mobile grid-cols-1 -> md:grid-cols-3) -->
@@ -1000,7 +1005,7 @@
             comparePrice: null,
             hasSize: true,
             description: 'Double-knit organic cotton with contrast raglan piping, zero-sag neck rib, and embroidered chest shield crest.',
-            cardCrop: 'object-cover object-[50%_75%] scale-[1.32] origin-[50%_85%]',
+            cardCrop: 'object-contain object-bottom collection-portrait-mask',
             defaultColorway: 'bone-crimson'
           },
           {
@@ -1012,8 +1017,8 @@
             price: 120,
             comparePrice: null,
             hasSize: false,
-            description: 'Structured 6-panel water-repellent twill crown with curved RETIRED SAINT embroidery and multi-row brim stitching.',
-            cardCrop: 'object-cover object-[50%_18%] scale-[1.52] origin-[50%_16%]',
+            description: 'Structured 6-panel water-repellent twill crown with raised shield crest, RETIRED SAINT embroidery, and stitched brim.',
+            cardCrop: 'object-contain object-bottom collection-portrait-mask',
             defaultColorway: 'obsidian-cream'
           },
           {
@@ -1026,7 +1031,7 @@
             comparePrice: 320,
             hasSize: true,
             description: 'Matched 320 gsm heavyweight raglan tee and 280 gsm 6-panel twill cap styled as one cohesive daily uniform.',
-            cardCrop: 'object-cover object-[50%_42%]',
+            cardCrop: 'object-contain object-bottom collection-portrait-mask',
             defaultColorway: 'wine-bone'
           }
         ];
@@ -1781,8 +1786,8 @@
           });
           var isSingle = visibleItems.length === 1;
           collectionGrid.className = isSingle
-            ? 'grid grid-cols-1 gap-5 md:gap-6'
-            : 'grid grid-cols-1 md:grid-cols-3 gap-5 md:gap-6';
+            ? 'grid grid-cols-1 gap-8'
+            : 'grid grid-cols-1 md:grid-cols-3 gap-10 md:gap-8 lg:gap-12';
           collectionGrid.innerHTML = '';
 
           visibleItems.forEach(function (product) {
@@ -1791,8 +1796,8 @@
             var card = document.createElement('article');
             card.setAttribute('data-product-card', product.id);
             card.className = isSingle
-              ? 'spotlight-card bg-gradient-to-b from-white/[0.08] to-white/[0.02] border border-white/[0.09] rounded-[28px] p-5 sm:p-7 grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8 items-center transition-all duration-300 hover:border-stylo-cream/25'
-              : 'spotlight-card bg-gradient-to-b from-white/[0.08] to-white/[0.02] border border-white/[0.09] rounded-[28px] p-5 sm:p-6 flex flex-col justify-between transition-all duration-300 hover:-translate-y-1 hover:border-stylo-cream/25 hover:shadow-[0_24px_60px_rgba(0,0,0,0.45)]';
+              ? 'grid grid-cols-1 md:grid-cols-[1.08fr_0.92fr] gap-8 lg:gap-14 items-center'
+              : 'flex flex-col justify-between';
 
             var swatchButtonsHtml = Object.keys(COLORWAYS).map(function (key) {
               var c = COLORWAYS[key];
@@ -1838,14 +1843,16 @@
               : '';
 
             card.innerHTML = ''
-              + '<div class="relative aspect-square rounded-[22px] overflow-hidden bg-stylo-deep border border-white/[0.08]">'
-              + '  <img data-card-img src="' + col.image + '" alt="' + product.name + ' in ' + col.name + '" class="w-full h-full ' + product.cardCrop + ' transition-all duration-500">'
-              + '  <div class="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-stylo-deep/85 via-stylo-deep/30 to-transparent pointer-events-none"></div>'
-              + '  <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-stylo-deep/85 border border-white/15 text-[10px] font-semibold uppercase tracking-wider text-stylo-cream backdrop-blur-md">' + product.badge + '</span>'
-              + '  <div class="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-stylo-deep/85 border border-white/15 text-xs font-bold text-stylo-bone backdrop-blur-md">' + STORE_CONFIG.currency + product.price + compareHtml + '</div>'
+              + '<div class="relative w-full aspect-square flex items-end justify-center">'
+              + '  <div class="pointer-events-none absolute inset-0 -z-10" style="background: radial-gradient(62% 58% at 50% 48%, rgba(90, 13, 13, 0.30) 0%, rgba(28, 4, 3, 0) 74%);" aria-hidden="true"></div>'
+              + '  <img data-card-img src="' + col.image + '" alt="' + product.name + ' in ' + col.name + '" class="w-full h-full ' + (isSingle ? 'max-w-[500px]' : 'max-w-[420px]') + ' mx-auto select-none pointer-events-none ' + product.cardCrop + ' transition-opacity duration-300">'
               + '</div>'
-              + '<div class="flex flex-col justify-between mt-4 ' + (isSingle ? 'md:mt-0' : '') + '">'
+              + '<div class="flex flex-col justify-between pt-4 border-t border-white/10 ' + (isSingle ? 'md:pt-0 md:border-t-0' : '') + '">'
               + '  <div>'
+              + '    <div class="flex items-center justify-between gap-2 mb-2.5">'
+              + '      <span class="px-2.5 py-0.5 rounded-full bg-stylo-cream/10 border border-stylo-cream/25 text-[10px] font-semibold uppercase tracking-widest text-stylo-cream">' + product.badge + '</span>'
+              + '      <span class="text-base sm:text-lg font-bold text-stylo-cream">' + STORE_CONFIG.currency + product.price + compareHtml + '</span>'
+              + '    </div>'
               + '    <h3 class="font-bold text-xl sm:text-[22px] tracking-tight text-stylo-bone leading-tight">' + product.name + '</h3>'
               + '    <p class="mt-1.5 text-stylo-muted text-xs sm:text-sm leading-relaxed">' + product.description + '</p>'
               + '    <div class="mt-4 pt-3.5 border-t border-white/10">'
