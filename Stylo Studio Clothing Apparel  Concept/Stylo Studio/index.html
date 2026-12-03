@@ -665,6 +665,15 @@
             <p id="orbit-tagline" class="relative z-20 mt-5 text-center text-xs sm:text-sm font-medium tracking-wide text-stylo-muted/90">
               Heavyweight form, effortless drape
             </p>
+            <div class="relative z-20 mt-3.5 flex flex-col items-center gap-2">
+              <div id="orbit-dots" class="flex items-center gap-2" role="tablist" aria-label="Orbit position indicators">
+                <button type="button" data-orbit-dot="bone-crimson" aria-label="Show Bone Cream / Crimson" class="h-2 w-6 rounded-full bg-stylo-cream transition-all"></button>
+                <button type="button" data-orbit-dot="obsidian-cream" aria-label="Show Obsidian Black / Cream" class="h-2 w-2 rounded-full bg-white/25 hover:bg-white/50 transition-all"></button>
+                <button type="button" data-orbit-dot="wine-bone" aria-label="Show Deep Wine / Bone" class="h-2 w-2 rounded-full bg-white/25 hover:bg-white/50 transition-all"></button>
+                <button type="button" data-orbit-dot="sand-crimson" aria-label="Show Warm Sandstone / Crimson" class="h-2 w-2 rounded-full bg-white/25 hover:bg-white/50 transition-all"></button>
+              </div>
+              <span class="text-[10px] font-medium uppercase tracking-[0.18em] text-stylo-muted/65">Swipe or press &larr; &rarr;</span>
+            </div>
           </div>
 
           <!-- Right: Price + Size Selector + Swatches + Bottom-Right Next Colorway Preview (z-30) -->
@@ -1157,6 +1166,11 @@
           </div>
 
           <p id="checkout-error" class="text-xs font-medium text-rose-300 min-h-[1rem]" role="alert"></p>
+
+          <div id="fulfillment-strip"
+            class="rounded-xl bg-white/[0.03] border border-white/10 px-3.5 py-2.5 text-[11px] text-stylo-muted leading-relaxed">
+            <strong class="text-stylo-bone">Order confirmation:</strong> No card charge on site &bull; Delivery details &amp; total are confirmed directly in WhatsApp or Snapchat chat.
+          </div>
 
           <button id="place-order-btn" type="submit"
             class="w-full bg-stylo-cream text-stylo-deep font-bold text-xs sm:text-sm py-3.5 rounded-full transition-all duration-200 hover:scale-[1.02] active:scale-[0.98] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-stylo-cream">
@@ -2104,6 +2118,14 @@
             state.label = matched.getAttribute('data-label');
             state.price = Number(matched.getAttribute('data-price'));
             state.hasSize = matched.getAttribute('data-has-size') !== 'false';
+          } else {
+            var prodFallback = findProduct(CATALOG, targetProductId);
+            if (prodFallback) {
+              state.productId = prodFallback.id;
+              state.label = prodFallback.shortTitle || prodFallback.name;
+              state.price = prodFallback.price;
+              state.hasSize = Boolean(prodFallback.hasSize);
+            }
           }
           syncBagUI();
         }
@@ -2172,14 +2194,21 @@
           });
         });
 
+        function setBagColorway(colorwayKey) {
+          if (!COLORWAYS[colorwayKey]) return;
+          state.colorway = colorwayKey;
+          document.querySelectorAll('.bag-color-pill').forEach(function (b) {
+            var isMatch = b.getAttribute('data-bag-color') === colorwayKey;
+            b.className = isMatch
+              ? 'bag-color-pill flex items-center gap-2 px-3 py-2 rounded-xl border border-stylo-cream bg-stylo-cream/10 text-stylo-bone text-xs font-semibold transition-all'
+              : 'bag-color-pill flex items-center gap-2 px-3 py-2 rounded-xl border border-white/10 bg-white/[0.03] text-stylo-muted hover:border-white/25 text-xs font-medium transition-all';
+          });
+          syncBagUI();
+        }
+
         document.querySelectorAll('.bag-color-pill').forEach(function (btn) {
           btn.addEventListener('click', function () {
-            state.colorway = btn.getAttribute('data-bag-color') || 'bone-crimson';
-            document.querySelectorAll('.bag-color-pill').forEach(function (b) {
-              b.className = 'bag-color-pill flex items-center gap-2 px-3 py-2 rounded-xl border border-white/10 bg-white/[0.03] text-stylo-muted hover:border-white/25 text-xs font-medium transition-all';
-            });
-            btn.className = 'bag-color-pill flex items-center gap-2 px-3 py-2 rounded-xl border border-stylo-cream bg-stylo-cream/10 text-stylo-bone text-xs font-semibold transition-all';
-            syncBagUI();
+            setBagColorway(btn.getAttribute('data-bag-color') || 'bone-crimson');
           });
         });
 
@@ -2210,6 +2239,7 @@
               localStorage.setItem(STORE_CONFIG.storageKey, JSON.stringify(state.cart));
             }
           } catch (e) { }
+          renderCollectionGrid();
         }
 
         function addItemToBag(productId, colorwayKey, sizeLabel, qty) {
@@ -2392,6 +2422,13 @@
             var compareHtml = product.comparePrice
               ? '<span class="text-xs text-stylo-muted line-through ml-1.5">' + STORE_CONFIG.currency + product.comparePrice + '</span>'
               : '';
+            var expectedSizeLbl = product.hasSize ? ('Size ' + sel.size) : 'One Size';
+            var matchingEntry = state.cart.find(function (ci) {
+              return ci.id === product.id && ci.colorway === col.key && ci.sizeLabel === expectedSizeLbl;
+            });
+            var inBagHtml = matchingEntry
+              ? '<span class="px-2.5 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/30 text-[10px] font-semibold uppercase tracking-wider text-emerald-200">In Bag &middot; ' + matchingEntry.qty + '</span>'
+              : '';
 
             var sizeMaxClass = isSingle ? 'max-w-[520px]' : 'max-w-[440px]';
             var activeSrc = isBack ? col.backImage : col.image;
@@ -2424,7 +2461,10 @@
               + '<div class="flex flex-col justify-between pt-5 border-t border-white/10 ' + (isSingle ? 'md:pt-0 md:border-t-0' : '') + '">'
               + '  <div>'
               + '    <div class="flex items-center justify-between gap-3 mb-3">'
-              + '      <span class="px-3 py-1 rounded-full bg-stylo-cream/10 border border-stylo-cream/25 text-[10px] font-semibold uppercase tracking-widest text-stylo-cream">' + product.badge + '</span>'
+              + '      <div class="flex flex-wrap items-center gap-2">'
+              + '        <span class="px-3 py-1 rounded-full bg-stylo-cream/10 border border-stylo-cream/25 text-[10px] font-semibold uppercase tracking-widest text-stylo-cream">' + product.badge + '</span>'
+              + inBagHtml
+              + '      </div>'
               + '      <span class="text-base sm:text-lg font-bold text-stylo-cream">' + STORE_CONFIG.currency + product.price + compareHtml + '</span>'
               + '    </div>'
               + '    <h3 class="font-bold text-xl sm:text-[22px] tracking-tight text-stylo-bone leading-tight mb-2">' + product.name + '</h3>'
@@ -2497,6 +2537,8 @@
               if (quickOrderBtn) {
                 quickOrderBtn.addEventListener('click', function () {
                   var sizeArg = product.hasSize ? 'Size ' + sel.size : 'One Size';
+                  selectPieceButton(product.id);
+                  setBagColorway(sel.colorway);
                   addItemToBag(product.id, sel.colorway, sizeArg, 1);
                   openBag(false);
                 });
@@ -2929,6 +2971,12 @@
               ? 'w-9 h-9 sm:w-10 sm:h-10 rounded-full border border-stylo-cream bg-stylo-cream text-stylo-deep text-[11px] font-bold transition-all'
               : 'w-9 h-9 sm:w-10 sm:h-10 rounded-full border border-white/15 bg-white/[0.04] text-[11px] font-semibold text-stylo-muted hover:border-white/35 transition-all';
           });
+          document.querySelectorAll('[data-orbit-dot]').forEach(function (dot) {
+            var isAct = dot.getAttribute('data-orbit-dot') === key;
+            dot.className = isAct
+              ? 'h-2 w-6 rounded-full bg-stylo-cream transition-all'
+              : 'h-2 w-2 rounded-full bg-white/25 hover:bg-white/50 transition-all';
+          });
         }
 
         function orbitStep(dir) {
@@ -2966,6 +3014,11 @@
         document.querySelectorAll('[data-orbit-swatch]').forEach(function (sw) {
           sw.addEventListener('click', function () {
             setOrbitColorway(sw.getAttribute('data-orbit-swatch'));
+          });
+        });
+        document.querySelectorAll('[data-orbit-dot]').forEach(function (dot) {
+          dot.addEventListener('click', function () {
+            setOrbitColorway(dot.getAttribute('data-orbit-dot'));
           });
         });
         document.querySelectorAll('[data-orbit-size]').forEach(function (sb) {
@@ -3034,6 +3087,8 @@
             var prod = findProduct(CATALOG, orbitState.productId) || CATALOG[0];
             var colKey = ORBIT_ORDER[orbitState.index];
             var sz = prod.hasSize ? 'Size ' + orbitState.size : 'One Size';
+            selectPieceButton(prod.id);
+            setBagColorway(colKey);
             addItemToBag(prod.id, colKey, sz, 1);
             openBag(false);
           });
