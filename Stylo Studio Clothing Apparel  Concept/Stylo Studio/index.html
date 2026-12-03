@@ -272,6 +272,22 @@
       animation: badgePop 0.45s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
+    @keyframes modelTurn {
+      0% {
+        opacity: 0.45;
+        transform: perspective(900px) rotateY(-16deg) scale(0.97);
+      }
+
+      100% {
+        opacity: 1;
+        transform: perspective(900px) rotateY(0deg) scale(1);
+      }
+    }
+
+    .model-turn {
+      animation: modelTurn 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
     @media (prefers-reduced-motion: reduce) {
 
       *,
@@ -463,6 +479,12 @@
             Stock</span>
         </div>
       </div>
+      <button id="hero-rotate-btn" type="button"
+        class="inline-flex items-center gap-1 px-2.5 h-9 rounded-[11px] bg-white/[0.08] border border-white/15 hover:bg-white/15 hover:border-stylo-cream/40 text-[11px] font-semibold uppercase tracking-wider text-stylo-bone transition-colors shrink-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-stylo-cream"
+        aria-label="Rotate hero model between front and back view">
+        <span aria-hidden="true">&#8635;</span>
+        <span id="hero-rotate-label">Back</span>
+      </button>
       <button id="chip-add-btn" type="button"
         class="open-bag w-9 h-9 rounded-[11px] bg-stylo-cream text-stylo-deep grid place-items-center font-bold text-lg leading-none transition-transform duration-300 hover:scale-105 active:scale-95 shrink-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-stylo-cream"
         aria-label="Configure and add RETIRED SAINT TEES &amp; CAP to bag">+</button>
@@ -960,7 +982,8 @@
             accent: '#a3181a',
             teeDetail: 'Bone Cream 320 GSM + Crimson Piping',
             capDetail: 'Crimson 280 GSM + Cream Stitch',
-            image: './assets/hero-capsule.jpg'
+            image: './assets/hero-capsule.jpg',
+            backImage: './assets/hero-capsule-back.jpg'
           },
           'obsidian-cream': {
             key: 'obsidian-cream',
@@ -970,7 +993,8 @@
             accent: '#efe2b8',
             teeDetail: 'Obsidian Black 320 GSM + Cream Piping',
             capDetail: 'Obsidian Black 280 GSM + Cream Stitch',
-            image: './assets/obsidian-cream.jpg'
+            image: './assets/obsidian-cream.jpg',
+            backImage: null
           },
           'wine-bone': {
             key: 'wine-bone',
@@ -980,7 +1004,8 @@
             accent: '#efe2b8',
             teeDetail: 'Deep Wine 320 GSM + Bone Piping',
             capDetail: 'Bone Cream 280 GSM + Wine Stitch',
-            image: './assets/wine-bone.jpg'
+            image: './assets/wine-bone.jpg',
+            backImage: null
           },
           'sand-crimson': {
             key: 'sand-crimson',
@@ -990,7 +1015,8 @@
             accent: '#a3181a',
             teeDetail: 'Warm Sandstone 320 GSM + Crimson Piping',
             capDetail: 'Warm Sandstone 280 GSM + Crimson Stitch',
-            image: './assets/sand-crimson.jpg'
+            image: './assets/sand-crimson.jpg',
+            backImage: null
           }
         };
 
@@ -1774,10 +1800,75 @@
         // Collection cards state, colorway switcher & category filters
         var collectionGrid = document.getElementById('collection-grid');
         var activeFilter = 'all';
+        var heroView = 'front';
         var cardSelections = {};
         CATALOG.forEach(function (item) {
-          cardSelections[item.id] = { colorway: item.defaultColorway, size: 'M' };
+          cardSelections[item.id] = { colorway: item.defaultColorway, size: 'M', view: 'front' };
         });
+
+        function toggleHeroView(forceView) {
+          heroView = forceView ? (forceView === 'back' ? 'back' : 'front') : (heroView === 'front' ? 'back' : 'front');
+          var heroImg = document.getElementById('hero-portrait');
+          var heroLbl = document.getElementById('hero-rotate-label');
+          var bone = COLORWAYS['bone-crimson'];
+          if (heroImg && bone) {
+            heroImg.src = heroView === 'back' ? bone.backImage : bone.image;
+            heroImg.alt = heroView === 'back'
+              ? 'Rear studio portrait of the RETIRED SAINT 320 GSM bone-cream tee featuring large centered crimson shield crest and RETIRED SAINT back lettering'
+              : 'Black man in studio portrait wearing the RETIRED SAINT crimson 6-panel cap and heavyweight bone-cream T-shirt with crimson raglan piping';
+            heroImg.classList.remove('model-turn');
+            void heroImg.offsetWidth;
+            heroImg.classList.add('model-turn');
+          }
+          if (heroLbl) {
+            heroLbl.textContent = heroView === 'back' ? 'Front' : 'Back';
+          }
+          return heroView;
+        }
+
+        var heroRotateBtn = document.getElementById('hero-rotate-btn');
+        if (heroRotateBtn) {
+          heroRotateBtn.addEventListener('click', function () {
+            toggleHeroView();
+          });
+        }
+
+        function renderShirtBackSvg(col, sizeClass) {
+          var bodyFill = col.swatch || '#161618';
+          var trim = col.accent || '#efe2b8';
+          return ''
+            + '<div class="relative w-full h-full ' + sizeClass + ' mx-auto flex flex-col items-center justify-end px-2 select-none pointer-events-none model-turn">'
+            + '  <svg viewBox="0 0 360 360" class="w-full h-full max-h-[370px] drop-shadow-[0_24px_50px_rgba(0,0,0,0.7)]" role="img" aria-label="' + col.name + ' rear tee graphic">'
+            + '    <path d="M126 54 Q180 72 234 54 L286 76 L338 168 L286 196 L266 154 L266 346 L94 346 L94 154 L74 196 L22 168 L74 76 Z" fill="' + bodyFill + '" stroke="rgba(255,255,255,0.16)" stroke-width="2" />'
+            + '    <path d="M126 54 Q180 72 234 54 L238 66 Q180 86 122 66 Z" fill="' + bodyFill + '" stroke="rgba(255,255,255,0.22)" stroke-width="1.5" />'
+            + '    <path d="M128 65 Q102 104 94 154" fill="none" stroke="' + trim + '" stroke-width="3.2" stroke-linecap="round" />'
+            + '    <path d="M232 65 Q258 104 266 154" fill="none" stroke="' + trim + '" stroke-width="3.2" stroke-linecap="round" />'
+            + '    <g transform="translate(132 106) scale(3)">'
+            + '      <path d="M6 4H26V15.5C26 21.8 21.8 26.6 16 28.8C10.2 26.6 6 21.8 6 15.5V4Z" fill="none" stroke="' + trim + '" stroke-width="1.9" stroke-linejoin="round" />'
+            + '      <path d="M8.6 6.6H23.4V15.3C23.4 20.3 20 24.2 16 26C12 24.2 8.6 20.3 8.6 15.3V6.6Z" fill="none" stroke="' + trim + '" stroke-width="1.35" stroke-linejoin="round" />'
+            + '      <path d="M16 6.8V26" fill="none" stroke="' + trim + '" stroke-width="1.45" stroke-linecap="round" />'
+            + '      <path d="M9.4 13.4L16 7.4L22.6 13.4M9.1 17.8L16 11.7L22.9 17.8M10.4 21.5L16 16.4L21.6 21.5" fill="none" stroke="' + trim + '" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />'
+            + '    </g>'
+            + '    <text x="180" y="324" text-anchor="middle" fill="' + trim + '" font-family="Georgia, serif" font-weight="700" font-size="21" letter-spacing="2">RETIRED SAINT</text>'
+            + '  </svg>'
+            + '  <span class="mt-1 text-[10px] font-semibold uppercase tracking-widest text-stylo-muted/80">Back Spec Preview &bull; ' + col.shortName + '</span>'
+            + '</div>';
+        }
+
+        function setProductColorway(productId, colorwayKey) {
+          if (cardSelections[productId] && COLORWAYS[colorwayKey]) {
+            cardSelections[productId].colorway = colorwayKey;
+            renderCollectionGrid();
+          }
+        }
+
+        function toggleProductView(productId, forceView) {
+          var sel = cardSelections[productId];
+          var product = findProduct(CATALOG, productId);
+          if (!sel || !product || !product.hasSize) return;
+          sel.view = forceView ? (forceView === 'back' ? 'back' : 'front') : (sel.view === 'front' ? 'back' : 'front');
+          renderCollectionGrid();
+        }
 
         function renderCollectionGrid() {
           if (!collectionGrid) return;
@@ -1793,6 +1884,7 @@
           visibleItems.forEach(function (product) {
             var sel = cardSelections[product.id];
             var col = COLORWAYS[sel.colorway] || COLORWAYS[product.defaultColorway];
+            var isBack = product.hasSize && sel.view === 'back';
             var card = document.createElement('article');
             card.setAttribute('data-product-card', product.id);
             card.className = isSingle
@@ -1842,10 +1934,34 @@
               ? '<span class="text-xs text-stylo-muted line-through ml-1.5">' + STORE_CONFIG.currency + product.comparePrice + '</span>'
               : '';
 
+            var sizeMaxClass = isSingle ? 'max-w-[500px]' : 'max-w-[420px]';
+            var stageVisualHtml = '';
+            if (isBack && col.backImage) {
+              stageVisualHtml = '<img data-card-img src="' + col.backImage + '" alt="' + product.name + ' back view in ' + col.name + '" class="w-full h-full ' + sizeMaxClass + ' mx-auto select-none pointer-events-none ' + product.cardCrop + ' model-turn">';
+            } else if (isBack) {
+              stageVisualHtml = renderShirtBackSvg(col, sizeMaxClass);
+            } else {
+              stageVisualHtml = '<img data-card-img src="' + col.image + '" alt="' + product.name + ' in ' + col.name + '" class="w-full h-full ' + sizeMaxClass + ' mx-auto select-none pointer-events-none ' + product.cardCrop + ' model-turn">';
+            }
+
+            var rotateToggleHtml = product.hasSize
+              ? '<div class="mt-2.5 flex justify-center">'
+              + '  <div class="inline-flex items-center bg-white/[0.05] border border-white/10 rounded-full p-0.5 backdrop-blur-xl">'
+              + '    <button type="button" data-rotate-view="front" aria-pressed="' + String(!isBack) + '" class="px-3 py-1 rounded-full text-[11px] font-semibold uppercase tracking-wider transition-all ' + (!isBack ? 'bg-stylo-cream text-stylo-deep' : 'text-stylo-muted hover:text-stylo-bone') + '">Front</button>'
+              + '    <button type="button" data-rotate-view="back" aria-pressed="' + String(isBack) + '" class="px-3 py-1 rounded-full text-[11px] font-semibold uppercase tracking-wider transition-all ' + (isBack ? 'bg-stylo-cream text-stylo-deep' : 'text-stylo-muted hover:text-stylo-bone') + '">&#8635; Back</button>'
+              + '  </div>'
+              + '</div>'
+              : '';
+
+            var stageActionAttr = product.hasSize ? 'data-stage-rotate role="button" tabindex="0" title="Click or tap to rotate between front and back view"' : '';
+
             card.innerHTML = ''
-              + '<div class="relative w-full aspect-square flex items-end justify-center">'
-              + '  <div class="pointer-events-none absolute inset-0 -z-10" style="background: radial-gradient(62% 58% at 50% 48%, rgba(90, 13, 13, 0.30) 0%, rgba(28, 4, 3, 0) 74%);" aria-hidden="true"></div>'
-              + '  <img data-card-img src="' + col.image + '" alt="' + product.name + ' in ' + col.name + '" class="w-full h-full ' + (isSingle ? 'max-w-[500px]' : 'max-w-[420px]') + ' mx-auto select-none pointer-events-none ' + product.cardCrop + ' transition-opacity duration-300">'
+              + '<div class="flex flex-col">'
+              + '  <div ' + stageActionAttr + ' class="relative w-full aspect-square flex items-end justify-center ' + (product.hasSize ? 'cursor-pointer' : '') + '">'
+              + '    <div class="pointer-events-none absolute inset-0 -z-10" style="background: radial-gradient(62% 58% at 50% 48%, rgba(90, 13, 13, 0.30) 0%, rgba(28, 4, 3, 0) 74%);" aria-hidden="true"></div>'
+              + stageVisualHtml
+              + '  </div>'
+              + rotateToggleHtml
               + '</div>'
               + '<div class="flex flex-col justify-between pt-4 border-t border-white/10 ' + (isSingle ? 'md:pt-0 md:border-t-0' : '') + '">'
               + '  <div>'
@@ -1871,6 +1987,25 @@
               + '</div>';
 
             collectionGrid.appendChild(card);
+
+            var stageEl = card.querySelector('[data-stage-rotate]');
+            if (stageEl) {
+              stageEl.addEventListener('click', function () {
+                toggleProductView(product.id);
+              });
+              stageEl.addEventListener('keydown', function (e) {
+                if (e.key === 'Enter' || e.key === ' ') {
+                  e.preventDefault();
+                  toggleProductView(product.id);
+                }
+              });
+            }
+
+            card.querySelectorAll('[data-rotate-view]').forEach(function (rotBtn) {
+              rotBtn.addEventListener('click', function () {
+                toggleProductView(product.id, rotBtn.getAttribute('data-rotate-view'));
+              });
+            });
 
             card.querySelectorAll('[data-swatch-btn]').forEach(function (swBtn) {
               swBtn.addEventListener('click', function () {
@@ -2111,6 +2246,9 @@
         window.StyloStorefront.setOrderPlatform = setOrderPlatform;
         window.StyloStorefront.submitOrderRequest = submitOrderRequest;
         window.StyloStorefront.openBag = openBag;
+        window.StyloStorefront.toggleHeroView = toggleHeroView;
+        window.StyloStorefront.toggleProductView = toggleProductView;
+        window.StyloStorefront.setProductColorway = setProductColorway;
         window.StyloStorefront.getDrawerState = function () {
           return { productId: state.productId, colorway: state.colorway, hasSize: state.hasSize, size: state.size, platform: state.platform };
         };
