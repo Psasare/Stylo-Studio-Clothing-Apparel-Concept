@@ -1,0 +1,1303 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>STYLO STUDIO - Retired Saint Tees &amp; Cap</title>
+  <link rel="icon" type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none'%3E%3Crect width='32' height='32' rx='8' fill='%23100202'/%3E%3Cpath d='M6 4H26V15.5C26 21.8 21.8 26.6 16 28.8C10.2 26.6 6 21.8 6 15.5V4Z' stroke='%23efe2b8' stroke-width='1.9' stroke-linejoin='round'/%3E%3Cpath d='M8.6 6.6H23.4V15.3C23.4 20.3 20 24.2 16 26C12 24.2 8.6 20.3 8.6 15.3V6.6Z' stroke='%23efe2b8' stroke-width='1.35' stroke-linejoin='round'/%3E%3Cpath d='M16 6.8V26' stroke='%23efe2b8' stroke-width='1.45' stroke-linecap='round'/%3E%3Cpath d='M9.4 13.4L16 7.4L22.6 13.4M9.1 17.8L16 11.7L22.9 17.8M10.4 21.5L16 16.4L21.6 21.5' stroke='%23efe2b8' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap"
+    rel="stylesheet">
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Montserrat', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+            montserrat: ['Montserrat', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+            brand: ['RacingParty', 'Montserrat', 'sans-serif'],
+          },
+          colors: {
+            stylo: {
+              bg: '#1c0403',
+              deep: '#100202',
+              wine: '#5a0d0d',
+              red: '#a3181a',
+              cream: '#efe2b8',
+              bone: '#f5f1ea',
+              muted: '#cbbba0',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    @font-face {
+      font-family: 'RacingParty';
+      src: url('./assets/RacingPartyDemo-woW8Z.ttf') format('truetype');
+      font-weight: normal;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    :root {
+      color-scheme: dark;
+      padding-top: env(safe-area-inset-top, 0px);
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    html {
+      scroll-padding-top: env(safe-area-inset-top, 0px);
+    }
+
+    .hero-frame {
+      background: radial-gradient(85% 85% at 72% 48%, #2a0705 0%, #160303 48%, #100202 82%);
+    }
+
+    .hero-vignette {
+      background: linear-gradient(90deg, rgba(10, 2, 2, 0.84) 0%, rgba(10, 2, 2, 0.35) 45%, transparent 72%);
+    }
+
+    /* Stage 1 (0s - 1.1s): Apple-style subtle light sweep across dark stage before text & image */
+    .beam {
+      background: linear-gradient(180deg, rgba(255, 220, 200, 0), rgba(255, 200, 185, 0.2), rgba(255, 210, 190, 0));
+      animation: sweep 2.1s 0.1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes sweep {
+      0% {
+        opacity: 0;
+        transform: translateX(-65vw) rotate(22deg);
+      }
+
+      35% {
+        opacity: 0.9;
+      }
+
+      100% {
+        opacity: 0;
+        transform: translateX(10vw) rotate(22deg);
+      }
+    }
+
+    /* Stage 2 (0.52s - 1.45s): Stepped cream highlight blocks and Montserrat letters reveal */
+    .headline-block {
+      clip-path: inset(0 100% 0 0);
+      animation: blockWipe 0.58s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .headline-block-1 {
+      animation-delay: 0.52s;
+    }
+
+    .headline-block-2 {
+      animation-delay: 0.68s;
+    }
+
+    .headline-block-3 {
+      animation-delay: 0.84s;
+    }
+
+    @keyframes blockWipe {
+      to {
+        clip-path: inset(0 0 0 0);
+      }
+    }
+
+    .letter-char {
+      display: inline-block;
+      opacity: 0;
+      transform: translateY(105%);
+      animation: letterReveal 0.65s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      animation-delay: calc(0.62s + var(--i, 0) * 26ms);
+    }
+
+    @keyframes letterReveal {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Stage 3 (1.55s - 2.6s): Portrait image glides in after headline letters settle */
+    .hero-portrait-enter {
+      opacity: 0;
+      transform: translateX(24px) scale(1.03);
+      animation: portraitAppear 1.1s 1.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes portraitAppear {
+      to {
+        opacity: 1;
+        transform: translateX(0) scale(1);
+      }
+    }
+
+    /* Stage 4 (1.95s+): Subtext, action buttons, and bottom product chip appear */
+    .copy-enter {
+      opacity: 0;
+      transform: translateY(18px);
+      animation: fadeUp 0.85s 1.95s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .actions-enter {
+      opacity: 0;
+      transform: translateY(18px);
+      animation: fadeUp 0.85s 2.15s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .chip-enter {
+      opacity: 0;
+      transform: translateY(18px);
+      animation: fadeUp 0.85s 2.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes fadeUp {
+      to {
+        opacity: 1;
+        transform: none;
+      }
+    }
+
+    /* Edge fade only on leading/trailing edges; portrait stays 100% opaque and uncropped */
+    .portrait-mask {
+      -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 14%);
+      mask-image: linear-gradient(to bottom, transparent 0%, #000 14%);
+    }
+
+    @media (min-width: 1024px) {
+      .portrait-mask {
+        -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 16%, #000 88%, transparent 100%);
+        mask-image: linear-gradient(to right, transparent 0%, #000 16%, #000 88%, transparent 100%);
+      }
+    }
+
+    /* Apple-inspired fluid scroll reveal with optional stagger delay */
+    .reveal {
+      opacity: 0;
+      transform: translateY(32px) scale(0.985);
+      transition:
+        opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+      transition-delay: var(--reveal-delay, 0ms);
+      will-change: opacity, transform;
+    }
+
+    .reveal.in {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    /* Apple-style cursor spotlight on feature cards */
+    .spotlight-card {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .spotlight-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.35s ease;
+      background: radial-gradient(380px circle at var(--mx, 50%) var(--my, 50%), rgba(239, 226, 184, 0.12), transparent 65%);
+    }
+
+    .spotlight-card:hover::before {
+      opacity: 1;
+    }
+
+    /* Lively micro-interactions: letter hover lift, magnetic buttons, badge pop, 3D card tilt */
+    .letter-char {
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), color 0.22s ease;
+    }
+
+    .letters-ready .letter-char {
+      animation: none;
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .letters-ready .letter-char:hover {
+      transform: translateY(-5px) scale(1.06);
+      color: #a3181a;
+      cursor: default;
+    }
+
+    .portrait-ready {
+      animation: none !important;
+      opacity: 1;
+      transform: translateX(0) scale(1);
+      transition: translate 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .spotlight-card {
+      transform-style: preserve-3d;
+      will-change: transform;
+    }
+
+    .magnetic-btn {
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), translate 0.22s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.25s ease, border-color 0.25s ease;
+    }
+
+    @keyframes badgePop {
+      0% {
+        transform: scale(0.6);
+      }
+
+      55% {
+        transform: scale(1.28);
+      }
+
+      100% {
+        transform: scale(1);
+      }
+    }
+
+    .badge-pop {
+      animation: badgePop 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+
+      *,
+      *::before,
+      *::after {
+        animation: none !important;
+        transition: none !important;
+      }
+
+      .headline-block,
+      .letter-char,
+      .hero-portrait-enter,
+      .copy-enter,
+      .actions-enter,
+      .chip-enter,
+      .reveal {
+        opacity: 1;
+        transform: none;
+        clip-path: none;
+      }
+
+      .beam {
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+
+<body
+  class="bg-stylo-bg text-stylo-bone font-sans leading-relaxed antialiased selection:bg-stylo-cream selection:text-stylo-deep">
+
+  <!-- Top Scroll Progress Hairline -->
+  <div class="fixed top-0 left-0 right-0 z-50 h-[2px] bg-white/[0.04] pointer-events-none" aria-hidden="true">
+    <div id="scroll-progress"
+      class="h-full w-0 bg-gradient-to-r from-stylo-red via-stylo-cream to-stylo-bone transition-[width] duration-75">
+    </div>
+  </div>
+
+  <!-- 1. Apple-Inspired Framed Hero (consistent above-the-fold fit across mobile, laptops & desktops) -->
+  <header
+    class="hero-frame relative isolate overflow-hidden m-2.5 sm:m-4 lg:m-6 rounded-[24px] md:rounded-[32px] border border-white/[0.08] lg:h-[calc(100svh-48px)] lg:min-h-[610px] lg:max-h-[860px] grid grid-rows-[auto_auto_auto_auto] lg:grid-rows-[auto_1fr] shadow-[0_32px_90px_rgba(0,0,0,0.65)]">
+    <div class="hero-vignette absolute inset-0 -z-10" aria-hidden="true"></div>
+    <div
+      class="beam pointer-events-none absolute -top-[20%] left-[36%] w-[24%] h-[150%] rotate-[22deg] blur-[20px] opacity-0 z-0"
+      aria-hidden="true"></div>
+
+    <!-- Navigation: single-line alignment across logo, STYLO STUDIO, nav pill, ORDER NOW & cart -->
+    <nav class="relative z-30 flex items-center justify-between gap-2 lg:gap-6 px-4 py-4 sm:px-6 sm:py-5 lg:px-10 lg:py-6"
+      aria-label="Primary">
+      <div class="flex items-center md:gap-4 lg:gap-8 xl:gap-12">
+        <!-- Brand Logo + STYLO STUDIO Wordmark on one aligned baseline/centerline -->
+        <a href="#top"
+          class="inline-flex items-center gap-2.5 sm:gap-3 h-10 sm:h-11 lg:h-12 text-stylo-cream focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-stylo-cream rounded-lg shrink-0"
+          aria-label="STYLO STUDIO home">
+          <svg class="w-8 h-8 md:w-9 md:h-9 lg:w-11 lg:h-11 shrink-0 text-stylo-cream" viewBox="0 0 32 32" fill="none"
+            aria-hidden="true">
+            <path d="M6 4H26V15.5C26 21.8 21.8 26.6 16 28.8C10.2 26.6 6 21.8 6 15.5V4Z" stroke="currentColor"
+              stroke-width="1.9" stroke-linejoin="round" />
+            <path d="M8.6 6.6H23.4V15.3C23.4 20.3 20 24.2 16 26C12 24.2 8.6 20.3 8.6 15.3V6.6Z" stroke="currentColor"
+              stroke-width="1.35" stroke-linejoin="round" />
+            <path d="M16 6.8V26" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" />
+            <path d="M9.4 13.4L16 7.4L22.6 13.4M9.1 17.8L16 11.7L22.9 17.8M10.4 21.5L16 16.4L21.6 21.5"
+              stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          <span class="inline-flex items-center font-brand font-normal tracking-[0.06em] text-lg sm:text-xl md:text-[22px] lg:text-[28px] leading-none text-stylo-cream drop-shadow-[0_2px_12px_rgba(0,0,0,0.65)] whitespace-nowrap">
+            STYLO STUDIO
+          </span>
+        </a>
+
+        <!-- Desktop glass pill links: matched height, tab-aware links & ORDER trigger -->
+        <div
+          class="hidden md:inline-flex items-center gap-0.5 lg:gap-1 h-10 lg:h-11 bg-white/[0.06] border border-white/[0.09] rounded-full px-1 lg:px-1.5 backdrop-blur-xl shrink-0">
+          <a href="#top"
+            class="inline-flex items-center px-2.5 py-1.5 lg:px-4 lg:py-2 rounded-full text-[11px] lg:text-xs font-semibold uppercase tracking-wider text-stylo-muted hover:bg-white/10 hover:text-stylo-bone transition-colors">DESIGN</a>
+          <a href="#features" data-jump-tab="design"
+            class="inline-flex items-center px-2.5 py-1.5 lg:px-4 lg:py-2 rounded-full text-[11px] lg:text-xs font-semibold uppercase tracking-wider text-stylo-muted hover:bg-white/10 hover:text-stylo-bone transition-colors">FEATURES</a>
+          <a href="#features" data-jump-tab="materials"
+            class="inline-flex items-center px-2.5 py-1.5 lg:px-4 lg:py-2 rounded-full text-[11px] lg:text-xs font-semibold uppercase tracking-wider text-stylo-muted hover:bg-white/10 hover:text-stylo-bone transition-colors">CRAFT</a>
+          <button type="button"
+            class="open-bag inline-flex items-center px-2.5 py-1.5 lg:px-4 lg:py-2 rounded-full text-[11px] lg:text-xs font-semibold uppercase tracking-wider text-stylo-muted hover:bg-white/10 hover:text-stylo-bone transition-colors">ORDER</button>
+        </div>
+      </div>
+
+      <!-- Far Right: Order CTA + Shopping Cart + Mobile Menu Toggle (same height) -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <button id="nav-order-btn" type="button"
+          class="open-bag magnetic-btn inline-flex items-center justify-center h-10 sm:h-11 lg:h-12 bg-stylo-cream text-stylo-deep px-4 sm:px-5 lg:px-7 rounded-full font-bold uppercase tracking-wide text-xs sm:text-sm lg:text-base hover:scale-[1.04] active:scale-[0.97] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-stylo-cream">
+          ORDER NOW
+        </button>
+
+        <button id="nav-cart-btn" type="button"
+          class="open-bag magnetic-btn relative inline-flex items-center justify-center w-10 h-10 sm:w-11 sm:h-11 lg:w-12 lg:h-12 rounded-full bg-white/[0.06] border border-white/15 text-stylo-bone hover:bg-white/12 hover:border-stylo-cream/40 hover:text-stylo-cream backdrop-blur-xl transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-stylo-cream"
+          aria-label="Open shopping cart">
+          <svg class="w-5 h-5 lg:w-[22px] lg:h-[22px]" fill="none" stroke="currentColor" stroke-width="1.8"
+            viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round"
+              d="M2.25 3h1.386c.51 0 .955.343 1.087.835l.383 1.437M7.5 14.25a3 3 0 00-3 3h15.75m-12.75-3h11.218c1.121-2.3 2.1-4.684 2.924-7.138a60.114 60.114 0 00-16.536-1.84M7.5 14.25L5.106 5.272M6 20.25a.75.75 0 11-1.5 0 .75.75 0 011.5 0zm12.75 0a.75.75 0 11-1.5 0 .75.75 0 011.5 0z" />
+          </svg>
+          <span id="bag-badge"
+            class="hidden absolute -top-1 -right-1 min-w-[20px] h-5 px-1.5 rounded-full bg-stylo-red text-stylo-bone text-[11px] font-bold items-center justify-center shadow-md">0</span>
+        </button>
+        <button id="menu-toggle" type="button"
+          class="md:hidden inline-flex items-center justify-center w-11 h-11 rounded-full bg-white/[0.06] border border-white/10 text-stylo-bone hover:bg-white/10 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-stylo-cream"
+          aria-expanded="false" aria-controls="mobile-menu" aria-label="Toggle menu">
+          <svg id="menu-open" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"
+            aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 17h16" />
+          </svg>
+          <svg id="menu-close" class="hidden w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8"
+            viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 6l12 12M18 6l-12 12" />
+          </svg>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-menu"
+      class="hidden md:hidden absolute top-[74px] inset-x-4 z-40 rounded-2xl bg-stylo-deep/95 border border-white/10 backdrop-blur-2xl p-3 space-y-1 shadow-2xl">
+      <a href="#top"
+        class="block px-4 py-2.5 rounded-xl text-sm font-medium uppercase tracking-wider text-stylo-muted hover:bg-white/10 hover:text-stylo-bone transition-colors">DESIGN</a>
+      <a href="#features" data-jump-tab="design"
+        class="block px-4 py-2.5 rounded-xl text-sm font-medium uppercase tracking-wider text-stylo-muted hover:bg-white/10 hover:text-stylo-bone transition-colors">FEATURES</a>
+      <a href="#features" data-jump-tab="materials"
+        class="block px-4 py-2.5 rounded-xl text-sm font-medium uppercase tracking-wider text-stylo-muted hover:bg-white/10 hover:text-stylo-bone transition-colors">CRAFT</a>
+      <button type="button"
+        class="open-bag block w-full text-left px-4 py-2.5 rounded-xl text-sm font-semibold uppercase tracking-wider text-stylo-cream hover:bg-white/10 transition-colors">ORDER</button>
+    </div>
+
+    <!-- Hero Typography & Buttons (Montserrat throughout, guaranteed 3 lines with zero orphan breaks) -->
+    <div id="top"
+      class="relative z-20 flex flex-col items-start justify-center px-5 pt-2 pb-4 sm:px-8 md:px-12 lg:px-14 lg:py-4 lg:pb-24 lg:max-w-[54%]">
+      <!-- Big Heading: stepped solid cream highlight blocks with whitespace-nowrap so lines never wrap mid-word -->
+      <h1 id="hero-heading"
+        class="font-black uppercase tracking-[-0.035em] leading-[0.88] flex flex-col items-start text-[clamp(30px,8.6vw,56px)] sm:text-[clamp(44px,6.8vw,64px)] lg:text-[clamp(40px,4.3vw,76px)]"
+        aria-label="Crafted for every movement">
+        <span
+          class="headline-block headline-block-1 inline-block whitespace-nowrap overflow-hidden bg-stylo-cream text-stylo-deep px-2.5 sm:px-3.5 pt-[0.08em] pb-[0.04em]"
+          data-line="Crafted">Crafted</span>
+        <span
+          class="headline-block headline-block-2 inline-block whitespace-nowrap overflow-hidden bg-stylo-cream text-stylo-deep px-2.5 sm:px-3.5 pt-[0.06em] pb-[0.04em]"
+          data-line="for every">for every</span>
+        <span
+          class="headline-block headline-block-3 inline-block whitespace-nowrap overflow-hidden bg-stylo-cream text-stylo-deep px-2.5 sm:px-3.5 pt-[0.06em] pb-[0.06em]"
+          data-line="movement">movement</span>
+      </h1>
+
+      <!-- Short Text -->
+      <p
+        class="copy-enter mt-3.5 sm:mt-4 max-w-[38ch] text-stylo-muted text-sm lg:text-base font-medium leading-relaxed">
+        A 320 gsm heavyweight cotton tee and structured 6-panel twill cap, tailored as one effortless daily uniform.
+      </p>
+
+      <!-- Buttons: full-width stacked on mobile -> inline pills from sm: upward -->
+      <div class="actions-enter mt-5 sm:mt-6 w-full sm:w-auto flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+        <button id="order-btn" type="button"
+          class="open-bag magnetic-btn inline-flex items-center justify-center bg-stylo-cream text-stylo-deep font-semibold text-sm lg:text-base px-6 py-3 lg:px-7 lg:py-3.5 rounded-full hover:scale-[1.03] active:scale-[0.97] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-stylo-cream whitespace-nowrap">
+          Order Set - GHC300
+        </button>
+        <a href="#features"
+          class="magnetic-btn inline-flex items-center justify-center bg-white/[0.06] border border-white/15 hover:bg-white/12 hover:border-white/30 text-stylo-bone font-medium text-sm lg:text-base px-6 py-3 lg:px-7 lg:py-3.5 rounded-full backdrop-blur-md hover:scale-[1.02] active:scale-[0.98] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-stylo-cream whitespace-nowrap">
+          EXPLORE CRAFT
+        </a>
+      </div>
+      <p id="order-status" class="mt-2.5 text-xs sm:text-sm text-stylo-cream font-medium min-h-[1.25rem]" role="status"
+        aria-live="polite"></p>
+    </div>
+
+    <!-- Direct uncropped 1:1 portrait fitted cleanly inside the hero frame across laptops & desktops -->
+    <img id="hero-portrait" src="./assets/hero-capsule.jpg"
+      alt="Black man in studio portrait wearing the RETIRED SAINT crimson 6-panel cap and heavyweight bone-cream T-shirt with crimson raglan piping"
+      class="hero-portrait-enter portrait-mask relative z-10 mt-2 lg:mt-0 block w-full max-w-[380px] sm:max-w-[440px] mx-auto aspect-square object-contain object-bottom select-none pointer-events-none lg:mx-0 lg:max-w-none lg:absolute lg:bottom-0 lg:top-auto lg:left-[40%] xl:left-[42%] lg:right-auto lg:h-[94%] lg:w-auto lg:object-contain lg:object-bottom">
+
+    <!-- Product Chip: flows cleanly under portrait on mobile/tablet; floats bottom-left on lg: desktop -->
+    <div
+      class="chip-enter relative mx-auto mt-3 mb-5 sm:mb-6 w-[calc(100%-2rem)] max-w-sm lg:w-auto lg:m-0 lg:max-w-none lg:absolute lg:left-14 lg:bottom-6 z-30 flex items-center justify-between lg:justify-start gap-3.5 bg-stylo-deep/85 border border-white/10 backdrop-blur-2xl px-3 py-2.5 rounded-[20px] shadow-2xl transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-0.5 hover:border-stylo-cream/25">
+      <div
+        class="w-[62px] h-[48px] rounded-[12px] overflow-hidden bg-gradient-to-br from-stylo-red to-[#4a0808] shrink-0"
+        aria-hidden="true">
+        <img src="./assets/hero-capsule.jpg" alt=""
+          class="w-full h-full object-cover object-[50%_38%] scale-125 opacity-95">
+      </div>
+      <div class="pr-1">
+        <b class="block font-semibold text-sm text-stylo-bone leading-tight">Retired Saint Tees &amp; Cap</b>
+        <div class="mt-1.5 flex items-center gap-2">
+          <span class="font-bold text-sm text-stylo-cream">GHC300</span>
+          <span
+            class="inline-flex items-center px-2 py-0.5 rounded-full bg-stylo-cream/10 border border-stylo-cream/25 text-[10px] font-semibold uppercase tracking-widest text-stylo-cream/90">In
+            Stock</span>
+        </div>
+      </div>
+      <button id="chip-add-btn" type="button"
+        class="open-bag w-9 h-9 rounded-[11px] bg-stylo-cream text-stylo-deep grid place-items-center font-bold text-lg leading-none transition-transform duration-300 hover:scale-105 active:scale-95 shrink-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-stylo-cream"
+        aria-label="Configure and add RETIRED SAINT TEES &amp; CAP to bag">+</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- 2. Row of Three Apple Bento Feature Cards (mobile grid-cols-1 -> md:grid-cols-3) -->
+    <section id="features" class="max-w-[1280px] mx-auto px-5 py-16 sm:px-10 sm:py-20 md:px-16 lg:px-24 lg:py-24">
+      <div class="mb-10 md:mb-12 flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+        <div>
+          <h2
+            class="reveal font-bold tracking-[-0.03em] leading-[1.06] text-[clamp(30px,5vw,58px)] max-w-[16ch] text-stylo-bone">
+            Two pieces. <span class="text-stylo-muted">One language.</span>
+          </h2>
+          <p class="reveal mt-3 text-stylo-muted text-base sm:text-lg max-w-[46ch]" style="--reveal-delay: 80ms">
+            Every seam on the 320 gsm heavyweight tee and every panel of the 280 gsm twill cap are tuned for comfort and
+            crisp form.
+          </p>
+        </div>
+
+        <!-- Interactive Apple-style Segmented View Switcher -->
+        <div
+          class="reveal inline-flex self-start lg:self-auto bg-white/[0.05] border border-white/10 rounded-full p-1 backdrop-blur-xl"
+          role="tablist" aria-label="Feature view">
+          <button type="button" role="tab" aria-selected="true" data-tab="design"
+            class="feature-tab px-4 py-2 rounded-full text-xs font-semibold uppercase tracking-wider bg-stylo-cream text-stylo-deep transition-all duration-300">
+            Design
+          </button>
+          <button type="button" role="tab" aria-selected="false" data-tab="materials"
+            class="feature-tab px-4 py-2 rounded-full text-xs font-semibold uppercase tracking-wider text-stylo-muted hover:text-stylo-bone transition-all duration-300">
+            Materials
+          </button>
+          <button type="button" role="tab" aria-selected="false" data-tab="care"
+            class="feature-tab px-4 py-2 rounded-full text-xs font-semibold uppercase tracking-wider text-stylo-muted hover:text-stylo-bone transition-all duration-300">
+            Care &amp; Fit
+          </button>
+        </div>
+      </div>
+
+      <!-- Single Row of 3 Interactive Feature Cards -->
+      <div id="cards-row" class="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-6 transition-opacity duration-300">
+        <article
+          class="reveal spotlight-card group bg-gradient-to-b from-white/[0.08] to-white/[0.02] border border-white/[0.09] rounded-[28px] p-7 sm:p-8 flex flex-col justify-between transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1.5 hover:border-stylo-cream/25 hover:bg-white/[0.09] hover:shadow-[0_24px_60px_rgba(0,0,0,0.45)]"
+          style="--reveal-delay: 0ms">
+          <div>
+            <div
+              class="w-11 h-11 rounded-2xl bg-stylo-cream/10 border border-stylo-cream/20 flex items-center justify-center text-stylo-cream mb-6 transition-transform duration-500 group-hover:scale-105"
+              aria-hidden="true">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round"
+                  d="M6 4l3.5 2h5L18 4l3 3.5-2.5 2.5V20h-13V10L3 7.5 6 4z" />
+              </svg>
+            </div>
+            <h3 class="card-title font-bold text-2xl sm:text-[26px] tracking-tight text-stylo-bone leading-tight">
+              Structured Tee</h3>
+            <p class="card-copy mt-3 text-stylo-muted text-sm sm:text-[15px] leading-relaxed">
+              320 gsm double-knit bone-cream organic cotton falls cleanly off the shoulders with a zero-sag ribbed crew
+              collar.
+            </p>
+            <div class="card-detail hidden mt-4 pt-4 border-t border-white/10 text-xs text-stylo-cream/90 space-y-1.5">
+              <p><strong class="text-stylo-bone">Fabric:</strong> 100% combed organic interlock, enzyme pre-shrunk (0%
+                drift)</p>
+              <p><strong class="text-stylo-bone">Fit:</strong> Boxy dropped shoulder, 1x1 high-recovery neck rib</p>
+            </div>
+          </div>
+          <button type="button" aria-expanded="false"
+            class="card-toggle mt-7 flex items-center justify-between w-full text-left text-xs font-semibold uppercase tracking-widest text-stylo-cream/80 hover:text-stylo-cream transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-stylo-cream rounded">
+            <span class="card-tag">Crimson raglan piping</span>
+            <span
+              class="card-plus inline-grid place-items-center w-6 h-6 rounded-full bg-white/10 text-stylo-cream text-sm leading-none transition-transform duration-300">+</span>
+          </button>
+        </article>
+
+        <article
+          class="reveal spotlight-card group bg-gradient-to-b from-white/[0.08] to-white/[0.02] border border-white/[0.09] rounded-[28px] p-7 sm:p-8 flex flex-col justify-between transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1.5 hover:border-stylo-cream/25 hover:bg-white/[0.09] hover:shadow-[0_24px_60px_rgba(0,0,0,0.45)]"
+          style="--reveal-delay: 110ms">
+          <div>
+            <div
+              class="w-11 h-11 rounded-2xl bg-stylo-cream/10 border border-stylo-cream/20 flex items-center justify-center text-stylo-cream mb-6 transition-transform duration-500 group-hover:scale-105"
+              aria-hidden="true">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round"
+                  d="M4 14a8 8 0 0116 0v2H4v-2zm0 2h18l-2 2.5H4V16z" />
+              </svg>
+            </div>
+            <h3 class="card-title font-bold text-2xl sm:text-[26px] tracking-tight text-stylo-bone leading-tight">
+              6-Panel Cap</h3>
+            <p class="card-copy mt-3 text-stylo-muted text-sm sm:text-[15px] leading-relaxed">
+              280 gsm water-repellent crimson twill crown with contrast cream brim stitching and a micro-adjust strap.
+            </p>
+            <div class="card-detail hidden mt-4 pt-4 border-t border-white/10 text-xs text-stylo-cream/90 space-y-1.5">
+              <p><strong class="text-stylo-bone">Crown:</strong> Structured 6-panel brushed twill, stitched ventilation
+                eyelets</p>
+              <p><strong class="text-stylo-bone">Brim:</strong> Multi-row cream stitch with moisture-wicking sweatband
+              </p>
+            </div>
+          </div>
+          <button type="button" aria-expanded="false"
+            class="card-toggle mt-7 flex items-center justify-between w-full text-left text-xs font-semibold uppercase tracking-widest text-stylo-cream/80 hover:text-stylo-cream transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-stylo-cream rounded">
+            <span class="card-tag">Curved memory brim</span>
+            <span
+              class="card-plus inline-grid place-items-center w-6 h-6 rounded-full bg-white/10 text-stylo-cream text-sm leading-none transition-transform duration-300">+</span>
+          </button>
+        </article>
+
+        <article
+          class="reveal spotlight-card group bg-gradient-to-b from-white/[0.08] to-white/[0.02] border border-white/[0.09] rounded-[28px] p-7 sm:p-8 flex flex-col justify-between transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1.5 hover:border-stylo-cream/25 hover:bg-white/[0.09] hover:shadow-[0_24px_60px_rgba(0,0,0,0.45)]"
+          style="--reveal-delay: 220ms">
+          <div>
+            <div
+              class="w-11 h-11 rounded-2xl bg-stylo-cream/10 border border-stylo-cream/20 flex items-center justify-center text-stylo-cream mb-6 transition-transform duration-500 group-hover:scale-105"
+              aria-hidden="true">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 32 32">
+                <path d="M6 4H26V15.5C26 21.8 21.8 26.6 16 28.8C10.2 26.6 6 21.8 6 15.5V4Z" stroke-linejoin="round" />
+                <path d="M8.6 6.6H23.4V15.3C23.4 20.3 20 24.2 16 26C12 24.2 8.6 20.3 8.6 15.3V6.6Z" stroke-width="1.35" stroke-linejoin="round" />
+                <path d="M16 6.8V26" stroke-width="1.45" stroke-linecap="round" />
+                <path d="M9.4 13.4L16 7.4L22.6 13.4M9.1 17.8L16 11.7L22.9 17.8M10.4 21.5L16 16.4L21.6 21.5" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </div>
+            <h3 class="card-title font-bold text-2xl sm:text-[26px] tracking-tight text-stylo-bone leading-tight">
+              Matched Crest</h3>
+            <p class="card-copy mt-3 text-stylo-muted text-sm sm:text-[15px] leading-relaxed">
+              High-density embroidered emblems and 18 SPI reinforced seams pair the bone tee and crimson cap into one
+              durable set.
+            </p>
+            <div class="card-detail hidden mt-4 pt-4 border-t border-white/10 text-xs text-stylo-cream/90 space-y-1.5">
+              <p><strong class="text-stylo-bone">Stitching:</strong> 18 stitches-per-inch lockstitch + bar-tacked cap
+                seams</p>
+              <p><strong class="text-stylo-bone">Embroidery:</strong> Raised RETIRED SAINT front crown &amp; chest crest
+              </p>
+            </div>
+          </div>
+          <button type="button" aria-expanded="false"
+            class="card-toggle mt-7 flex items-center justify-between w-full text-left text-xs font-semibold uppercase tracking-widest text-stylo-cream/80 hover:text-stylo-cream transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-stylo-cream rounded">
+            <span class="card-tag">Capsule 01 signature</span>
+            <span
+              class="card-plus inline-grid place-items-center w-6 h-6 rounded-full bg-white/10 text-stylo-cream text-sm leading-none transition-transform duration-300">+</span>
+          </button>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <!-- 3. Structured Apple-Style Responsive Footer (mobile grid-cols-2 -> md:grid-cols-4) -->
+  <footer id="footer"
+    class="max-w-[1280px] mx-auto px-5 pt-4 pb-12 sm:px-10 md:px-16 lg:px-24 text-stylo-muted text-xs">
+    <div class="border-t border-white/10 pt-8 pb-8 grid grid-cols-2 md:grid-cols-4 gap-8">
+      <div>
+        <h3 class="font-semibold text-stylo-bone mb-3">STYLO STUDIO</h3>
+        <ul class="space-y-2">
+          <li><a href="#top" class="hover:text-stylo-cream transition-colors">Retired Saint Tees &amp; Cap</a></li>
+          <li><a href="#features" data-jump-tab="care" class="hover:text-stylo-cream transition-colors">Craft &amp; Fit</a></li>
+          <li><button type="button" class="open-bag hover:text-stylo-cream transition-colors">Order - GHC300</button></li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="font-semibold text-stylo-bone mb-3">Features</h3>
+        <ul class="space-y-2">
+          <li><a href="#features" data-jump-tab="design" class="hover:text-stylo-cream transition-colors">Structured Tee</a></li>
+          <li><a href="#features" data-jump-tab="design" class="hover:text-stylo-cream transition-colors">6-Panel Cap</a></li>
+          <li><a href="#features" data-jump-tab="design" class="hover:text-stylo-cream transition-colors">Matched Crest</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="font-semibold text-stylo-bone mb-3">Materials</h3>
+        <ul class="space-y-2">
+          <li><a href="#features" data-jump-tab="materials" class="hover:text-stylo-cream transition-colors">320 GSM Knit</a></li>
+          <li><a href="#features" data-jump-tab="materials" class="hover:text-stylo-cream transition-colors">280 GSM Twill</a></li>
+          <li><a href="#features" data-jump-tab="materials" class="hover:text-stylo-cream transition-colors">18 SPI Seams</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="font-semibold text-stylo-bone mb-3">Support</h3>
+        <ul class="space-y-2">
+          <li><button type="button" id="footer-size-guide" class="hover:text-stylo-cream transition-colors">Size Guide</button></li>
+          <li><a href="#features" data-jump-tab="care" class="hover:text-stylo-cream transition-colors">Care Instructions</a></li>
+          <li><button type="button" class="open-bag hover:text-stylo-cream transition-colors">Order &amp; Bag</button></li>
+        </ul>
+      </div>
+    </div>
+
+    <div
+      class="border-t border-white/10 pt-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+      <p>STYLO STUDIO IS AN APPAREL CONCEPT FOR DESIGN PURPOSES.</p>
+      <div class="flex flex-wrap gap-x-5 gap-y-1">
+        <a href="#top" class="hover:text-stylo-cream transition-colors">PRIVACY</a>
+        <a href="#top" class="hover:text-stylo-cream transition-colors">TERMS</a>
+        <a href="#top" class="hover:text-stylo-cream transition-colors">ACCESSIBILITY</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Interactive Apple-Style Slide-Over Order & Itemized Bag Drawer -->
+  <div id="bag-modal" class="fixed inset-0 z-50 hidden" role="dialog" aria-modal="true" aria-labelledby="bag-title">
+    <div id="bag-backdrop"
+      class="absolute inset-0 bg-black/70 backdrop-blur-sm opacity-0 transition-opacity duration-300"></div>
+    <div id="bag-panel"
+      class="absolute inset-x-0 bottom-0 sm:inset-y-0 sm:left-auto sm:right-0 w-full max-h-[92dvh] sm:max-h-none sm:max-w-md bg-stylo-deep/95 border-t sm:border-t-0 sm:border-l border-white/10 backdrop-blur-2xl rounded-t-3xl sm:rounded-none p-6 sm:p-7 flex flex-col justify-between overflow-y-auto shadow-2xl translate-y-full sm:translate-y-0 sm:translate-x-full transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]">
+      <div>
+        <div class="flex items-center justify-between pb-4 border-b border-white/10">
+          <div>
+            <p class="text-[11px] font-semibold uppercase tracking-[0.18em] text-stylo-cream/80">Stylo Studio Capsule 01</p>
+            <h2 id="bag-title" class="text-xl font-bold text-stylo-bone mt-0.5">Configure &amp; Bag</h2>
+          </div>
+          <button id="bag-close" type="button"
+            class="w-9 h-9 rounded-full bg-white/[0.08] hover:bg-white/15 text-stylo-bone grid place-items-center transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-stylo-cream"
+            aria-label="Close order drawer">&times;</button>
+        </div>
+
+        <!-- Product Summary -->
+        <div class="mt-4 flex items-center gap-4 bg-white/[0.04] border border-white/[0.08] rounded-2xl p-3">
+          <img src="./assets/hero-capsule.jpg" alt="RETIRED SAINT TEES and CAP"
+            class="w-16 h-16 rounded-xl object-cover object-[50%_38%] shrink-0">
+          <div>
+            <p class="font-semibold text-sm text-stylo-bone">RETIRED SAINT TEES &amp; CAP</p>
+            <p id="bag-summary" class="text-xs text-stylo-muted mt-0.5">Complete 2-Piece Set &bull; Size M</p>
+            <p id="bag-unit-price" class="text-sm font-bold text-stylo-cream mt-1">GHC300</p>
+          </div>
+        </div>
+
+        <!-- Option Selector -->
+        <div class="mt-5">
+          <p class="text-xs font-semibold uppercase tracking-wider text-stylo-muted mb-2">Select Piece</p>
+          <div class="grid grid-cols-1 gap-2" id="option-group">
+            <button type="button" data-label="Complete 2-Piece Set" data-price="300" data-has-size="true"
+              class="option-pill flex items-center justify-between px-4 py-2.5 rounded-xl border border-stylo-cream bg-stylo-cream/10 text-stylo-bone text-xs sm:text-sm font-semibold transition-all">
+              <span>Tee &amp; Cap Set</span>
+              <span class="text-stylo-cream">GHC300</span>
+            </button>
+            <button type="button" data-label="320 GSM Tee Only" data-price="200" data-has-size="true"
+              class="option-pill flex items-center justify-between px-4 py-2.5 rounded-xl border border-white/10 bg-white/[0.03] text-stylo-muted hover:border-white/25 text-xs sm:text-sm font-medium transition-all">
+              <span>Heavyweight Tee Only</span>
+              <span>GHC200</span>
+            </button>
+            <button type="button" data-label="RETIRED SAINT Cap Only" data-price="120" data-has-size="false"
+              class="option-pill flex items-center justify-between px-4 py-2.5 rounded-xl border border-white/10 bg-white/[0.03] text-stylo-muted hover:border-white/25 text-xs sm:text-sm font-medium transition-all">
+              <span>6-Panel Cap Only</span>
+              <span>GHC120</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Size Selector + Collapsible Size Guide -->
+        <div id="size-section" class="mt-5">
+          <div class="flex items-center justify-between mb-2">
+            <p class="text-xs font-semibold uppercase tracking-wider text-stylo-muted">Tee Size</p>
+            <button id="size-guide-toggle" type="button" aria-expanded="false"
+              class="text-[11px] font-semibold text-stylo-cream/85 hover:text-stylo-cream underline underline-offset-4 transition-colors">
+              Size guide
+            </button>
+          </div>
+          <div class="grid grid-cols-6 gap-2" id="size-group">
+            <button type="button" data-size="XS"
+              class="size-pill py-2 rounded-xl border border-white/10 bg-white/[0.03] text-xs font-semibold text-stylo-muted hover:border-white/30 transition-all">XS</button>
+            <button type="button" data-size="S"
+              class="size-pill py-2 rounded-xl border border-white/10 bg-white/[0.03] text-xs font-semibold text-stylo-muted hover:border-white/30 transition-all">S</button>
+            <button type="button" data-size="M"
+              class="size-pill py-2 rounded-xl border border-stylo-cream bg-stylo-cream text-stylo-deep text-xs font-bold transition-all">M</button>
+            <button type="button" data-size="L"
+              class="size-pill py-2 rounded-xl border border-white/10 bg-white/[0.03] text-xs font-semibold text-stylo-muted hover:border-white/30 transition-all">L</button>
+            <button type="button" data-size="XL"
+              class="size-pill py-2 rounded-xl border border-white/10 bg-white/[0.03] text-xs font-semibold text-stylo-muted hover:border-white/30 transition-all">XL</button>
+            <button type="button" data-size="XXL"
+              class="size-pill py-2 rounded-xl border border-white/10 bg-white/[0.03] text-xs font-semibold text-stylo-muted hover:border-white/30 transition-all">XXL</button>
+          </div>
+          <div id="size-guide-panel" class="hidden mt-3 rounded-xl bg-white/[0.04] border border-white/10 p-3 text-[11px] text-stylo-muted">
+            <div class="grid grid-cols-3 font-semibold text-stylo-bone pb-1.5 mb-1.5 border-b border-white/10">
+              <span>Size</span><span>Chest (cm)</span><span>Length (cm)</span>
+            </div>
+            <div class="grid grid-cols-3 gap-y-1">
+              <span>XS / S</span><span>104 / 110</span><span>68 / 70</span>
+              <span>M / L</span><span>116 / 122</span><span>72 / 75</span>
+              <span>XL / XXL</span><span>128 / 134</span><span>77 / 79</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Cap One-Size Note (shown when Cap Only is selected) -->
+        <div id="cap-size-note" class="hidden mt-5 rounded-xl bg-white/[0.04] border border-white/10 px-3.5 py-2.5 text-xs text-stylo-muted">
+          <strong class="text-stylo-bone">Fit:</strong> One size fits most (55–61 cm adjustable brushed-metal buckle strap)
+        </div>
+
+        <!-- Quantity + Add Button -->
+        <div class="mt-5 flex items-center justify-between gap-3">
+          <div class="flex items-center gap-2.5 bg-white/[0.05] border border-white/10 rounded-full p-1">
+            <button id="qty-minus" type="button"
+              class="w-8 h-8 rounded-full hover:bg-white/10 text-stylo-bone font-bold transition-colors"
+              aria-label="Decrease quantity">-</button>
+            <span id="qty-value" class="w-5 text-center text-sm font-semibold text-stylo-bone">1</span>
+            <button id="qty-plus" type="button"
+              class="w-8 h-8 rounded-full hover:bg-white/10 text-stylo-bone font-bold transition-colors"
+              aria-label="Increase quantity">+</button>
+          </div>
+          <button id="confirm-order-btn" type="button"
+            class="flex-1 bg-stylo-cream text-stylo-deep font-bold text-xs sm:text-sm py-3 rounded-full transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:scale-[1.02] active:scale-[0.98] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-stylo-cream">
+            ADD TO BAG - GHC300
+          </button>
+        </div>
+
+        <p id="drawer-feedback" class="mt-2.5 text-xs text-stylo-cream font-medium min-h-[1rem]" role="status"
+          aria-live="polite"></p>
+
+        <!-- Itemized Shopping Bag List -->
+        <div class="mt-4 pt-4 border-t border-white/10">
+          <div class="flex items-center justify-between mb-2.5">
+            <span class="text-xs font-semibold uppercase tracking-wider text-stylo-muted">In Your Bag</span>
+            <button id="clear-bag-btn" type="button"
+              class="hidden text-[11px] font-semibold text-stylo-muted hover:text-stylo-cream transition-colors">
+              Clear all
+            </button>
+          </div>
+          <ul id="cart-items-list" class="space-y-2 text-xs">
+            <li class="text-stylo-muted/75 py-2">Your bag is empty. Select a piece above to add it.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Bag Subtotal Footer -->
+      <div class="pt-4 mt-5 border-t border-white/10">
+        <div class="flex items-center justify-between">
+          <span class="text-sm text-stylo-muted">Bag Subtotal</span>
+          <span id="bag-total" class="text-xl font-bold text-stylo-cream">GHC0</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Floating Toast Notification when item added -->
+  <div id="bag-toast"
+    class="pointer-events-none fixed bottom-5 right-5 z-50 flex items-center gap-3 rounded-2xl bg-stylo-deep/95 border border-stylo-cream/30 backdrop-blur-2xl px-4 py-3 text-xs sm:text-sm font-medium text-stylo-bone shadow-2xl opacity-0 translate-y-4 transition-all duration-300"
+    role="status" aria-live="polite">
+    <span
+      class="w-6 h-6 rounded-full bg-emerald-500/20 text-emerald-300 grid place-items-center font-bold">&#10003;</span>
+    <span id="bag-toast-text">Added to bag</span>
+  </div>
+
+  <script>
+      (function () {
+        var prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+        // Split each hero headline line into individual animated letters so they reveal before the portrait appears
+        var headingEl = document.getElementById('hero-heading');
+        var lines = document.querySelectorAll('#hero-heading [data-line]');
+        var letterIndex = 0;
+        lines.forEach(function (lineEl) {
+          var text = lineEl.getAttribute('data-line') || '';
+          lineEl.textContent = '';
+          for (var i = 0; i < text.length; i++) {
+            var span = document.createElement('span');
+            span.className = 'letter-char';
+            span.style.setProperty('--i', letterIndex);
+            span.textContent = text[i] === ' ' ? '\u00A0' : text[i];
+            lineEl.appendChild(span);
+            letterIndex++;
+          }
+        });
+
+        // Enable interactive letter hover bounce once the entrance animation completes
+        if (headingEl && !prefersReduced) {
+          setTimeout(function () { headingEl.classList.add('letters-ready'); }, 2000);
+        } else if (headingEl) {
+          headingEl.classList.add('letters-ready');
+        }
+
+        // Top scroll progress bar
+        var scrollBar = document.getElementById('scroll-progress');
+        if (scrollBar) {
+          var updateProgress = function () {
+            var docH = document.documentElement.scrollHeight - window.innerHeight;
+            var pct = docH > 0 ? Math.min(100, Math.max(0, (window.scrollY / docH) * 100)) : 0;
+            scrollBar.style.width = pct.toFixed(1) + '%';
+          };
+          window.addEventListener('scroll', updateProgress, { passive: true });
+          updateProgress();
+        }
+
+        // Gentle pointer parallax on the hero portrait after entrance completes
+        var portrait = document.getElementById('hero-portrait');
+        var heroEl = document.querySelector('header.hero-frame');
+        if (portrait && heroEl && !prefersReduced && window.matchMedia('(pointer: fine)').matches) {
+          setTimeout(function () {
+            portrait.classList.add('portrait-ready');
+            heroEl.addEventListener('mousemove', function (e) {
+              var rect = heroEl.getBoundingClientRect();
+              var dx = ((e.clientX - rect.left) / rect.width - 0.5) * 14;
+              var dy = ((e.clientY - rect.top) / rect.height - 0.5) * 10;
+              portrait.style.translate = dx.toFixed(1) + 'px ' + dy.toFixed(1) + 'px';
+            });
+            heroEl.addEventListener('mouseleave', function () {
+              portrait.style.translate = '0px 0px';
+            });
+          }, 2700);
+        }
+
+        // Magnetic micro-pull on primary buttons
+        if (!prefersReduced && window.matchMedia('(pointer: fine)').matches) {
+          document.querySelectorAll('.magnetic-btn').forEach(function (btn) {
+            btn.addEventListener('mousemove', function (e) {
+              var rect = btn.getBoundingClientRect();
+              var mx = ((e.clientX - rect.left) / rect.width - 0.5) * 8;
+              var my = ((e.clientY - rect.top) / rect.height - 0.5) * 6;
+              btn.style.translate = mx.toFixed(1) + 'px ' + my.toFixed(1) + 'px';
+            });
+            btn.addEventListener('mouseleave', function () {
+              btn.style.translate = '0px 0px';
+            });
+          });
+        }
+
+        // Apple-style scroll reveal via IntersectionObserver
+        var els = document.querySelectorAll('.reveal');
+        if (!('IntersectionObserver' in window)) {
+          els.forEach(function (e) { e.classList.add('in'); });
+        } else {
+          var io = new IntersectionObserver(function (entries) {
+            entries.forEach(function (entry) {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('in');
+                io.unobserve(entry.target);
+              }
+            });
+          }, { threshold: 0.16 });
+          els.forEach(function (e) { io.observe(e); });
+        }
+
+        // Apple-style cursor spotlight + subtle 3D card tilt across the 3 feature cards
+        document.querySelectorAll('.spotlight-card').forEach(function (card) {
+          card.addEventListener('mousemove', function (e) {
+            var rect = card.getBoundingClientRect();
+            var x = e.clientX - rect.left;
+            var y = e.clientY - rect.top;
+            card.style.setProperty('--mx', x + 'px');
+            card.style.setProperty('--my', y + 'px');
+            if (!prefersReduced && window.matchMedia('(pointer: fine)').matches) {
+              var rx = ((0.5 - y / rect.height) * 6).toFixed(2);
+              var ry = ((x / rect.width - 0.5) * 6).toFixed(2);
+              card.style.transform = 'perspective(900px) rotateX(' + rx + 'deg) rotateY(' + ry + 'deg) translateY(-6px)';
+            }
+          });
+          card.addEventListener('mouseleave', function () {
+            card.style.transform = '';
+          });
+        });
+
+        // Segmented tab switcher updating the 3 feature cards + expandable details dynamically
+        var tabData = {
+          design: [
+            {
+              title: 'Structured Tee',
+              copy: '320 gsm double-knit bone-cream organic cotton falls cleanly off the shoulders with a zero-sag ribbed crew collar.',
+              tag: 'Crimson raglan piping',
+              details: ['<strong>Fabric:</strong> 100% combed organic interlock, enzyme pre-shrunk (0% drift)', '<strong>Fit:</strong> Boxy dropped shoulder, 1x1 high-recovery neck rib']
+            },
+            {
+              title: '6-Panel Cap',
+              copy: '280 gsm water-repellent crimson twill crown with contrast cream brim stitching and a micro-adjust strap.',
+              tag: 'Curved memory brim',
+              details: ['<strong>Crown:</strong> Structured 6-panel brushed twill, stitched ventilation eyelets', '<strong>Brim:</strong> Multi-row cream stitch with moisture-wicking sweatband']
+            },
+            {
+              title: 'Matched Crest',
+              copy: 'High-density embroidered emblems and 18 SPI reinforced seams pair the bone tee and crimson cap into one durable set.',
+              tag: 'Capsule 01 signature',
+              details: ['<strong>Stitching:</strong> 18 stitches-per-inch lockstitch + bar-tacked cap seams', '<strong>Embroidery:</strong> Raised RETIRED SAINT front crown &amp; chest crest']
+            }
+          ],
+          materials: [
+            {
+              title: '320 GSM Interlock',
+              copy: 'Long-staple combed organic cotton milled double-knit for breathable weight and clean architectural drape.',
+              tag: '0% pre-shrunk drift',
+              details: ['<strong>Yarn:</strong> Dual-ply combed ring-spun organic cotton', '<strong>Finish:</strong> Enzyme-washed matte hand-feel with zero pilling']
+            },
+            {
+              title: '280 GSM Twill',
+              copy: 'Brushed deep crimson cotton twill treated with a light water-repellent finish and stitched eyelets.',
+              tag: 'Breathable crown',
+              details: ['<strong>Shell:</strong> Tight-weave crimson twill holding crisp panel curves', '<strong>Hardware:</strong> Brushed metal buckle closure with tucked tail']
+            },
+            {
+              title: '18 SPI Lockstitch',
+              copy: 'High-tension thread density reinforces shoulder seams, hem recovery, and bar-tacked cap panels.',
+              tag: 'Built for daily wear',
+              details: ['<strong>Piping:</strong> Double-needle coverstitch along raglan curves', '<strong>Longevity:</strong> Tested across 100+ cold wash cycles']
+            }
+          ],
+          care: [
+            {
+              title: 'Relaxed Boxy Fit',
+              copy: 'Dropped shoulder cut across XS–XXL; take your true size for an effortless drape or size down for closer fit.',
+              tag: 'True to size',
+              details: ['<strong>Chest Range:</strong> 104 cm (XS) up to 134 cm (XXL)', '<strong>Styling:</strong> Slightly cropped boxy hem sits cleanly at mid-hip']
+            },
+            {
+              title: 'Cold Gentle Wash',
+              copy: 'Turn the tee inside out on a cold 30°C wash and lay flat to dry so the collar rib and piping stay crisp.',
+              tag: 'Zero tumble heat',
+              details: ['<strong>Detergent:</strong> Mild liquid wash without bleach or softeners', '<strong>Press:</strong> Low steam from inside only, avoiding chest crest']
+            },
+            {
+              title: 'Cap Spot Care',
+              copy: 'Brush off dust with a soft lint brush and spot-clean the sweatband with cool water to keep the crown structured.',
+              tag: 'One size adjustable',
+              details: ['<strong>Sizing:</strong> Adjustable 55–61 cm crown circumference', '<strong>Storage:</strong> Store upright away from direct heat to keep brim curve']
+            }
+          ]
+        };
+
+        var cardsRow = document.getElementById('cards-row');
+        var cardEls = cardsRow ? cardsRow.querySelectorAll('article') : [];
+
+        function activateFeatureTab(key) {
+          var items = tabData[key];
+          if (!items || !cardsRow) return;
+          document.querySelectorAll('.feature-tab').forEach(function (b) {
+            var isTarget = b.getAttribute('data-tab') === key;
+            b.setAttribute('aria-selected', String(isTarget));
+            b.className = isTarget
+              ? 'feature-tab px-4 py-2 rounded-full text-xs font-semibold uppercase tracking-wider bg-stylo-cream text-stylo-deep transition-all duration-300'
+              : 'feature-tab px-4 py-2 rounded-full text-xs font-semibold uppercase tracking-wider text-stylo-muted hover:text-stylo-bone transition-all duration-300';
+          });
+
+          cardsRow.style.opacity = '0.35';
+          setTimeout(function () {
+            cardEls.forEach(function (card, idx) {
+              var item = items[idx];
+              if (!item) return;
+              card.querySelector('.card-title').textContent = item.title;
+              card.querySelector('.card-copy').textContent = item.copy;
+              card.querySelector('.card-tag').textContent = item.tag;
+              var detailEl = card.querySelector('.card-detail');
+              if (detailEl && item.details) {
+                detailEl.innerHTML = '<p>' + item.details[0] + '</p><p>' + item.details[1] + '</p>';
+              }
+            });
+            cardsRow.style.opacity = '1';
+          }, 140);
+        }
+
+        document.querySelectorAll('.feature-tab').forEach(function (tabBtn) {
+          tabBtn.addEventListener('click', function () {
+            activateFeatureTab(tabBtn.getAttribute('data-tab'));
+          });
+        });
+
+        document.querySelectorAll('[data-jump-tab]').forEach(function (link) {
+          link.addEventListener('click', function () {
+            activateFeatureTab(link.getAttribute('data-jump-tab'));
+          });
+        });
+
+        // Expand/collapse craft details inside each feature card
+        document.querySelectorAll('.card-toggle').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            var article = btn.closest('article');
+            var detail = article ? article.querySelector('.card-detail') : null;
+            var plus = btn.querySelector('.card-plus');
+            if (!detail) return;
+            var isOpen = !detail.classList.contains('hidden');
+            detail.classList.toggle('hidden');
+            btn.setAttribute('aria-expanded', String(!isOpen));
+            if (plus) plus.style.transform = isOpen ? 'rotate(0deg)' : 'rotate(45deg)';
+          });
+        });
+
+        // Mobile menu drawer toggle
+        var toggle = document.getElementById('menu-toggle');
+        var menu = document.getElementById('mobile-menu');
+        var iconOpen = document.getElementById('menu-open');
+        var iconClose = document.getElementById('menu-close');
+
+        if (toggle && menu) {
+          toggle.addEventListener('click', function () {
+            var isOpen = !menu.classList.contains('hidden');
+            menu.classList.toggle('hidden');
+            iconOpen.classList.toggle('hidden');
+            iconClose.classList.toggle('hidden');
+            toggle.setAttribute('aria-expanded', String(!isOpen));
+          });
+
+          menu.querySelectorAll('a').forEach(function (link) {
+            link.addEventListener('click', function () {
+              menu.classList.add('hidden');
+              iconOpen.classList.remove('hidden');
+              iconClose.classList.add('hidden');
+              toggle.setAttribute('aria-expanded', 'false');
+            });
+          });
+        }
+
+        // Slide-over Order & Itemized Bag Drawer interactivity
+        var modal = document.getElementById('bag-modal');
+        var backdrop = document.getElementById('bag-backdrop');
+        var panel = document.getElementById('bag-panel');
+        var closeBtn = document.getElementById('bag-close');
+        var orderStatus = document.getElementById('order-status');
+        var bagBadge = document.getElementById('bag-badge');
+        var summaryEl = document.getElementById('bag-summary');
+        var unitPriceEl = document.getElementById('bag-unit-price');
+        var totalEl = document.getElementById('bag-total');
+        var qtyEl = document.getElementById('qty-value');
+        var confirmBtn = document.getElementById('confirm-order-btn');
+        var drawerFeedback = document.getElementById('drawer-feedback');
+        var sizeSection = document.getElementById('size-section');
+        var capSizeNote = document.getElementById('cap-size-note');
+        var sizeGuideToggle = document.getElementById('size-guide-toggle');
+        var sizeGuidePanel = document.getElementById('size-guide-panel');
+        var cartListEl = document.getElementById('cart-items-list');
+        var clearBagBtn = document.getElementById('clear-bag-btn');
+        var lastFocusedEl = null;
+
+        var state = { label: 'Complete 2-Piece Set', price: 300, hasSize: true, size: 'M', qty: 1, cart: [] };
+
+        function syncBagUI() {
+          var draftTotal = state.price * state.qty;
+          var sizeLabel = state.hasSize ? 'Size ' + state.size : 'One Size';
+          summaryEl.textContent = state.label + ' \u2022 ' + sizeLabel;
+          unitPriceEl.textContent = 'GHC' + state.price;
+          qtyEl.textContent = String(state.qty);
+          confirmBtn.textContent = 'ADD TO BAG - GHC' + draftTotal;
+
+          if (sizeSection && capSizeNote) {
+            sizeSection.classList.toggle('hidden', !state.hasSize);
+            capSizeNote.classList.toggle('hidden', state.hasSize);
+          }
+        }
+
+        function renderCart() {
+          var totalCount = 0;
+          var bagTotal = 0;
+          state.cart.forEach(function (item) {
+            totalCount += item.qty;
+            bagTotal += item.price * item.qty;
+          });
+
+          totalEl.textContent = 'GHC' + bagTotal;
+          if (totalCount > 0) {
+            bagBadge.textContent = String(totalCount);
+            bagBadge.classList.remove('hidden');
+            bagBadge.classList.add('inline-flex');
+            orderStatus.textContent = totalCount + ' item(s) in bag (GHC' + bagTotal + ')';
+            clearBagBtn.classList.remove('hidden');
+          } else {
+            bagBadge.textContent = '0';
+            bagBadge.classList.add('hidden');
+            bagBadge.classList.remove('inline-flex');
+            orderStatus.textContent = '';
+            clearBagBtn.classList.add('hidden');
+          }
+
+          if (state.cart.length === 0) {
+            cartListEl.innerHTML = '<li class="text-stylo-muted/75 py-2">Your bag is empty. Select a piece above to add it.</li>';
+            return;
+          }
+
+          cartListEl.innerHTML = '';
+          state.cart.forEach(function (item, idx) {
+            var li = document.createElement('li');
+            li.className = 'flex items-center justify-between gap-3 rounded-xl bg-white/[0.04] border border-white/[0.08] px-3 py-2.5';
+
+            var info = document.createElement('div');
+            info.innerHTML = '<p class="font-semibold text-stylo-bone"></p><p class="text-[11px] text-stylo-muted"></p>';
+            info.firstChild.textContent = item.label + ' (' + item.sizeLabel + ')';
+            info.lastChild.textContent = 'GHC' + item.price + ' each';
+
+            var controls = document.createElement('div');
+            controls.className = 'flex items-center gap-1.5 shrink-0';
+
+            var decBtn = document.createElement('button');
+            decBtn.type = 'button';
+            decBtn.className = 'w-6 h-6 rounded-full bg-white/10 hover:bg-white/20 text-stylo-bone font-bold';
+            decBtn.setAttribute('aria-label', 'Decrease item quantity');
+            decBtn.textContent = '-';
+            decBtn.addEventListener('click', function () {
+              if (item.qty > 1) { item.qty--; } else { state.cart.splice(idx, 1); }
+              renderCart();
+            });
+
+            var countSpan = document.createElement('span');
+            countSpan.className = 'w-5 text-center font-semibold text-stylo-bone';
+            countSpan.textContent = String(item.qty);
+
+            var incBtn = document.createElement('button');
+            incBtn.type = 'button';
+            incBtn.className = 'w-6 h-6 rounded-full bg-white/10 hover:bg-white/20 text-stylo-bone font-bold';
+            incBtn.setAttribute('aria-label', 'Increase item quantity');
+            incBtn.textContent = '+';
+            incBtn.addEventListener('click', function () {
+              if (item.qty < 10) { item.qty++; renderCart(); }
+            });
+
+            var remBtn = document.createElement('button');
+            remBtn.type = 'button';
+            remBtn.className = 'ml-1 text-[11px] text-stylo-muted hover:text-stylo-cream px-1.5 py-0.5 rounded';
+            remBtn.setAttribute('aria-label', 'Remove item');
+            remBtn.textContent = 'Remove';
+            remBtn.addEventListener('click', function () {
+              state.cart.splice(idx, 1);
+              renderCart();
+            });
+
+            controls.appendChild(decBtn);
+            controls.appendChild(countSpan);
+            controls.appendChild(incBtn);
+            controls.appendChild(remBtn);
+            li.appendChild(info);
+            li.appendChild(controls);
+            cartListEl.appendChild(li);
+          });
+        }
+
+        function openBag(showSizeGuide) {
+          lastFocusedEl = document.activeElement;
+          if (menu && !menu.classList.contains('hidden')) {
+            menu.classList.add('hidden');
+            iconOpen.classList.remove('hidden');
+            iconClose.classList.add('hidden');
+            toggle.setAttribute('aria-expanded', 'false');
+          }
+          if (showSizeGuide && sizeGuidePanel && sizeGuideToggle) {
+            state.hasSize = true;
+            syncBagUI();
+            sizeGuidePanel.classList.remove('hidden');
+            sizeGuideToggle.setAttribute('aria-expanded', 'true');
+          }
+          modal.classList.remove('hidden');
+          drawerFeedback.textContent = '';
+          void panel.offsetWidth;
+          backdrop.classList.remove('opacity-0');
+          panel.classList.remove('translate-y-full', 'sm:translate-x-full');
+          document.body.style.overflow = 'hidden';
+          if (closeBtn) closeBtn.focus();
+        }
+
+        function closeBag() {
+          backdrop.classList.add('opacity-0');
+          panel.classList.add('translate-y-full', 'sm:translate-x-full');
+          setTimeout(function () {
+            modal.classList.add('hidden');
+            document.body.style.overflow = '';
+            if (lastFocusedEl && typeof lastFocusedEl.focus === 'function') lastFocusedEl.focus();
+          }, 300);
+        }
+
+        document.querySelectorAll('.open-bag').forEach(function (el) {
+          el.addEventListener('click', function () { openBag(false); });
+        });
+        var footerSizeGuide = document.getElementById('footer-size-guide');
+        if (footerSizeGuide) {
+          footerSizeGuide.addEventListener('click', function () { openBag(true); });
+        }
+        if (sizeGuideToggle && sizeGuidePanel) {
+          sizeGuideToggle.addEventListener('click', function () {
+            var isOpen = !sizeGuidePanel.classList.contains('hidden');
+            sizeGuidePanel.classList.toggle('hidden');
+            sizeGuideToggle.setAttribute('aria-expanded', String(!isOpen));
+          });
+        }
+        if (closeBtn) closeBtn.addEventListener('click', closeBag);
+        if (backdrop) backdrop.addEventListener('click', closeBag);
+        document.addEventListener('keydown', function (e) {
+          if (e.key === 'Escape' && !modal.classList.contains('hidden')) closeBag();
+        });
+
+        document.querySelectorAll('.option-pill').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            state.label = btn.getAttribute('data-label');
+            state.price = Number(btn.getAttribute('data-price'));
+            state.hasSize = btn.getAttribute('data-has-size') !== 'false';
+            document.querySelectorAll('.option-pill').forEach(function (b) {
+              b.className = 'option-pill flex items-center justify-between px-4 py-2.5 rounded-xl border border-white/10 bg-white/[0.03] text-stylo-muted hover:border-white/25 text-xs sm:text-sm font-medium transition-all';
+            });
+            btn.className = 'option-pill flex items-center justify-between px-4 py-2.5 rounded-xl border border-stylo-cream bg-stylo-cream/10 text-stylo-bone text-xs sm:text-sm font-semibold transition-all';
+            syncBagUI();
+          });
+        });
+
+        document.querySelectorAll('.size-pill').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            state.size = btn.getAttribute('data-size');
+            document.querySelectorAll('.size-pill').forEach(function (b) {
+              b.className = 'size-pill py-2 rounded-xl border border-white/10 bg-white/[0.03] text-xs font-semibold text-stylo-muted hover:border-white/30 transition-all';
+            });
+            btn.className = 'size-pill py-2 rounded-xl border border-stylo-cream bg-stylo-cream text-stylo-deep text-xs font-bold transition-all';
+            syncBagUI();
+          });
+        });
+
+        document.getElementById('qty-minus').addEventListener('click', function () {
+          if (state.qty > 1) { state.qty--; syncBagUI(); }
+        });
+        document.getElementById('qty-plus').addEventListener('click', function () {
+          if (state.qty < 10) { state.qty++; syncBagUI(); }
+        });
+
+        if (clearBagBtn) {
+          clearBagBtn.addEventListener('click', function () {
+            state.cart = [];
+            drawerFeedback.textContent = 'Bag cleared.';
+            renderCart();
+          });
+        }
+
+        var toastEl = document.getElementById('bag-toast');
+        var toastText = document.getElementById('bag-toast-text');
+        var toastTimer = null;
+
+        confirmBtn.addEventListener('click', function () {
+          var sizeLabel = state.hasSize ? 'Size ' + state.size : 'One Size';
+          var existing = state.cart.find(function (item) {
+            return item.label === state.label && item.sizeLabel === sizeLabel;
+          });
+          if (existing) {
+            existing.qty = Math.min(20, existing.qty + state.qty);
+          } else {
+            state.cart.push({ label: state.label, price: state.price, sizeLabel: sizeLabel, qty: state.qty });
+          }
+
+          renderCart();
+          bagBadge.classList.remove('badge-pop');
+          void bagBadge.offsetWidth;
+          bagBadge.classList.add('badge-pop');
+
+          var addedTotal = state.price * state.qty;
+          drawerFeedback.textContent = 'Added ' + state.qty + 'x ' + state.label + ' (' + sizeLabel + ') - GHC' + addedTotal;
+          if (toastEl && toastText) {
+            toastText.textContent = 'Added ' + state.qty + 'x ' + state.label + ' (' + sizeLabel + ')';
+            toastEl.classList.remove('opacity-0', 'translate-y-4');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(function () {
+              toastEl.classList.add('opacity-0', 'translate-y-4');
+            }, 3000);
+          }
+        });
+
+        syncBagUI();
+        renderCart();
+      })();
+  </script>
+</body>
+
+</html>
