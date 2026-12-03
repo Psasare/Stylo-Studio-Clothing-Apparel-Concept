@@ -351,14 +351,14 @@
       </div>
 
       <!-- Far Right: Order CTA + Shopping Cart + Mobile Menu Toggle (same height) -->
-      <div class="flex items-center gap-2 sm:gap-3">
+      <div class="flex items-center gap-2 sm:gap-3 shrink-0">
         <button id="nav-order-btn" type="button"
-          class="open-bag magnetic-btn inline-flex items-center justify-center h-10 sm:h-11 lg:h-12 bg-stylo-cream text-stylo-deep px-4 sm:px-5 lg:px-7 rounded-full font-bold uppercase tracking-wide text-xs sm:text-sm lg:text-base hover:scale-[1.04] active:scale-[0.97] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-stylo-cream">
+          class="open-bag magnetic-btn hidden sm:inline-flex items-center justify-center h-10 sm:h-11 lg:h-12 bg-stylo-cream text-stylo-deep px-4 sm:px-5 lg:px-7 rounded-full font-bold uppercase tracking-wide text-xs sm:text-sm lg:text-base whitespace-nowrap shrink-0 hover:scale-[1.04] active:scale-[0.97] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-stylo-cream">
           ORDER NOW
         </button>
 
         <button id="nav-cart-btn" type="button"
-          class="open-bag magnetic-btn relative inline-flex items-center justify-center w-10 h-10 sm:w-11 sm:h-11 lg:w-12 lg:h-12 rounded-full bg-white/[0.06] border border-white/15 text-stylo-bone hover:bg-white/12 hover:border-stylo-cream/40 hover:text-stylo-cream backdrop-blur-xl transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-stylo-cream"
+          class="open-bag magnetic-btn relative inline-flex items-center justify-center shrink-0 w-10 h-10 sm:w-11 sm:h-11 lg:w-12 lg:h-12 rounded-full bg-white/[0.06] border border-white/15 text-stylo-bone hover:bg-white/12 hover:border-stylo-cream/40 hover:text-stylo-cream backdrop-blur-xl transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-stylo-cream"
           aria-label="Open shopping cart">
           <svg class="w-5 h-5 lg:w-[22px] lg:h-[22px]" fill="none" stroke="currentColor" stroke-width="1.8"
             viewBox="0 0 24 24" aria-hidden="true">
@@ -369,7 +369,7 @@
             class="hidden absolute -top-1 -right-1 min-w-[20px] h-5 px-1.5 rounded-full bg-stylo-red text-stylo-bone text-[11px] font-bold items-center justify-center shadow-md">0</span>
         </button>
         <button id="menu-toggle" type="button"
-          class="md:hidden inline-flex items-center justify-center w-11 h-11 rounded-full bg-white/[0.06] border border-white/10 text-stylo-bone hover:bg-white/10 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-stylo-cream"
+          class="md:hidden inline-flex items-center justify-center shrink-0 w-10 h-10 rounded-full bg-white/[0.06] border border-white/10 text-stylo-bone hover:bg-white/10 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-stylo-cream"
           aria-expanded="false" aria-controls="mobile-menu" aria-label="Toggle menu">
           <svg id="menu-open" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"
             aria-hidden="true">
@@ -707,125 +707,136 @@
             aria-label="Close order drawer">&times;</button>
         </div>
 
-        <!-- Product Summary -->
-        <div class="mt-4 flex items-center gap-4 bg-white/[0.04] border border-white/[0.08] rounded-2xl p-3">
-          <img id="bag-preview-img" src="./assets/hero-capsule.jpg" alt="RETIRED SAINT TEES and CAP"
-            class="w-16 h-16 rounded-xl object-cover object-[50%_38%] shrink-0">
-          <div class="min-w-0">
-            <p class="font-semibold text-sm text-stylo-bone">RETIRED SAINT APPAREL</p>
-            <p id="bag-summary" class="text-xs text-stylo-muted mt-0.5 truncate">Complete 2-Piece Set &bull; Bone / Crimson &bull; Size M</p>
-            <p id="bag-unit-price" class="text-sm font-bold text-stylo-cream mt-1">GHC300</p>
-          </div>
-        </div>
-
-        <!-- Option Selector -->
-        <div class="mt-5">
-          <p class="text-xs font-semibold uppercase tracking-wider text-stylo-muted mb-2">Select Piece</p>
-          <div class="grid grid-cols-1 gap-2" id="option-group">
-            <button type="button" data-product-id="set" data-label="Complete 2-Piece Set" data-price="300" data-has-size="true"
-              class="option-pill flex items-center justify-between px-4 py-2.5 rounded-xl border border-stylo-cream bg-stylo-cream/10 text-stylo-bone text-xs sm:text-sm font-semibold transition-all">
-              <span>Tee &amp; Cap Set</span>
-              <span class="text-stylo-cream">GHC300</span>
-            </button>
-            <button type="button" data-product-id="tee" data-label="Retired Saint 320 GSM Tee" data-price="200" data-has-size="true"
-              class="option-pill flex items-center justify-between px-4 py-2.5 rounded-xl border border-white/10 bg-white/[0.03] text-stylo-muted hover:border-white/25 text-xs sm:text-sm font-medium transition-all">
-              <span>Heavyweight Tee Only</span>
-              <span>GHC200</span>
-            </button>
-            <button type="button" data-product-id="cap" data-label="Retired Saint 6-Panel Cap" data-price="120" data-has-size="false"
-              class="option-pill flex items-center justify-between px-4 py-2.5 rounded-xl border border-white/10 bg-white/[0.03] text-stylo-muted hover:border-white/25 text-xs sm:text-sm font-medium transition-all">
-              <span>6-Panel Cap Only</span>
-              <span>GHC120</span>
-            </button>
-          </div>
-        </div>
-
-        <!-- Colorway Selector -->
-        <div class="mt-5">
-          <p class="text-xs font-semibold uppercase tracking-wider text-stylo-muted mb-2">Colorway</p>
-          <div id="bag-color-group" class="grid grid-cols-2 gap-2">
-            <button type="button" data-bag-color="bone-crimson"
-              class="bag-color-pill flex items-center gap-2 px-3 py-2 rounded-xl border border-stylo-cream bg-stylo-cream/10 text-stylo-bone text-xs font-semibold transition-all">
-              <span class="w-3.5 h-3.5 rounded-full border border-white/30 shrink-0" style="background:#efe2b8"></span>
-              <span class="truncate">Bone / Crimson</span>
-            </button>
-            <button type="button" data-bag-color="obsidian-cream"
-              class="bag-color-pill flex items-center gap-2 px-3 py-2 rounded-xl border border-white/10 bg-white/[0.03] text-stylo-muted hover:border-white/25 text-xs font-medium transition-all">
-              <span class="w-3.5 h-3.5 rounded-full border border-white/30 shrink-0" style="background:#161618"></span>
-              <span class="truncate">Obsidian / Cream</span>
-            </button>
-            <button type="button" data-bag-color="wine-bone"
-              class="bag-color-pill flex items-center gap-2 px-3 py-2 rounded-xl border border-white/10 bg-white/[0.03] text-stylo-muted hover:border-white/25 text-xs font-medium transition-all">
-              <span class="w-3.5 h-3.5 rounded-full border border-white/30 shrink-0" style="background:#5a0d0d"></span>
-              <span class="truncate">Wine / Bone</span>
-            </button>
-            <button type="button" data-bag-color="sand-crimson"
-              class="bag-color-pill flex items-center gap-2 px-3 py-2 rounded-xl border border-white/10 bg-white/[0.03] text-stylo-muted hover:border-white/25 text-xs font-medium transition-all">
-              <span class="w-3.5 h-3.5 rounded-full border border-white/30 shrink-0" style="background:#cbbba0"></span>
-              <span class="truncate">Sand / Crimson</span>
-            </button>
-          </div>
-        </div>
-
-        <!-- Size Selector + Collapsible Size Guide -->
-        <div id="size-section" class="mt-5">
-          <div class="flex items-center justify-between mb-2">
-            <p class="text-xs font-semibold uppercase tracking-wider text-stylo-muted">Tee Size</p>
-            <button id="size-guide-toggle" type="button" aria-expanded="false"
-              class="text-[11px] font-semibold text-stylo-cream/85 hover:text-stylo-cream underline underline-offset-4 transition-colors">
-              Size guide
-            </button>
-          </div>
-          <div class="grid grid-cols-6 gap-2" id="size-group">
-            <button type="button" data-size="XS"
-              class="size-pill py-2 rounded-xl border border-white/10 bg-white/[0.03] text-xs font-semibold text-stylo-muted hover:border-white/30 transition-all">XS</button>
-            <button type="button" data-size="S"
-              class="size-pill py-2 rounded-xl border border-white/10 bg-white/[0.03] text-xs font-semibold text-stylo-muted hover:border-white/30 transition-all">S</button>
-            <button type="button" data-size="M"
-              class="size-pill py-2 rounded-xl border border-stylo-cream bg-stylo-cream text-stylo-deep text-xs font-bold transition-all">M</button>
-            <button type="button" data-size="L"
-              class="size-pill py-2 rounded-xl border border-white/10 bg-white/[0.03] text-xs font-semibold text-stylo-muted hover:border-white/30 transition-all">L</button>
-            <button type="button" data-size="XL"
-              class="size-pill py-2 rounded-xl border border-white/10 bg-white/[0.03] text-xs font-semibold text-stylo-muted hover:border-white/30 transition-all">XL</button>
-            <button type="button" data-size="XXL"
-              class="size-pill py-2 rounded-xl border border-white/10 bg-white/[0.03] text-xs font-semibold text-stylo-muted hover:border-white/30 transition-all">XXL</button>
-          </div>
-          <div id="size-guide-panel" class="hidden mt-3 rounded-xl bg-white/[0.04] border border-white/10 p-3 text-[11px] text-stylo-muted">
-            <div class="grid grid-cols-3 font-semibold text-stylo-bone pb-1.5 mb-1.5 border-b border-white/10">
-              <span>Size</span><span>Chest (cm)</span><span>Length (cm)</span>
-            </div>
-            <div class="grid grid-cols-3 gap-y-1">
-              <span>XS / S</span><span>104 / 110</span><span>68 / 70</span>
-              <span>M / L</span><span>116 / 122</span><span>72 / 75</span>
-              <span>XL / XXL</span><span>128 / 134</span><span>77 / 79</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- Cap One-Size Note (shown when Cap Only is selected) -->
-        <div id="cap-size-note" class="hidden mt-5 rounded-xl bg-white/[0.04] border border-white/10 px-3.5 py-2.5 text-xs text-stylo-muted">
-          <strong class="text-stylo-bone">Fit:</strong> One size fits most (55–61 cm adjustable brushed-metal buckle strap)
-        </div>
-
-        <!-- Quantity + Add Button -->
-        <div class="mt-5 flex items-center justify-between gap-3">
-          <div class="flex items-center gap-2.5 bg-white/[0.05] border border-white/10 rounded-full p-1">
-            <button id="qty-minus" type="button"
-              class="w-8 h-8 rounded-full hover:bg-white/10 text-stylo-bone font-bold transition-colors"
-              aria-label="Decrease quantity">-</button>
-            <span id="qty-value" class="w-5 text-center text-sm font-semibold text-stylo-bone">1</span>
-            <button id="qty-plus" type="button"
-              class="w-8 h-8 rounded-full hover:bg-white/10 text-stylo-bone font-bold transition-colors"
-              aria-label="Increase quantity">+</button>
-          </div>
-          <button id="confirm-order-btn" type="button"
-            class="flex-1 bg-stylo-cream text-stylo-deep font-bold text-xs sm:text-sm py-3 rounded-full transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:scale-[1.02] active:scale-[0.98] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-stylo-cream">
-            ADD TO BAG - GHC300
+        <!-- Collapsible Quick Configure Piece (auto-collapsed when items are already in bag) -->
+        <div class="mt-4">
+          <button id="quick-configure-toggle" type="button" aria-expanded="true" aria-controls="quick-configure-body"
+            class="w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-white/[0.04] border border-white/10 text-xs font-semibold uppercase tracking-wider text-stylo-cream hover:border-stylo-cream/35 transition-colors">
+            <span>Add or configure a piece</span>
+            <span id="quick-configure-icon" class="w-5 h-5 rounded-full bg-white/10 grid place-items-center text-sm leading-none">-</span>
           </button>
-        </div>
 
-        <p id="drawer-feedback" class="mt-2.5 text-xs text-stylo-cream font-medium min-h-[1rem]" role="status"
-          aria-live="polite"></p>
+          <div id="quick-configure-body">
+            <!-- Product Summary -->
+            <div class="mt-3 flex items-center gap-4 bg-white/[0.04] border border-white/[0.08] rounded-2xl p-3">
+              <img id="bag-preview-img" src="./assets/hero-capsule.jpg" alt="RETIRED SAINT TEES and CAP"
+                class="w-16 h-16 rounded-xl object-cover object-[50%_38%] shrink-0">
+              <div class="min-w-0">
+                <p class="font-semibold text-sm text-stylo-bone">RETIRED SAINT APPAREL</p>
+                <p id="bag-summary" class="text-xs text-stylo-muted mt-0.5 truncate">Complete 2-Piece Set &bull; Bone / Crimson &bull; Size M</p>
+                <p id="bag-unit-price" class="text-sm font-bold text-stylo-cream mt-1">GHC300</p>
+              </div>
+            </div>
+
+            <!-- Option Selector -->
+            <div class="mt-4">
+              <p class="text-xs font-semibold uppercase tracking-wider text-stylo-muted mb-2">Select Piece</p>
+              <div class="grid grid-cols-1 gap-2" id="option-group">
+                <button type="button" data-product-id="set" data-label="Complete 2-Piece Set" data-price="300" data-has-size="true"
+                  class="option-pill flex items-center justify-between px-4 py-2.5 rounded-xl border border-stylo-cream bg-stylo-cream/10 text-stylo-bone text-xs sm:text-sm font-semibold transition-all">
+                  <span>Tee &amp; Cap Set</span>
+                  <span class="text-stylo-cream">GHC300</span>
+                </button>
+                <button type="button" data-product-id="tee" data-label="Retired Saint 320 GSM Tee" data-price="200" data-has-size="true"
+                  class="option-pill flex items-center justify-between px-4 py-2.5 rounded-xl border border-white/10 bg-white/[0.03] text-stylo-muted hover:border-white/25 text-xs sm:text-sm font-medium transition-all">
+                  <span>Heavyweight Tee Only</span>
+                  <span>GHC200</span>
+                </button>
+                <button type="button" data-product-id="cap" data-label="Retired Saint 6-Panel Cap" data-price="120" data-has-size="false"
+                  class="option-pill flex items-center justify-between px-4 py-2.5 rounded-xl border border-white/10 bg-white/[0.03] text-stylo-muted hover:border-white/25 text-xs sm:text-sm font-medium transition-all">
+                  <span>6-Panel Cap Only</span>
+                  <span>GHC120</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Colorway Selector -->
+            <div class="mt-4">
+              <p class="text-xs font-semibold uppercase tracking-wider text-stylo-muted mb-2">Colorway</p>
+              <div id="bag-color-group" class="grid grid-cols-2 gap-2">
+                <button type="button" data-bag-color="bone-crimson"
+                  class="bag-color-pill flex items-center gap-2 px-3 py-2 rounded-xl border border-stylo-cream bg-stylo-cream/10 text-stylo-bone text-xs font-semibold transition-all">
+                  <span class="w-3.5 h-3.5 rounded-full border border-white/30 shrink-0" style="background:#efe2b8"></span>
+                  <span class="truncate">Bone / Crimson</span>
+                </button>
+                <button type="button" data-bag-color="obsidian-cream"
+                  class="bag-color-pill flex items-center gap-2 px-3 py-2 rounded-xl border border-white/10 bg-white/[0.03] text-stylo-muted hover:border-white/25 text-xs font-medium transition-all">
+                  <span class="w-3.5 h-3.5 rounded-full border border-white/30 shrink-0" style="background:#161618"></span>
+                  <span class="truncate">Obsidian / Cream</span>
+                </button>
+                <button type="button" data-bag-color="wine-bone"
+                  class="bag-color-pill flex items-center gap-2 px-3 py-2 rounded-xl border border-white/10 bg-white/[0.03] text-stylo-muted hover:border-white/25 text-xs font-medium transition-all">
+                  <span class="w-3.5 h-3.5 rounded-full border border-white/30 shrink-0" style="background:#5a0d0d"></span>
+                  <span class="truncate">Wine / Bone</span>
+                </button>
+                <button type="button" data-bag-color="sand-crimson"
+                  class="bag-color-pill flex items-center gap-2 px-3 py-2 rounded-xl border border-white/10 bg-white/[0.03] text-stylo-muted hover:border-white/25 text-xs font-medium transition-all">
+                  <span class="w-3.5 h-3.5 rounded-full border border-white/30 shrink-0" style="background:#cbbba0"></span>
+                  <span class="truncate">Sand / Crimson</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Size Selector + Collapsible Size Guide -->
+            <div id="size-section" class="mt-4">
+              <div class="flex items-center justify-between mb-2">
+                <p class="text-xs font-semibold uppercase tracking-wider text-stylo-muted">Tee Size</p>
+                <button id="size-guide-toggle" type="button" aria-expanded="false"
+                  class="text-[11px] font-semibold text-stylo-cream/85 hover:text-stylo-cream underline underline-offset-4 transition-colors">
+                  Size guide
+                </button>
+              </div>
+              <div class="grid grid-cols-6 gap-2" id="size-group">
+                <button type="button" data-size="XS"
+                  class="size-pill py-2 rounded-xl border border-white/10 bg-white/[0.03] text-xs font-semibold text-stylo-muted hover:border-white/30 transition-all">XS</button>
+                <button type="button" data-size="S"
+                  class="size-pill py-2 rounded-xl border border-white/10 bg-white/[0.03] text-xs font-semibold text-stylo-muted hover:border-white/30 transition-all">S</button>
+                <button type="button" data-size="M"
+                  class="size-pill py-2 rounded-xl border border-stylo-cream bg-stylo-cream text-stylo-deep text-xs font-bold transition-all">M</button>
+                <button type="button" data-size="L"
+                  class="size-pill py-2 rounded-xl border border-white/10 bg-white/[0.03] text-xs font-semibold text-stylo-muted hover:border-white/30 transition-all">L</button>
+                <button type="button" data-size="XL"
+                  class="size-pill py-2 rounded-xl border border-white/10 bg-white/[0.03] text-xs font-semibold text-stylo-muted hover:border-white/30 transition-all">XL</button>
+                <button type="button" data-size="XXL"
+                  class="size-pill py-2 rounded-xl border border-white/10 bg-white/[0.03] text-xs font-semibold text-stylo-muted hover:border-white/30 transition-all">XXL</button>
+              </div>
+              <div id="size-guide-panel" class="hidden mt-3 rounded-xl bg-white/[0.04] border border-white/10 p-3 text-[11px] text-stylo-muted">
+                <div class="grid grid-cols-3 font-semibold text-stylo-bone pb-1.5 mb-1.5 border-b border-white/10">
+                  <span>Size</span><span>Chest (cm)</span><span>Length (cm)</span>
+                </div>
+                <div class="grid grid-cols-3 gap-y-1">
+                  <span>XS / S</span><span>104 / 110</span><span>68 / 70</span>
+                  <span>M / L</span><span>116 / 122</span><span>72 / 75</span>
+                  <span>XL / XXL</span><span>128 / 134</span><span>77 / 79</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Cap One-Size Note (shown when Cap Only is selected) -->
+            <div id="cap-size-note" class="hidden mt-4 rounded-xl bg-white/[0.04] border border-white/10 px-3.5 py-2.5 text-xs text-stylo-muted">
+              <strong class="text-stylo-bone">Fit:</strong> One size fits most (55–61 cm adjustable brushed-metal buckle strap)
+            </div>
+
+            <!-- Quantity + Add Button -->
+            <div class="mt-4 flex items-center justify-between gap-3">
+              <div class="flex items-center gap-2.5 bg-white/[0.05] border border-white/10 rounded-full p-1">
+                <button id="qty-minus" type="button"
+                  class="w-8 h-8 rounded-full hover:bg-white/10 text-stylo-bone font-bold transition-colors"
+                  aria-label="Decrease quantity">-</button>
+                <span id="qty-value" class="w-5 text-center text-sm font-semibold text-stylo-bone">1</span>
+                <button id="qty-plus" type="button"
+                  class="w-8 h-8 rounded-full hover:bg-white/10 text-stylo-bone font-bold transition-colors"
+                  aria-label="Increase quantity">+</button>
+              </div>
+              <button id="confirm-order-btn" type="button"
+                class="flex-1 bg-stylo-cream text-stylo-deep font-bold text-xs sm:text-sm py-3 rounded-full transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:scale-[1.02] active:scale-[0.98] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-stylo-cream">
+                ADD TO BAG - GHC300
+              </button>
+            </div>
+
+            <p id="drawer-feedback" class="mt-2 text-xs text-stylo-cream font-medium min-h-[1rem]" role="status"
+              aria-live="polite"></p>
+          </div>
+        </div>
 
         <!-- Itemized Shopping Bag List -->
         <div class="mt-4 pt-4 border-t border-white/10">
@@ -989,7 +1000,7 @@
             comparePrice: null,
             hasSize: true,
             description: 'Double-knit organic cotton with contrast raglan piping, zero-sag neck rib, and embroidered chest shield crest.',
-            cardCrop: 'object-cover object-[50%_72%]',
+            cardCrop: 'object-cover object-[50%_75%] scale-[1.32] origin-[50%_85%]',
             defaultColorway: 'bone-crimson'
           },
           {
@@ -1002,7 +1013,7 @@
             comparePrice: null,
             hasSize: false,
             description: 'Structured 6-panel water-repellent twill crown with curved RETIRED SAINT embroidery and multi-row brim stitching.',
-            cardCrop: 'object-cover object-[50%_18%]',
+            cardCrop: 'object-cover object-[50%_18%] scale-[1.52] origin-[50%_16%]',
             defaultColorway: 'obsidian-cream'
           },
           {
@@ -1585,22 +1596,60 @@
           });
         }
 
+        var quickConfigureToggle = document.getElementById('quick-configure-toggle');
+        var quickConfigureBody = document.getElementById('quick-configure-body');
+        var quickConfigureIcon = document.getElementById('quick-configure-icon');
+
+        function setQuickConfigureOpen(open) {
+          if (!quickConfigureBody || !quickConfigureToggle) return;
+          quickConfigureBody.classList.toggle('hidden', !open);
+          quickConfigureToggle.setAttribute('aria-expanded', String(Boolean(open)));
+          if (quickConfigureIcon) quickConfigureIcon.textContent = open ? '-' : '+';
+        }
+
+        if (quickConfigureToggle && quickConfigureBody) {
+          quickConfigureToggle.addEventListener('click', function () {
+            setQuickConfigureOpen(quickConfigureBody.classList.contains('hidden'));
+          });
+        }
+
+        function selectPieceButton(targetProductId) {
+          var matched = null;
+          document.querySelectorAll('.option-pill').forEach(function (b) {
+            var pid = b.getAttribute('data-product-id');
+            var isTarget = pid === targetProductId;
+            if (isTarget) matched = b;
+            b.className = isTarget
+              ? 'option-pill flex items-center justify-between px-4 py-2.5 rounded-xl border border-stylo-cream bg-stylo-cream/10 text-stylo-bone text-xs sm:text-sm font-semibold transition-all'
+              : 'option-pill flex items-center justify-between px-4 py-2.5 rounded-xl border border-white/10 bg-white/[0.03] text-stylo-muted hover:border-white/25 text-xs sm:text-sm font-medium transition-all';
+          });
+          if (matched) {
+            state.productId = matched.getAttribute('data-product-id') || 'set';
+            state.label = matched.getAttribute('data-label');
+            state.price = Number(matched.getAttribute('data-price'));
+            state.hasSize = matched.getAttribute('data-has-size') !== 'false';
+          }
+          syncBagUI();
+        }
+
         function openBag(showSizeGuide) {
           lastFocusedEl = document.activeElement;
           if (menu && !menu.classList.contains('hidden')) {
             menu.classList.add('hidden');
-            iconOpen.classList.remove('hidden');
-            iconClose.classList.add('hidden');
-            toggle.setAttribute('aria-expanded', 'false');
+            if (iconOpen) iconOpen.classList.remove('hidden');
+            if (iconClose) iconClose.classList.add('hidden');
+            if (toggle) toggle.setAttribute('aria-expanded', 'false');
           }
+          setQuickConfigureOpen(Boolean(showSizeGuide) || state.cart.length === 0);
           if (showSizeGuide && sizeGuidePanel && sizeGuideToggle) {
-            state.hasSize = true;
-            syncBagUI();
+            if (!state.hasSize) {
+              selectPieceButton('set');
+            }
             sizeGuidePanel.classList.remove('hidden');
             sizeGuideToggle.setAttribute('aria-expanded', 'true');
           }
           modal.classList.remove('hidden');
-          drawerFeedback.textContent = '';
+          if (drawerFeedback) drawerFeedback.textContent = '';
           void panel.offsetWidth;
           backdrop.classList.remove('opacity-0');
           panel.classList.remove('translate-y-full', 'sm:translate-x-full');
@@ -1640,15 +1689,7 @@
 
         document.querySelectorAll('.option-pill').forEach(function (btn) {
           btn.addEventListener('click', function () {
-            state.productId = btn.getAttribute('data-product-id') || 'set';
-            state.label = btn.getAttribute('data-label');
-            state.price = Number(btn.getAttribute('data-price'));
-            state.hasSize = btn.getAttribute('data-has-size') !== 'false';
-            document.querySelectorAll('.option-pill').forEach(function (b) {
-              b.className = 'option-pill flex items-center justify-between px-4 py-2.5 rounded-xl border border-white/10 bg-white/[0.03] text-stylo-muted hover:border-white/25 text-xs sm:text-sm font-medium transition-all';
-            });
-            btn.className = 'option-pill flex items-center justify-between px-4 py-2.5 rounded-xl border border-stylo-cream bg-stylo-cream/10 text-stylo-bone text-xs sm:text-sm font-semibold transition-all';
-            syncBagUI();
+            selectPieceButton(btn.getAttribute('data-product-id') || 'set');
           });
         });
 
@@ -2014,9 +2055,15 @@
               var win = typeof window.open === 'function' ? window.open(targetUrl, '_blank', 'noopener,noreferrer') : null;
               if (fallbackBox) fallbackBox.classList.remove('hidden');
               if (fallbackStatus) {
-                fallbackStatus.textContent = copied
-                  ? 'Order ' + orderRef + ' copied! Paste it into your Snapchat chat (or tap Open Snapchat below).'
-                  : 'Copy the order box below and paste it into your Snapchat chat (' + orderRef + ').';
+                if (!win) {
+                  fallbackStatus.textContent = copied
+                    ? 'Order ' + orderRef + ' copied! Popup blocked \u2014 tap Open Snapchat below and paste in chat.'
+                    : 'Popup blocked \u2014 copy the order box below, then tap Open Snapchat (' + orderRef + ').';
+                } else {
+                  fallbackStatus.textContent = copied
+                    ? 'Order ' + orderRef + ' copied! Paste it into your Snapchat chat (or tap Open Snapchat below).'
+                    : 'Copy the order box below and paste it into your Snapchat chat (' + orderRef + ').';
+                }
               }
               showToast(copied ? 'Order copied for Snapchat' : 'Order ready to copy for Snapchat');
               return { ok: true, platform: 'snapchat', copied: copied, url: targetUrl, popupBlocked: !win, summary: summary };
@@ -2056,6 +2103,10 @@
         window.StyloStorefront.setCollectionFilter = setCollectionFilter;
         window.StyloStorefront.setOrderPlatform = setOrderPlatform;
         window.StyloStorefront.submitOrderRequest = submitOrderRequest;
+        window.StyloStorefront.openBag = openBag;
+        window.StyloStorefront.getDrawerState = function () {
+          return { productId: state.productId, colorway: state.colorway, hasSize: state.hasSize, size: state.size, platform: state.platform };
+        };
 
         setOrderPlatform(state.platform);
         renderCollectionGrid();
