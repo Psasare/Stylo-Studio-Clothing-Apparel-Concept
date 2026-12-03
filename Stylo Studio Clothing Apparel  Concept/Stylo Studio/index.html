@@ -951,9 +951,9 @@
       class="border-t border-white/10 pt-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
       <p>STYLO STUDIO IS AN APPAREL CONCEPT FOR DESIGN PURPOSES.</p>
       <div class="flex flex-wrap gap-x-5 gap-y-1">
-        <a href="#top" class="hover:text-stylo-cream transition-colors">PRIVACY</a>
-        <a href="#top" class="hover:text-stylo-cream transition-colors">TERMS</a>
-        <a href="#top" class="hover:text-stylo-cream transition-colors">ACCESSIBILITY</a>
+        <button type="button" data-info-topic="privacy" class="hover:text-stylo-cream transition-colors uppercase">PRIVACY</button>
+        <button type="button" data-info-topic="terms" class="hover:text-stylo-cream transition-colors uppercase">TERMS</button>
+        <button type="button" data-info-topic="accessibility" class="hover:text-stylo-cream transition-colors uppercase">ACCESSIBILITY</button>
       </div>
     </div>
   </footer>
@@ -1131,6 +1131,24 @@
           <ul id="cart-items-list" class="space-y-2 text-xs">
             <li class="text-stylo-muted/75 py-2">Your bag is empty. Select a piece above to add it.</li>
           </ul>
+
+          <div id="last-order-card" class="hidden mt-3 rounded-2xl bg-white/[0.04] border border-white/10 p-3 space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-[10px] font-semibold uppercase tracking-widest text-stylo-cream/85">Last Order Sent</span>
+              <button id="last-order-clear-btn" type="button" class="text-[10px] text-stylo-muted hover:text-stylo-cream">Dismiss</button>
+            </div>
+            <p id="last-order-meta" class="text-xs text-stylo-bone font-medium"></p>
+            <div class="flex items-center gap-2">
+              <button id="last-order-copy-btn" type="button"
+                class="px-3 py-1.5 rounded-full bg-white/[0.07] hover:bg-white/15 text-[11px] font-semibold text-stylo-bone transition-colors">
+                Copy Summary Again
+              </button>
+              <button id="last-order-reorder-btn" type="button"
+                class="px-3 py-1.5 rounded-full bg-stylo-cream/15 border border-stylo-cream/35 hover:bg-stylo-cream/25 text-[11px] font-semibold text-stylo-cream transition-colors">
+                Load Into Bag
+              </button>
+            </div>
+          </div>
         </div>
 
         <!-- Customer Details & Platform Order Redirect -->
@@ -1143,6 +1161,16 @@
               <input id="checkout-contact" type="text" autocomplete="tel"
                 placeholder="Phone or Snapchat handle (optional)"
                 class="w-full rounded-xl bg-white/[0.05] border border-white/15 px-3.5 py-2.5 text-base sm:text-sm text-stylo-bone placeholder:text-stylo-muted/60 focus:outline-none focus:border-stylo-cream">
+              <div id="checkout-note-chips" class="flex flex-wrap gap-1.5 pt-1" aria-label="Quick delivery notes">
+                <button type="button" data-note-chip="Accra Same-Day"
+                  class="px-2.5 py-1 rounded-full bg-white/[0.05] border border-white/12 text-[10px] font-semibold text-stylo-muted hover:text-stylo-bone hover:border-stylo-cream/35 transition-colors">+ Accra Same-Day</button>
+                <button type="button" data-note-chip="Campus / Pickup"
+                  class="px-2.5 py-1 rounded-full bg-white/[0.05] border border-white/12 text-[10px] font-semibold text-stylo-muted hover:text-stylo-bone hover:border-stylo-cream/35 transition-colors">+ Campus / Pickup</button>
+                <button type="button" data-note-chip="Call On Arrival"
+                  class="px-2.5 py-1 rounded-full bg-white/[0.05] border border-white/12 text-[10px] font-semibold text-stylo-muted hover:text-stylo-bone hover:border-stylo-cream/35 transition-colors">+ Call On Arrival</button>
+                <button type="button" data-note-chip="Gift Note"
+                  class="px-2.5 py-1 rounded-full bg-white/[0.05] border border-white/12 text-[10px] font-semibold text-stylo-muted hover:text-stylo-bone hover:border-stylo-cream/35 transition-colors">+ Gift Note</button>
+              </div>
               <textarea id="checkout-notes" rows="2" placeholder="Delivery location / landmark or note (optional)"
                 class="w-full rounded-xl bg-white/[0.05] border border-white/15 px-3.5 py-2 text-base sm:text-sm text-stylo-bone placeholder:text-stylo-muted/60 focus:outline-none focus:border-stylo-cream resize-none"></textarea>
             </div>
@@ -1289,9 +1317,36 @@
     </div>
   </div>
 
+  <!-- Policy, Terms & Accessibility Info Modal -->
+  <div id="info-modal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4" role="dialog" aria-modal="true"
+    aria-labelledby="info-modal-title">
+    <div id="info-backdrop" class="absolute inset-0 bg-black/75 backdrop-blur-sm"></div>
+    <div id="info-panel"
+      class="relative z-10 w-full max-w-md rounded-[28px] bg-stylo-deep/95 border border-white/12 p-6 sm:p-8 shadow-2xl backdrop-blur-2xl">
+      <div class="flex items-start justify-between gap-4 pb-4 border-b border-white/10">
+        <div>
+          <p id="info-modal-eyebrow" class="text-[11px] font-semibold uppercase tracking-[0.2em] text-stylo-cream/85">Stylo Studio</p>
+          <h2 id="info-modal-title" class="text-xl font-bold text-stylo-bone mt-1">Policy</h2>
+        </div>
+        <button id="info-close" type="button"
+          class="w-9 h-9 rounded-full bg-white/[0.08] hover:bg-white/15 text-stylo-bone grid place-items-center transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-stylo-cream"
+          aria-label="Close details dialog">&times;</button>
+      </div>
+      <div id="info-modal-body" class="mt-4 space-y-3 text-xs sm:text-sm text-stylo-muted leading-relaxed"></div>
+    </div>
+  </div>
+
+  <!-- Scrolled Floating Bag Dock -->
+  <button id="floating-bag-bar" type="button"
+    class="open-bag hidden fixed bottom-4 left-4 right-4 sm:left-1/2 sm:right-auto sm:-translate-x-1/2 sm:w-auto z-40 items-center justify-between gap-4 rounded-full bg-stylo-deep/95 border border-stylo-cream/35 backdrop-blur-2xl px-5 py-3 shadow-[0_20px_50px_rgba(0,0,0,0.65)] hover:border-stylo-cream transition-all"
+    aria-label="Open shopping bag">
+    <span id="floating-bag-summary" class="text-xs sm:text-sm font-bold text-stylo-bone whitespace-nowrap">1 item &bull; GHC200</span>
+    <span class="px-3.5 py-1 rounded-full bg-stylo-cream text-stylo-deep text-xs font-bold whitespace-nowrap">Open Bag &rarr;</span>
+  </button>
+
   <!-- Floating Toast Notification when item added -->
   <div id="bag-toast"
-    class="pointer-events-none fixed bottom-5 right-5 z-50 flex items-center gap-3 rounded-2xl bg-stylo-deep/95 border border-stylo-cream/30 backdrop-blur-2xl px-4 py-3 text-xs sm:text-sm font-medium text-stylo-bone shadow-2xl opacity-0 translate-y-4 transition-all duration-300"
+    class="pointer-events-none fixed bottom-20 right-4 sm:bottom-5 sm:right-5 z-50 flex items-center gap-3 rounded-2xl bg-stylo-deep/95 border border-stylo-cream/30 backdrop-blur-2xl px-4 py-3 text-xs sm:text-sm font-medium text-stylo-bone shadow-2xl opacity-0 translate-y-4 transition-all duration-300"
     role="status" aria-live="polite">
     <span
       class="w-6 h-6 rounded-full bg-emerald-500/20 text-emerald-300 grid place-items-center font-bold">&#10003;</span>
@@ -1309,7 +1364,8 @@
           snapchatUrl: 'https://snapchat.com/t/NEuAlCVY',
           storageKey: 'stylo_studio_bag_v1',
           sizeStorageKey: 'stylo_preferred_size',
-          customerStorageKey: 'stylo_customer_v1'
+          customerStorageKey: 'stylo_customer_v1',
+          lastOrderStorageKey: 'stylo_last_order_v1'
         };
 
         var VALID_SIZES = ['XS', 'S', 'M', 'L', 'XL', 'XXL'];
@@ -1994,6 +2050,7 @@
             orderStatus.textContent = '';
             clearBagBtn.classList.add('hidden');
           }
+          if (typeof updateFloatingBagBar === 'function') updateFloatingBagBar();
 
           if (checkoutForm) {
             checkoutForm.classList.toggle('hidden', state.cart.length === 0);
@@ -2147,6 +2204,7 @@
             sizeGuideToggle.setAttribute('aria-expanded', 'true');
           }
           modal.classList.remove('hidden');
+          if (typeof updateFloatingBagBar === 'function') updateFloatingBagBar();
           if (drawerFeedback) drawerFeedback.textContent = '';
           void panel.offsetWidth;
           backdrop.classList.remove('opacity-0');
@@ -2161,6 +2219,7 @@
           setTimeout(function () {
             modal.classList.add('hidden');
             document.body.style.overflow = '';
+            if (typeof updateFloatingBagBar === 'function') updateFloatingBagBar();
             if (lastFocusedEl && typeof lastFocusedEl.focus === 'function') lastFocusedEl.focus();
           }, 300);
         }
@@ -2706,6 +2765,7 @@
           if (needsClipboardCopy) {
             return copyOrderText(summary).then(function (copied) {
               var win = typeof window.open === 'function' ? window.open(targetUrl, '_blank', 'noopener,noreferrer') : null;
+              saveLastOrderReceipt(orderRef, platformLabel, summary);
               if (fallbackBox) fallbackBox.classList.remove('hidden');
               if (fallbackStatus) {
                 if (!win) {
@@ -2724,6 +2784,7 @@
           }
 
           var waWin = typeof window.open === 'function' ? window.open(targetUrl, '_blank', 'noopener,noreferrer') : null;
+          saveLastOrderReceipt(orderRef, platformLabel, summary);
           if (fallbackBox) fallbackBox.classList.remove('hidden');
           if (fallbackStatus) {
             fallbackStatus.textContent = waWin
@@ -3021,6 +3082,201 @@
             setOrbitColorway(dot.getAttribute('data-orbit-dot'));
           });
         });
+
+        // Floating Scrolled Bag Dock, Last Order Receipt, Quick Note Chips & Info Modal
+        var floatingBagBar = document.getElementById('floating-bag-bar');
+        var floatingBagSummary = document.getElementById('floating-bag-summary');
+
+        function updateFloatingBagBar() {
+          if (!floatingBagBar) return;
+          var count = 0;
+          var sum = 0;
+          state.cart.forEach(function (item) { count += item.qty; sum += item.price * item.qty; });
+          var scrolled = (typeof window !== 'undefined' ? (window.scrollY || 0) : 0) > 360;
+          var anyModalOpen = !modal.classList.contains('hidden')
+            || (fitModal && !fitModal.classList.contains('hidden'))
+            || (infoModal && !infoModal.classList.contains('hidden'));
+          var show = count > 0 && scrolled && !anyModalOpen;
+          floatingBagBar.classList.toggle('hidden', !show);
+          floatingBagBar.classList.toggle('flex', show);
+          if (floatingBagSummary) {
+            floatingBagSummary.textContent = count + (count === 1 ? ' item' : ' items') + ' \u2022 ' + STORE_CONFIG.currency + sum;
+          }
+        }
+
+        if (typeof window !== 'undefined' && typeof window.addEventListener === 'function') {
+          window.addEventListener('scroll', updateFloatingBagBar, { passive: true });
+        }
+
+        var lastOrderCard = document.getElementById('last-order-card');
+        var lastOrderMeta = document.getElementById('last-order-meta');
+        var lastOrderCopyBtn = document.getElementById('last-order-copy-btn');
+        var lastOrderReorderBtn = document.getElementById('last-order-reorder-btn');
+        var lastOrderClearBtn = document.getElementById('last-order-clear-btn');
+        var cachedLastOrder = null;
+
+        function renderLastOrderReceipt(receipt) {
+          cachedLastOrder = receipt && Array.isArray(receipt.items) && receipt.items.length ? receipt : null;
+          if (!lastOrderCard) return;
+          if (!cachedLastOrder) {
+            lastOrderCard.classList.add('hidden');
+            return;
+          }
+          lastOrderCard.classList.remove('hidden');
+          if (lastOrderMeta) {
+            lastOrderMeta.textContent = 'Order ' + cachedLastOrder.orderRef + ' \u2022 ' + STORE_CONFIG.currency + cachedLastOrder.total + ' via ' + cachedLastOrder.platform;
+          }
+        }
+
+        function saveLastOrderReceipt(orderRef, platformLabel, summary) {
+          var total = 0;
+          state.cart.forEach(function (item) { total += item.price * item.qty; });
+          var receipt = {
+            orderRef: orderRef,
+            platform: platformLabel,
+            total: total,
+            summary: summary,
+            items: state.cart.map(function (i) {
+              return { id: i.id, colorway: i.colorway, sizeLabel: i.sizeLabel, qty: i.qty };
+            }),
+            savedAt: Date.now()
+          };
+          try {
+            if (typeof localStorage !== 'undefined') {
+              localStorage.setItem(STORE_CONFIG.lastOrderStorageKey, JSON.stringify(receipt));
+            }
+          } catch (e) { }
+          renderLastOrderReceipt(receipt);
+        }
+
+        try {
+          if (typeof localStorage !== 'undefined') {
+            var rawLast = localStorage.getItem(STORE_CONFIG.lastOrderStorageKey);
+            if (rawLast) renderLastOrderReceipt(JSON.parse(rawLast));
+          }
+        } catch (e) { }
+
+        if (lastOrderCopyBtn) {
+          lastOrderCopyBtn.addEventListener('click', function () {
+            if (!cachedLastOrder || !cachedLastOrder.summary) return;
+            copyOrderText(cachedLastOrder.summary).then(function (ok) {
+              showToast(ok ? ('Copied ' + cachedLastOrder.orderRef + ' summary') : 'Could not copy automatically');
+            });
+          });
+        }
+        if (lastOrderReorderBtn) {
+          lastOrderReorderBtn.addEventListener('click', function () {
+            if (!cachedLastOrder || !Array.isArray(cachedLastOrder.items)) return;
+            var nextCart = state.cart.slice();
+            cachedLastOrder.items.forEach(function (entry) {
+              nextCart = mergeCartItem(nextCart, entry, CATALOG, COLORWAYS);
+            });
+            saveCart(nextCart);
+            renderCart();
+            showToast('Loaded items from ' + cachedLastOrder.orderRef + ' into bag');
+          });
+        }
+        if (lastOrderClearBtn) {
+          lastOrderClearBtn.addEventListener('click', function () {
+            try {
+              if (typeof localStorage !== 'undefined') localStorage.removeItem(STORE_CONFIG.lastOrderStorageKey);
+            } catch (e) { }
+            renderLastOrderReceipt(null);
+          });
+        }
+
+        // Delivery quick-note chips
+        function syncNoteChipsUI() {
+          if (!checkoutNotes) return;
+          var parts = String(checkoutNotes.value || '').split(',').map(function (s) { return s.trim().toLowerCase(); }).filter(Boolean);
+          document.querySelectorAll('[data-note-chip]').forEach(function (chip) {
+            var val = String(chip.getAttribute('data-note-chip') || '').trim().toLowerCase();
+            var active = parts.indexOf(val) !== -1;
+            chip.className = active
+              ? 'px-2.5 py-1 rounded-full bg-stylo-cream/15 border border-stylo-cream text-[10px] font-bold text-stylo-cream transition-colors'
+              : 'px-2.5 py-1 rounded-full bg-white/[0.05] border border-white/12 text-[10px] font-semibold text-stylo-muted hover:text-stylo-bone hover:border-stylo-cream/35 transition-colors';
+          });
+        }
+        document.querySelectorAll('[data-note-chip]').forEach(function (chip) {
+          chip.addEventListener('click', function () {
+            if (!checkoutNotes) return;
+            var phrase = String(chip.getAttribute('data-note-chip') || '').trim();
+            if (!phrase) return;
+            var parts = String(checkoutNotes.value || '').split(',').map(function (s) { return s.trim(); }).filter(Boolean);
+            var idx = parts.findIndex(function (p) { return p.toLowerCase() === phrase.toLowerCase(); });
+            if (idx === -1) parts.push(phrase);
+            else parts.splice(idx, 1);
+            checkoutNotes.value = parts.join(', ');
+            syncNoteChipsUI();
+            saveCustomerPrefs();
+          });
+        });
+        if (checkoutNotes) {
+          checkoutNotes.addEventListener('input', syncNoteChipsUI);
+          syncNoteChipsUI();
+        }
+
+        // Footer Policy / Terms / Accessibility Dialog
+        var infoModal = document.getElementById('info-modal');
+        var infoBackdrop = document.getElementById('info-backdrop');
+        var infoCloseBtn = document.getElementById('info-close');
+        var infoEyebrow = document.getElementById('info-modal-eyebrow');
+        var infoTitle = document.getElementById('info-modal-title');
+        var infoBody = document.getElementById('info-modal-body');
+        var INFO_TOPICS = {
+          privacy: {
+            eyebrow: 'Privacy Notice',
+            title: 'Local Browser Storage Only',
+            paragraphs: [
+              'Stylo Studio stores your shopping bag, chosen tee size, delivery details, and last order reference strictly inside your own browser localStorage so your selections stay intact on refresh.',
+              'This storefront uses zero ad trackers or background server collection. Order summaries are shared only when you explicitly submit to WhatsApp or Snapchat.'
+            ]
+          },
+          terms: {
+            eyebrow: 'Order Terms',
+            title: 'Chat Confirmation & Dispatch',
+            paragraphs: [
+              'Prices are listed in Ghana Cedis (GHC). No card payment is processed on this site; stock, delivery timing, and total confirmation happen directly in WhatsApp or Snapchat chat.',
+              'For exchanges or size swaps within Capsule 01, reply on the same chat thread with your order reference (#STYLO-XXXX) while garments remain unworn with tags.'
+            ]
+          },
+          accessibility: {
+            eyebrow: 'Accessibility',
+            title: 'Keyboard & Touch Friendly',
+            paragraphs: [
+              'Interactive Orbit responds to both touch swipes and Left / Right arrow keys. Modals and drawers close via Escape or their Close button.',
+              'Typography and mobile form fields follow high-contrast cream/bone tokens on deep burgundy surfaces with 16px inputs to prevent unexpected pinch/tap zoom.'
+            ]
+          }
+        };
+
+        function openInfoModal(topicKey) {
+          var topic = INFO_TOPICS[topicKey] || INFO_TOPICS.privacy;
+          if (!infoModal) return;
+          if (infoEyebrow) infoEyebrow.textContent = topic.eyebrow;
+          if (infoTitle) infoTitle.textContent = topic.title;
+          if (infoBody) {
+            infoBody.innerHTML = topic.paragraphs.map(function (p) { return '<p>' + p + '</p>'; }).join('');
+          }
+          infoModal.classList.remove('hidden');
+          document.body.style.overflow = 'hidden';
+          updateFloatingBagBar();
+          if (infoCloseBtn) infoCloseBtn.focus();
+        }
+        function closeInfoModal() {
+          if (!infoModal) return;
+          infoModal.classList.add('hidden');
+          document.body.style.overflow = '';
+          updateFloatingBagBar();
+        }
+        document.querySelectorAll('[data-info-topic]').forEach(function (btn) {
+          btn.addEventListener('click', function () { openInfoModal(btn.getAttribute('data-info-topic')); });
+        });
+        if (infoCloseBtn) infoCloseBtn.addEventListener('click', closeInfoModal);
+        if (infoBackdrop) infoBackdrop.addEventListener('click', closeInfoModal);
+        document.addEventListener('keydown', function (e) {
+          if (e.key === 'Escape' && infoModal && !infoModal.classList.contains('hidden')) closeInfoModal();
+        });
         document.querySelectorAll('[data-orbit-size]').forEach(function (sb) {
           sb.addEventListener('click', function () {
             applyGlobalSize(sb.getAttribute('data-orbit-size') || 'M');
@@ -3110,6 +3366,8 @@
         window.StyloStorefront.parseLookQuery = parseLookQuery;
         window.StyloStorefront.buildLookShareUrl = buildLookShareUrl;
         window.StyloStorefront.openFitModal = openFitModal;
+        window.StyloStorefront.openInfoModal = openInfoModal;
+        window.StyloStorefront.updateFloatingBagBar = updateFloatingBagBar;
         window.StyloStorefront.getOrbitState = function () {
           return {
             index: orbitState.index,
