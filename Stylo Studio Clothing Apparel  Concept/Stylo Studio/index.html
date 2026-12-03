@@ -304,39 +304,39 @@
     }
 
     @keyframes orbitArcInFwd {
-      0% { opacity: 0.25; filter: blur(6px); transform: translate3d(36%, 32%, 0) scale(0.4); }
-      55% { opacity: 0.94; filter: blur(1px); transform: translate3d(8%, 14%, 0) scale(0.78); }
-      100% { opacity: 1; filter: blur(0px); transform: translate3d(0, 0, 0) scale(1); }
+      0% { opacity: 0; filter: blur(8px); transform: translate3d(52%, 26%, 0) scale(0.42) rotate(3deg); }
+      55% { opacity: 0.94; filter: blur(1px); transform: translate3d(12%, 4%, 0) scale(0.84) rotate(0.6deg); }
+      100% { opacity: 1; filter: blur(0px); transform: translate3d(0, 0, 0) scale(1) rotate(0deg); }
     }
 
     @keyframes orbitArcOutFwd {
-      0% { opacity: 1; filter: blur(0px); transform: translate3d(0, 0, 0) scale(1); }
-      48% { opacity: 0.65; filter: blur(3px); transform: translate3d(-16%, -22%, 0) scale(0.72); }
-      100% { opacity: 0; filter: blur(10px); transform: translate3d(-44%, -38%, 0) scale(0.42); }
+      0% { opacity: 1; filter: blur(0px); transform: translate3d(0, 0, 0) scale(1) rotate(0deg); }
+      45% { opacity: 0.68; filter: blur(3px); transform: translate3d(-18%, -14%, 0) scale(0.76) rotate(-1.5deg); }
+      100% { opacity: 0; filter: blur(10px); transform: translate3d(-54%, -28%, 0) scale(0.4) rotate(-3.5deg); }
     }
 
     @keyframes orbitArcInRev {
-      0% { opacity: 0.25; filter: blur(8px); transform: translate3d(-40%, -34%, 0) scale(0.42); }
-      55% { opacity: 0.92; filter: blur(1px); transform: translate3d(-12%, -14%, 0) scale(0.78); }
-      100% { opacity: 1; filter: blur(0px); transform: translate3d(0, 0, 0) scale(1); }
+      0% { opacity: 0; filter: blur(8px); transform: translate3d(-52%, -26%, 0) scale(0.42) rotate(-3deg); }
+      55% { opacity: 0.94; filter: blur(1px); transform: translate3d(-12%, -4%, 0) scale(0.84) rotate(-0.6deg); }
+      100% { opacity: 1; filter: blur(0px); transform: translate3d(0, 0, 0) scale(1) rotate(0deg); }
     }
 
     @keyframes orbitArcOutRev {
-      0% { opacity: 1; filter: blur(0px); transform: translate3d(0, 0, 0) scale(1); }
-      55% { opacity: 0.55; filter: blur(3px); transform: translate3d(18%, 22%, 0) scale(0.62); }
-      100% { opacity: 0; filter: blur(6px); transform: translate3d(38%, 32%, 0) scale(0.36); }
+      0% { opacity: 1; filter: blur(0px); transform: translate3d(0, 0, 0) scale(1) rotate(0deg); }
+      45% { opacity: 0.68; filter: blur(3px); transform: translate3d(18%, 14%, 0) scale(0.76) rotate(1.5deg); }
+      100% { opacity: 0; filter: blur(10px); transform: translate3d(54%, 28%, 0) scale(0.4) rotate(3.5deg); }
     }
 
     @keyframes orbitQueueRise {
-      0% { opacity: 0; filter: blur(5px); transform: translate3d(24px, 32px, 0) scale(0.6); }
-      100% { opacity: 0.85; filter: blur(0.6px); transform: translate3d(0, 0, 0) scale(1); }
+      0% { opacity: 0; filter: blur(6px); transform: translate3d(28px, 34px, 0) scale(0.58); }
+      100% { opacity: 0.9; filter: blur(0px); transform: translate3d(0, 0, 0) scale(1); }
     }
 
-    .orbit-in-fwd { animation: orbitArcInFwd 0.76s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
-    .orbit-out-fwd { animation: orbitArcOutFwd 0.72s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
-    .orbit-in-rev { animation: orbitArcInRev 0.76s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
-    .orbit-out-rev { animation: orbitArcOutRev 0.72s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
-    .orbit-queue-rise { animation: orbitQueueRise 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+    .orbit-in-fwd { animation: orbitArcInFwd 0.82s cubic-bezier(0.22, 1, 0.36, 1) forwards; will-change: transform, opacity; }
+    .orbit-out-fwd { animation: orbitArcOutFwd 0.78s cubic-bezier(0.22, 1, 0.36, 1) forwards; will-change: transform, opacity; }
+    .orbit-in-rev { animation: orbitArcInRev 0.82s cubic-bezier(0.22, 1, 0.36, 1) forwards; will-change: transform, opacity; }
+    .orbit-out-rev { animation: orbitArcOutRev 0.78s cubic-bezier(0.22, 1, 0.36, 1) forwards; will-change: transform, opacity; }
+    .orbit-queue-rise { animation: orbitQueueRise 0.68s cubic-bezier(0.22, 1, 0.36, 1) forwards; will-change: transform, opacity; }
 
     @media (prefers-reduced-motion: reduce) {
 
@@ -475,7 +475,7 @@
 
     <!-- Hero Typography & Buttons (Montserrat throughout, guaranteed 3 lines with zero orphan breaks) -->
     <div
-      class="relative z-20 flex flex-col items-start justify-center px-5 pt-2 pb-4 sm:px-8 md:px-12 lg:px-14 lg:py-4 lg:pb-24 lg:max-w-[54%]">
+      class="relative z-20 flex flex-col items-start justify-center px-5 pt-4 pb-6 sm:px-8 md:px-12 lg:px-14 lg:py-6 lg:pb-24 lg:max-w-[54%]">
       <!-- Big Heading: stepped solid cream highlight blocks with whitespace-nowrap so lines never wrap mid-word -->
       <h1 id="hero-heading"
         class="font-black uppercase tracking-[-0.035em] leading-[0.88] flex flex-col items-start text-[clamp(30px,8.6vw,56px)] sm:text-[clamp(44px,6.8vw,64px)] lg:text-[clamp(40px,4.3vw,76px)]"
@@ -493,13 +493,13 @@
 
       <!-- Short Text -->
       <p
-        class="copy-enter mt-3.5 sm:mt-4 max-w-[38ch] text-stylo-muted text-sm lg:text-base font-medium leading-relaxed">
+        class="copy-enter mt-5 sm:mt-6 max-w-[40ch] text-stylo-muted text-sm lg:text-base font-medium leading-[1.7]">
         A 320 gsm heavyweight cotton tee and structured 6-panel twill cap, tailored as one effortless daily uniform.
       </p>
 
       <!-- Buttons: full-width stacked on mobile -> inline pills from sm: upward -->
       <div
-        class="actions-enter mt-5 sm:mt-6 w-full sm:w-auto flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+        class="actions-enter mt-7 sm:mt-8 w-full sm:w-auto flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5">
         <a href="#collection"
           class="magnetic-btn inline-flex items-center justify-center bg-stylo-cream text-stylo-deep font-semibold text-sm lg:text-base px-6 py-3 lg:px-7 lg:py-3.5 rounded-full hover:scale-[1.03] active:scale-[0.97] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-stylo-cream whitespace-nowrap">
           Shop Collection
@@ -516,11 +516,11 @@
     <!-- Direct uncropped transparent portrait fitted cleanly inside the hero frame across laptops & desktops -->
     <img id="hero-portrait" src="./assets/hero-capsule.png"
       alt="Black man in studio portrait wearing the RETIRED SAINT crimson 6-panel cap and heavyweight bone-cream T-shirt with crimson raglan piping"
-      class="hero-portrait-enter portrait-mask relative z-10 mt-2 lg:mt-0 block w-full max-w-[380px] sm:max-w-[440px] mx-auto aspect-square object-contain object-bottom select-none pointer-events-none lg:mx-0 lg:max-w-none lg:absolute lg:bottom-0 lg:top-auto lg:left-[40%] xl:left-[42%] lg:right-auto lg:h-[94%] lg:w-auto lg:object-contain lg:object-bottom">
+      class="hero-portrait-enter portrait-mask relative z-10 mt-5 lg:mt-0 block w-full max-w-[380px] sm:max-w-[440px] mx-auto aspect-square object-contain object-bottom select-none pointer-events-none lg:mx-0 lg:max-w-none lg:absolute lg:bottom-0 lg:top-auto lg:left-[40%] xl:left-[42%] lg:right-auto lg:h-[94%] lg:w-auto lg:object-contain lg:object-bottom">
 
     <!-- Product Chip: flows cleanly under portrait on mobile/tablet; floats bottom-left on lg: desktop -->
     <div
-      class="chip-enter relative mx-auto mt-3 mb-5 sm:mb-6 w-[calc(100%-2rem)] max-w-sm lg:w-auto lg:m-0 lg:max-w-none lg:absolute lg:left-14 lg:bottom-6 z-30 flex items-center justify-between lg:justify-start gap-3.5 bg-stylo-deep/85 border border-white/10 backdrop-blur-2xl px-3 py-2.5 rounded-[20px] shadow-2xl transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-0.5 hover:border-stylo-cream/25">
+      class="chip-enter relative mx-auto mt-5 mb-7 sm:mb-8 w-[calc(100%-2rem)] max-w-sm lg:w-auto lg:m-0 lg:max-w-none lg:absolute lg:left-14 lg:bottom-6 z-30 flex items-center justify-between lg:justify-start gap-3.5 bg-stylo-deep/85 border border-white/10 backdrop-blur-2xl px-3.5 py-3 rounded-[20px] shadow-2xl transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-0.5 hover:border-stylo-cream/25">
       <div
         class="w-[62px] h-[48px] rounded-[12px] overflow-hidden bg-gradient-to-br from-stylo-red to-[#4a0808] shrink-0"
         aria-hidden="true">
@@ -551,154 +551,167 @@
   <main>
     <!-- Drop 01 Collection: T-Shirt & Cap Concepts with Live Colorways & Sizes -->
     <section id="collection"
-      class="max-w-[1280px] mx-auto px-5 pt-14 pb-8 sm:px-10 sm:pt-20 sm:pb-10 md:px-16 lg:px-24 overflow-x-hidden">
-      <div class="mb-6 md:mb-8">
-        <p class="reveal text-[11px] font-semibold uppercase tracking-[0.22em] text-stylo-cream/85 mb-2.5">
+      class="max-w-[1440px] mx-auto px-5 pt-16 pb-12 sm:px-10 sm:pt-24 sm:pb-16 md:px-12 lg:px-16 overflow-x-clip">
+      <div class="mb-10 md:mb-14">
+        <p class="reveal text-[11px] font-semibold uppercase tracking-[0.22em] text-stylo-cream/85 mb-3">
           Drop 01 &bull; Apparel Concepts
         </p>
         <h2
           class="reveal font-bold tracking-[-0.03em] leading-[1.06] text-[clamp(30px,5vw,56px)] max-w-[18ch] text-stylo-bone">
           Tees &amp; caps. <span class="text-stylo-muted">Four studio tones.</span>
         </h2>
-        <p class="reveal mt-3 text-stylo-muted text-sm sm:text-base max-w-[52ch]" style="--reveal-delay: 80ms">
+        <p class="reveal mt-4 text-stylo-muted text-sm sm:text-base max-w-[56ch] leading-[1.7]" style="--reveal-delay: 80ms">
           Switch colorways to preview each garment on transparent studio cutouts, choose your shirt size, and send your order request straight to WhatsApp or Snapchat.
         </p>
       </div>
 
       <!-- Interactive Radial Orbit Showcase (Open Unboxed Tees & Caps Motion) -->
       <div id="orbit-stage"
-        class="reveal relative isolate overflow-visible py-6 sm:py-10 mb-14 md:mb-16 border-t border-white/10 pt-8 sm:pt-10">
-        <div id="orbit-aura" class="pointer-events-none absolute -inset-x-6 -inset-y-4 -z-20 transition-all duration-700"
-          style="background: radial-gradient(46% 46% at 50% 48%, rgba(163, 24, 26, 0.22) 0%, rgba(163, 24, 26, 0.08) 44%, rgba(28, 4, 3, 0) 72%);"
+        class="reveal relative isolate overflow-visible py-10 sm:py-14 mb-16 md:mb-24 border-t border-white/10 pt-10 sm:pt-14">
+        <div id="orbit-aura" class="pointer-events-none absolute -inset-x-10 -inset-y-8 -z-20 transition-all duration-700"
+          style="background: radial-gradient(54% 54% at 50% 48%, rgba(163, 24, 26, 0.24) 0%, rgba(163, 24, 26, 0.09) 46%, rgba(28, 4, 3, 0) 76%);"
           aria-hidden="true"></div>
 
         <!-- Stage Top Bar: Shirts / Caps / Sets Motion Switcher -->
-        <div class="relative z-30 flex flex-wrap items-center justify-between gap-3 pb-5 mb-6 border-b border-white/[0.08]">
-          <div class="inline-flex flex-wrap items-center gap-1 bg-white/[0.05] border border-white/10 rounded-full p-1 backdrop-blur-xl"
+        <div class="relative z-30 flex flex-wrap items-center justify-between gap-4 pb-6 mb-10 sm:mb-12 border-b border-white/[0.08]">
+          <div class="inline-flex flex-wrap items-center gap-1.5 bg-white/[0.05] border border-white/10 rounded-full p-1.5 backdrop-blur-xl"
             role="tablist" aria-label="Orbit showcase category">
             <button type="button" data-orbit-product="tee" aria-selected="true"
-              class="orbit-product-tab px-3.5 py-1.5 rounded-full text-[11px] font-semibold uppercase tracking-wider bg-stylo-cream text-stylo-deep transition-all">320 GSM Tee</button>
+              class="orbit-product-tab px-4 py-2 rounded-full text-[11px] font-semibold uppercase tracking-wider bg-stylo-cream text-stylo-deep transition-all">320 GSM Tee</button>
             <button type="button" data-orbit-product="cap" aria-selected="false"
-              class="orbit-product-tab px-3.5 py-1.5 rounded-full text-[11px] font-semibold uppercase tracking-wider text-stylo-muted hover:text-stylo-bone transition-all">6-Panel Cap</button>
+              class="orbit-product-tab px-4 py-2 rounded-full text-[11px] font-semibold uppercase tracking-wider text-stylo-muted hover:text-stylo-bone transition-all">6-Panel Cap</button>
             <button type="button" data-orbit-product="set" aria-selected="false"
-              class="orbit-product-tab px-3.5 py-1.5 rounded-full text-[11px] font-semibold uppercase tracking-wider text-stylo-muted hover:text-stylo-bone transition-all">2-Piece Set</button>
+              class="orbit-product-tab px-4 py-2 rounded-full text-[11px] font-semibold uppercase tracking-wider text-stylo-muted hover:text-stylo-bone transition-all">2-Piece Set</button>
           </div>
           <span class="text-[11px] font-semibold uppercase tracking-[0.2em] text-stylo-muted/85">Stylo Studio &bull; Interactive Orbit</span>
         </div>
 
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 xl:gap-12 items-center">
           <!-- Left: Arrows + Story Copy + Order CTAs (z-30) -->
-          <div class="relative z-30 order-2 lg:order-1 lg:col-span-4 flex flex-col items-start">
-            <div class="flex items-center gap-2.5 mb-5">
+          <div class="relative z-30 order-2 lg:order-1 lg:col-span-3 flex flex-col items-start">
+            <div class="flex items-center gap-3 mb-7">
               <button id="orbit-prev" type="button"
-                class="w-10 h-10 rounded-full bg-white/[0.08] border border-white/15 hover:bg-white/15 hover:border-stylo-cream/40 text-stylo-bone grid place-items-center transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-stylo-cream"
+                class="w-11 h-11 rounded-full bg-white/[0.08] border border-white/15 hover:bg-white/15 hover:border-stylo-cream/40 text-stylo-bone grid place-items-center transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-stylo-cream"
                 aria-label="Previous colorway">&larr;</button>
               <button id="orbit-next" type="button"
-                class="w-10 h-10 rounded-full bg-white/[0.08] border border-white/15 hover:bg-white/15 hover:border-stylo-cream/40 text-stylo-bone grid place-items-center transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-stylo-cream"
+                class="w-11 h-11 rounded-full bg-white/[0.08] border border-white/15 hover:bg-white/15 hover:border-stylo-cream/40 text-stylo-bone grid place-items-center transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-stylo-cream"
                 aria-label="Next colorway">&rarr;</button>
-              <span id="orbit-count" class="ml-1.5 text-xs font-semibold tracking-widest text-stylo-muted">01 / 04</span>
+              <span id="orbit-count" class="ml-2 text-xs font-semibold tracking-widest text-stylo-muted">01 / 04</span>
             </div>
 
             <span id="orbit-color-label"
-              class="inline-flex items-center px-2.5 py-1 rounded-full bg-stylo-cream/10 border border-stylo-cream/25 text-[10px] font-semibold uppercase tracking-widest text-stylo-cream mb-3">
+              class="inline-flex items-center px-3 py-1 rounded-full bg-stylo-cream/10 border border-stylo-cream/25 text-[10px] font-semibold uppercase tracking-widest text-stylo-cream mb-4">
               Bone Cream / Crimson
             </span>
             <h3 id="orbit-title"
-              class="font-bold tracking-[-0.03em] leading-[1.08] text-2xl sm:text-3xl lg:text-[34px] text-stylo-bone">
+              class="font-bold tracking-[-0.03em] leading-[1.08] text-2xl sm:text-3xl lg:text-[32px] xl:text-[36px] text-stylo-bone">
               Retired Saint 320 GSM Tee
             </h3>
-            <p id="orbit-copy" class="mt-3 text-stylo-muted text-xs sm:text-sm leading-relaxed max-w-[36ch]">
+            <p id="orbit-copy" class="mt-4 text-stylo-muted text-xs sm:text-sm leading-[1.7] max-w-[34ch]">
               Double-knit organic cotton with contrast raglan piping, zero-sag neck rib, and embroidered chest shield crest.
             </p>
 
-            <div class="mt-6 flex flex-wrap items-center gap-2.5 w-full sm:w-auto">
+            <div class="mt-8 flex flex-wrap items-center gap-3 w-full sm:w-auto">
               <button id="orbit-add-btn" type="button"
-                class="inline-flex items-center justify-center bg-stylo-cream text-stylo-deep font-bold text-xs sm:text-sm px-5 py-3 rounded-full transition-all duration-200 hover:scale-[1.03] active:scale-[0.97] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-stylo-cream">
+                class="inline-flex items-center justify-center bg-stylo-cream text-stylo-deep font-bold text-xs sm:text-sm px-6 py-3.5 rounded-full transition-all duration-200 hover:scale-[1.03] active:scale-[0.97] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-stylo-cream">
                 Add to Bag &mdash; GHC200
               </button>
               <button id="orbit-order-btn" type="button"
-                class="inline-flex items-center justify-center bg-white/[0.06] border border-white/15 hover:bg-white/12 text-stylo-bone font-semibold text-xs sm:text-sm px-5 py-3 rounded-full transition-colors">
+                class="inline-flex items-center justify-center bg-white/[0.06] border border-white/15 hover:bg-white/12 text-stylo-bone font-semibold text-xs sm:text-sm px-6 py-3.5 rounded-full transition-colors">
                 Order Now
               </button>
             </div>
           </div>
 
-          <!-- Center: Curved Orbital Model Stage (Transparent PNG Cutout layered cleanly on open backdrop) -->
-          <div class="order-1 lg:order-2 lg:col-span-4 relative flex flex-col items-center justify-center min-h-[280px] sm:min-h-[340px] lg:min-h-[410px]">
+          <!-- Center: Curved Orbital Model Stage (Broad Transparent Runway with Ambient Arc) -->
+          <div class="order-1 lg:order-2 lg:col-span-6 relative flex flex-col items-center justify-center min-h-[380px] sm:min-h-[470px] lg:min-h-[550px]">
+            <svg viewBox="0 0 680 340" aria-hidden="true"
+              class="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[112%] max-w-[680px] opacity-[0.16] -z-10">
+              <ellipse cx="340" cy="170" rx="310" ry="125" fill="none" stroke="url(#orbit-ring-grad)"
+                stroke-width="1.2" transform="rotate(-11 340 170)" stroke-dasharray="4 6" />
+              <defs>
+                <linearGradient id="orbit-ring-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#efe2b8" stop-opacity="0" />
+                  <stop offset="30%" stop-color="#efe2b8" stop-opacity="0.7" />
+                  <stop offset="70%" stop-color="#a3181a" stop-opacity="0.75" />
+                  <stop offset="100%" stop-color="#efe2b8" stop-opacity="0" />
+                </linearGradient>
+              </defs>
+            </svg>
             <div id="orbit-exit-wrap" class="pointer-events-none absolute inset-0 flex items-center justify-center opacity-0 z-10" aria-hidden="true">
               <img id="orbit-exit-img" src="./assets/hero-capsule.png" alt=""
-                class="w-full max-w-[320px] sm:max-w-[370px] aspect-square object-contain object-bottom portrait-bottom-fade">
+                class="w-full max-w-[360px] sm:max-w-[440px] lg:max-w-[490px] xl:max-w-[530px] aspect-square object-contain object-bottom portrait-bottom-fade">
             </div>
             <div id="orbit-active-wrap" class="relative z-20 flex flex-col items-center justify-center w-full">
               <img id="orbit-active-img" src="./assets/hero-capsule.png"
                 alt="Retired Saint 320 GSM Tee in Bone Cream / Crimson"
-                class="w-full max-w-[320px] sm:max-w-[370px] aspect-square object-contain object-bottom portrait-bottom-fade drop-shadow-[0_24px_48px_rgba(0,0,0,0.45)] select-none pointer-events-none">
+                class="w-full max-w-[360px] sm:max-w-[440px] lg:max-w-[490px] xl:max-w-[530px] aspect-square object-contain object-bottom portrait-bottom-fade drop-shadow-[0_28px_56px_rgba(0,0,0,0.48)] select-none pointer-events-none">
             </div>
-            <p id="orbit-tagline" class="relative z-20 mt-2 text-center text-xs sm:text-sm font-medium text-stylo-muted/90">
+            <p id="orbit-tagline" class="relative z-20 mt-5 text-center text-xs sm:text-sm font-medium tracking-wide text-stylo-muted/90">
               Heavyweight form, effortless drape
             </p>
           </div>
 
           <!-- Right: Price + Size Selector + Swatches + Bottom-Right Next Colorway Preview (z-30) -->
-          <div class="relative z-30 order-3 lg:col-span-4 flex flex-col items-start lg:items-end justify-between h-full gap-5">
+          <div class="relative z-30 order-3 lg:col-span-3 flex flex-col items-start lg:items-end justify-between h-full gap-8 lg:gap-10">
             <div class="w-full flex flex-col items-start lg:items-end">
-              <div class="flex items-baseline gap-2.5">
-                <p id="orbit-price" class="text-3xl sm:text-4xl font-extrabold tracking-tight text-stylo-bone">GHC200</p>
+              <div class="flex items-baseline gap-3">
+                <p id="orbit-price" class="text-3xl sm:text-4xl xl:text-[42px] font-extrabold tracking-tight text-stylo-bone">GHC200</p>
                 <p id="orbit-compare-price" class="hidden text-lg font-semibold text-stylo-muted line-through">GHC320</p>
               </div>
 
-              <div id="orbit-size-wrap" class="mt-4 w-full lg:max-w-[260px]">
-                <div class="flex items-center justify-between mb-2">
+              <div id="orbit-size-wrap" class="mt-6 w-full lg:max-w-[280px]">
+                <div class="flex items-center justify-between mb-2.5">
                   <span class="text-[11px] font-semibold uppercase tracking-wider text-stylo-muted">Choose your size</span>
                   <button id="orbit-size-guide-btn" type="button"
                     class="text-[11px] font-semibold text-stylo-cream/85 hover:text-stylo-cream underline underline-offset-4">Size guide</button>
                 </div>
-                <div id="orbit-size-group" class="flex flex-wrap lg:justify-end gap-1.5">
-                  <button type="button" data-orbit-size="XS" class="w-9 h-9 rounded-full border border-white/15 bg-white/[0.04] text-[11px] font-semibold text-stylo-muted hover:border-white/35 transition-all">XS</button>
-                  <button type="button" data-orbit-size="S" class="w-9 h-9 rounded-full border border-white/15 bg-white/[0.04] text-[11px] font-semibold text-stylo-muted hover:border-white/35 transition-all">S</button>
-                  <button type="button" data-orbit-size="M" class="w-9 h-9 rounded-full border border-stylo-cream bg-stylo-cream text-stylo-deep text-[11px] font-bold transition-all">M</button>
-                  <button type="button" data-orbit-size="L" class="w-9 h-9 rounded-full border border-white/15 bg-white/[0.04] text-[11px] font-semibold text-stylo-muted hover:border-white/35 transition-all">L</button>
-                  <button type="button" data-orbit-size="XL" class="w-9 h-9 rounded-full border border-white/15 bg-white/[0.04] text-[11px] font-semibold text-stylo-muted hover:border-white/35 transition-all">XL</button>
-                  <button type="button" data-orbit-size="XXL" class="w-9 h-9 rounded-full border border-white/15 bg-white/[0.04] text-[11px] font-semibold text-stylo-muted hover:border-white/35 transition-all">XXL</button>
+                <div id="orbit-size-group" class="flex flex-wrap lg:justify-end gap-2">
+                  <button type="button" data-orbit-size="XS" class="w-9 h-9 sm:w-10 sm:h-10 rounded-full border border-white/15 bg-white/[0.04] text-[11px] font-semibold text-stylo-muted hover:border-white/35 transition-all">XS</button>
+                  <button type="button" data-orbit-size="S" class="w-9 h-9 sm:w-10 sm:h-10 rounded-full border border-white/15 bg-white/[0.04] text-[11px] font-semibold text-stylo-muted hover:border-white/35 transition-all">S</button>
+                  <button type="button" data-orbit-size="M" class="w-9 h-9 sm:w-10 sm:h-10 rounded-full border border-stylo-cream bg-stylo-cream text-stylo-deep text-[11px] font-bold transition-all">M</button>
+                  <button type="button" data-orbit-size="L" class="w-9 h-9 sm:w-10 sm:h-10 rounded-full border border-white/15 bg-white/[0.04] text-[11px] font-semibold text-stylo-muted hover:border-white/35 transition-all">L</button>
+                  <button type="button" data-orbit-size="XL" class="w-9 h-9 sm:w-10 sm:h-10 rounded-full border border-white/15 bg-white/[0.04] text-[11px] font-semibold text-stylo-muted hover:border-white/35 transition-all">XL</button>
+                  <button type="button" data-orbit-size="XXL" class="w-9 h-9 sm:w-10 sm:h-10 rounded-full border border-white/15 bg-white/[0.04] text-[11px] font-semibold text-stylo-muted hover:border-white/35 transition-all">XXL</button>
                 </div>
               </div>
 
-              <div id="orbit-cap-fit" class="hidden mt-4 rounded-2xl bg-white/[0.05] border border-white/10 px-3.5 py-2.5 text-xs text-stylo-muted lg:text-right">
+              <div id="orbit-cap-fit" class="hidden mt-6 rounded-2xl bg-white/[0.05] border border-white/10 px-4 py-3 text-xs text-stylo-muted leading-relaxed lg:text-right">
                 <strong class="text-stylo-bone">One Size Fits Most:</strong> 55&ndash;61 cm adjustable buckle crown
               </div>
 
-              <div class="mt-4 flex flex-wrap items-center gap-2.5">
+              <div class="mt-6 flex flex-wrap items-center gap-3">
                 <span class="text-[11px] font-semibold uppercase tracking-wider text-stylo-muted mr-1">Colorways</span>
-                <button type="button" data-orbit-swatch="bone-crimson" aria-label="Orbit Bone / Crimson" class="w-6 h-6 rounded-full border border-white/30 ring-2 ring-stylo-cream ring-offset-2 ring-offset-[#100202]" style="background:#efe2b8"></button>
-                <button type="button" data-orbit-swatch="obsidian-cream" aria-label="Orbit Obsidian / Cream" class="w-6 h-6 rounded-full border border-white/30 opacity-80 hover:opacity-100" style="background:#161618"></button>
-                <button type="button" data-orbit-swatch="wine-bone" aria-label="Orbit Wine / Bone" class="w-6 h-6 rounded-full border border-white/30 opacity-80 hover:opacity-100" style="background:#5a0d0d"></button>
-                <button type="button" data-orbit-swatch="sand-crimson" aria-label="Orbit Sand / Crimson" class="w-6 h-6 rounded-full border border-white/30 opacity-80 hover:opacity-100" style="background:#cbbba0"></button>
+                <button type="button" data-orbit-swatch="bone-crimson" aria-label="Orbit Bone / Crimson" class="w-7 h-7 rounded-full border border-white/30 ring-2 ring-stylo-cream ring-offset-2 ring-offset-[#100202]" style="background:#efe2b8"></button>
+                <button type="button" data-orbit-swatch="obsidian-cream" aria-label="Orbit Obsidian / Cream" class="w-7 h-7 rounded-full border border-white/30 opacity-80 hover:opacity-100" style="background:#161618"></button>
+                <button type="button" data-orbit-swatch="wine-bone" aria-label="Orbit Wine / Bone" class="w-7 h-7 rounded-full border border-white/30 opacity-80 hover:opacity-100" style="background:#5a0d0d"></button>
+                <button type="button" data-orbit-swatch="sand-crimson" aria-label="Orbit Sand / Crimson" class="w-7 h-7 rounded-full border border-white/30 opacity-80 hover:opacity-100" style="background:#cbbba0"></button>
               </div>
             </div>
 
             <!-- Queued Bottom-Right Next Colorway Preview (Unboxed Floating Silhouette) -->
             <button id="orbit-queue-btn" type="button"
-              class="group self-end inline-flex items-center gap-3 bg-transparent border-0 p-0 opacity-85 hover:opacity-100 transition-all focus-visible:outline focus-visible:outline-2 focus-visible:outline-stylo-cream rounded-lg"
+              class="group self-end inline-flex items-center gap-4 bg-transparent border-0 p-0 mt-2 opacity-85 hover:opacity-100 transition-all focus-visible:outline focus-visible:outline-2 focus-visible:outline-stylo-cream rounded-lg"
               aria-label="Preview next colorway in orbit">
-              <div class="text-right">
+              <div class="text-right space-y-1">
                 <span class="block text-[10px] font-semibold uppercase tracking-widest text-stylo-muted">Next Up</span>
-                <span id="orbit-queue-name" class="block text-xs font-semibold text-stylo-cream">Obsidian / Cream &rarr;</span>
+                <span id="orbit-queue-name" class="block text-xs sm:text-sm font-semibold text-stylo-cream">Obsidian / Cream &rarr;</span>
               </div>
               <img id="orbit-queue-img" src="./assets/obsidian-cream.png" alt="Next colorway preview"
-                class="w-16 h-16 sm:w-20 sm:h-20 object-contain object-bottom portrait-bottom-fade opacity-90 group-hover:opacity-100 group-hover:scale-105 transition-all">
+                class="w-20 h-20 sm:w-24 sm:h-24 object-contain object-bottom portrait-bottom-fade opacity-90 group-hover:opacity-100 group-hover:scale-105 transition-all">
             </button>
           </div>
         </div>
       </div>
 
       <!-- Structured Browse Lineup Bar right above Collection Grid -->
-      <div id="lineup" class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-8 border-t border-white/10 mb-8">
+      <div id="lineup" class="flex flex-col sm:flex-row sm:items-center justify-between gap-5 pt-12 sm:pt-14 border-t border-white/10 mb-10 sm:mb-12">
         <div>
           <p class="text-[11px] font-semibold uppercase tracking-[0.2em] text-stylo-cream/80">Browse Lineup</p>
-          <h3 class="text-xl sm:text-2xl font-bold tracking-tight text-stylo-bone mt-0.5">Configure pieces &amp; sizes</h3>
+          <h3 class="text-xl sm:text-2xl font-bold tracking-tight text-stylo-bone mt-1.5">Configure pieces &amp; sizes</h3>
         </div>
         <div
-          class="inline-flex flex-wrap self-start sm:self-auto bg-white/[0.05] border border-white/10 rounded-full p-1 gap-1 backdrop-blur-xl"
+          class="inline-flex flex-wrap self-start sm:self-auto bg-white/[0.05] border border-white/10 rounded-full p-1.5 gap-1.5 backdrop-blur-xl"
           role="tablist" aria-label="Filter collection">
           <button type="button" role="tab" aria-selected="true" data-filter="all"
             class="collection-filter px-4 py-2 rounded-full text-xs font-semibold uppercase tracking-wider bg-stylo-cream text-stylo-deep transition-all duration-300">
@@ -719,18 +732,18 @@
         </div>
       </div>
 
-      <div id="collection-grid" class="grid grid-cols-1 md:grid-cols-3 gap-10 md:gap-8 lg:gap-12"></div>
+      <div id="collection-grid" class="grid grid-cols-1 md:grid-cols-3 gap-12 md:gap-10 lg:gap-14 xl:gap-16"></div>
     </section>
 
     <!-- 2. Row of Three Apple Bento Feature Cards (mobile grid-cols-1 -> md:grid-cols-3) -->
-    <section id="features" class="max-w-[1280px] mx-auto px-5 py-16 sm:px-10 sm:py-20 md:px-16 lg:px-24 lg:py-24">
-      <div class="mb-10 md:mb-12 flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+    <section id="features" class="max-w-[1440px] mx-auto px-5 py-20 sm:px-10 sm:py-24 md:px-12 lg:px-16 lg:py-28">
+      <div class="mb-12 md:mb-16 flex flex-col lg:flex-row lg:items-end justify-between gap-8">
         <div>
           <h2
             class="reveal font-bold tracking-[-0.03em] leading-[1.06] text-[clamp(30px,5vw,58px)] max-w-[16ch] text-stylo-bone">
             Two pieces. <span class="text-stylo-muted">One language.</span>
           </h2>
-          <p class="reveal mt-3 text-stylo-muted text-base sm:text-lg max-w-[46ch]" style="--reveal-delay: 80ms">
+          <p class="reveal mt-4 text-stylo-muted text-base sm:text-lg max-w-[48ch] leading-[1.7]" style="--reveal-delay: 80ms">
             Every seam on the 320 gsm heavyweight tee and every panel of the 280 gsm twill cap are tuned for comfort and
             crisp form.
           </p>
@@ -738,7 +751,7 @@
 
         <!-- Interactive Apple-style Segmented View Switcher -->
         <div
-          class="reveal inline-flex self-start lg:self-auto bg-white/[0.05] border border-white/10 rounded-full p-1 backdrop-blur-xl"
+          class="reveal inline-flex self-start lg:self-auto bg-white/[0.05] border border-white/10 rounded-full p-1.5 gap-1 backdrop-blur-xl"
           role="tablist" aria-label="Feature view">
           <button type="button" role="tab" aria-selected="true" data-tab="design"
             class="feature-tab px-4 py-2 rounded-full text-xs font-semibold uppercase tracking-wider bg-stylo-cream text-stylo-deep transition-all duration-300">
@@ -756,13 +769,13 @@
       </div>
 
       <!-- Single Row of 3 Interactive Feature Cards -->
-      <div id="cards-row" class="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-6 transition-opacity duration-300">
+      <div id="cards-row" class="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8 transition-opacity duration-300">
         <article
-          class="reveal spotlight-card group bg-gradient-to-b from-white/[0.08] to-white/[0.02] border border-white/[0.09] rounded-[28px] p-7 sm:p-8 flex flex-col justify-between transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1.5 hover:border-stylo-cream/25 hover:bg-white/[0.09] hover:shadow-[0_24px_60px_rgba(0,0,0,0.45)]"
+          class="reveal spotlight-card group bg-gradient-to-b from-white/[0.08] to-white/[0.02] border border-white/[0.09] rounded-[28px] p-8 sm:p-10 flex flex-col justify-between transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1.5 hover:border-stylo-cream/25 hover:bg-white/[0.09] hover:shadow-[0_24px_60px_rgba(0,0,0,0.45)]"
           style="--reveal-delay: 0ms">
           <div>
             <div
-              class="w-11 h-11 rounded-2xl bg-stylo-cream/10 border border-stylo-cream/20 flex items-center justify-center text-stylo-cream mb-6 transition-transform duration-500 group-hover:scale-105"
+              class="w-11 h-11 rounded-2xl bg-stylo-cream/10 border border-stylo-cream/20 flex items-center justify-center text-stylo-cream mb-7 transition-transform duration-500 group-hover:scale-105"
               aria-hidden="true">
               <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round"
@@ -771,18 +784,18 @@
             </div>
             <h3 class="card-title font-bold text-2xl sm:text-[26px] tracking-tight text-stylo-bone leading-tight">
               Structured Tee</h3>
-            <p class="card-copy mt-3 text-stylo-muted text-sm sm:text-[15px] leading-relaxed">
+            <p class="card-copy mt-4 text-stylo-muted text-sm sm:text-[15px] leading-[1.7]">
               320 gsm double-knit bone-cream organic cotton falls cleanly off the shoulders with a zero-sag ribbed crew
               collar.
             </p>
-            <div class="card-detail hidden mt-4 pt-4 border-t border-white/10 text-xs text-stylo-cream/90 space-y-1.5">
+            <div class="card-detail hidden mt-5 pt-5 border-t border-white/10 text-xs text-stylo-cream/90 space-y-2">
               <p><strong class="text-stylo-bone">Fabric:</strong> 100% combed organic interlock, enzyme pre-shrunk (0%
                 drift)</p>
               <p><strong class="text-stylo-bone">Fit:</strong> Boxy dropped shoulder, 1x1 high-recovery neck rib</p>
             </div>
           </div>
           <button type="button" aria-expanded="false"
-            class="card-toggle mt-7 flex items-center justify-between w-full text-left text-xs font-semibold uppercase tracking-widest text-stylo-cream/80 hover:text-stylo-cream transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-stylo-cream rounded">
+            class="card-toggle mt-9 flex items-center justify-between w-full text-left text-xs font-semibold uppercase tracking-widest text-stylo-cream/80 hover:text-stylo-cream transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-stylo-cream rounded">
             <span class="card-tag">Crimson raglan piping</span>
             <span
               class="card-plus inline-grid place-items-center w-6 h-6 rounded-full bg-white/10 text-stylo-cream text-sm leading-none transition-transform duration-300">+</span>
@@ -790,11 +803,11 @@
         </article>
 
         <article
-          class="reveal spotlight-card group bg-gradient-to-b from-white/[0.08] to-white/[0.02] border border-white/[0.09] rounded-[28px] p-7 sm:p-8 flex flex-col justify-between transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1.5 hover:border-stylo-cream/25 hover:bg-white/[0.09] hover:shadow-[0_24px_60px_rgba(0,0,0,0.45)]"
+          class="reveal spotlight-card group bg-gradient-to-b from-white/[0.08] to-white/[0.02] border border-white/[0.09] rounded-[28px] p-8 sm:p-10 flex flex-col justify-between transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1.5 hover:border-stylo-cream/25 hover:bg-white/[0.09] hover:shadow-[0_24px_60px_rgba(0,0,0,0.45)]"
           style="--reveal-delay: 110ms">
           <div>
             <div
-              class="w-11 h-11 rounded-2xl bg-stylo-cream/10 border border-stylo-cream/20 flex items-center justify-center text-stylo-cream mb-6 transition-transform duration-500 group-hover:scale-105"
+              class="w-11 h-11 rounded-2xl bg-stylo-cream/10 border border-stylo-cream/20 flex items-center justify-center text-stylo-cream mb-7 transition-transform duration-500 group-hover:scale-105"
               aria-hidden="true">
               <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round"
@@ -803,10 +816,10 @@
             </div>
             <h3 class="card-title font-bold text-2xl sm:text-[26px] tracking-tight text-stylo-bone leading-tight">
               6-Panel Cap</h3>
-            <p class="card-copy mt-3 text-stylo-muted text-sm sm:text-[15px] leading-relaxed">
+            <p class="card-copy mt-4 text-stylo-muted text-sm sm:text-[15px] leading-[1.7]">
               280 gsm water-repellent crimson twill crown with contrast cream brim stitching and a micro-adjust strap.
             </p>
-            <div class="card-detail hidden mt-4 pt-4 border-t border-white/10 text-xs text-stylo-cream/90 space-y-1.5">
+            <div class="card-detail hidden mt-5 pt-5 border-t border-white/10 text-xs text-stylo-cream/90 space-y-2">
               <p><strong class="text-stylo-bone">Crown:</strong> Structured 6-panel brushed twill, stitched ventilation
                 eyelets</p>
               <p><strong class="text-stylo-bone">Brim:</strong> Multi-row cream stitch with moisture-wicking sweatband
@@ -814,7 +827,7 @@
             </div>
           </div>
           <button type="button" aria-expanded="false"
-            class="card-toggle mt-7 flex items-center justify-between w-full text-left text-xs font-semibold uppercase tracking-widest text-stylo-cream/80 hover:text-stylo-cream transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-stylo-cream rounded">
+            class="card-toggle mt-9 flex items-center justify-between w-full text-left text-xs font-semibold uppercase tracking-widest text-stylo-cream/80 hover:text-stylo-cream transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-stylo-cream rounded">
             <span class="card-tag">Curved memory brim</span>
             <span
               class="card-plus inline-grid place-items-center w-6 h-6 rounded-full bg-white/10 text-stylo-cream text-sm leading-none transition-transform duration-300">+</span>
@@ -822,11 +835,11 @@
         </article>
 
         <article
-          class="reveal spotlight-card group bg-gradient-to-b from-white/[0.08] to-white/[0.02] border border-white/[0.09] rounded-[28px] p-7 sm:p-8 flex flex-col justify-between transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1.5 hover:border-stylo-cream/25 hover:bg-white/[0.09] hover:shadow-[0_24px_60px_rgba(0,0,0,0.45)]"
+          class="reveal spotlight-card group bg-gradient-to-b from-white/[0.08] to-white/[0.02] border border-white/[0.09] rounded-[28px] p-8 sm:p-10 flex flex-col justify-between transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1.5 hover:border-stylo-cream/25 hover:bg-white/[0.09] hover:shadow-[0_24px_60px_rgba(0,0,0,0.45)]"
           style="--reveal-delay: 220ms">
           <div>
             <div
-              class="w-11 h-11 rounded-2xl bg-stylo-cream/10 border border-stylo-cream/20 flex items-center justify-center text-stylo-cream mb-6 transition-transform duration-500 group-hover:scale-105"
+              class="w-11 h-11 rounded-2xl bg-stylo-cream/10 border border-stylo-cream/20 flex items-center justify-center text-stylo-cream mb-7 transition-transform duration-500 group-hover:scale-105"
               aria-hidden="true">
               <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 32 32">
                 <path d="M6 4H26V15.5C26 21.8 21.8 26.6 16 28.8C10.2 26.6 6 21.8 6 15.5V4Z" stroke-linejoin="round" />
@@ -839,11 +852,11 @@
             </div>
             <h3 class="card-title font-bold text-2xl sm:text-[26px] tracking-tight text-stylo-bone leading-tight">
               Matched Crest</h3>
-            <p class="card-copy mt-3 text-stylo-muted text-sm sm:text-[15px] leading-relaxed">
+            <p class="card-copy mt-4 text-stylo-muted text-sm sm:text-[15px] leading-[1.7]">
               High-density embroidered emblems and 18 SPI reinforced seams pair the bone tee and crimson cap into one
               durable set.
             </p>
-            <div class="card-detail hidden mt-4 pt-4 border-t border-white/10 text-xs text-stylo-cream/90 space-y-1.5">
+            <div class="card-detail hidden mt-5 pt-5 border-t border-white/10 text-xs text-stylo-cream/90 space-y-2">
               <p><strong class="text-stylo-bone">Stitching:</strong> 18 stitches-per-inch lockstitch + bar-tacked cap
                 seams</p>
               <p><strong class="text-stylo-bone">Embroidery:</strong> Raised RETIRED SAINT front crown &amp; chest crest
@@ -851,7 +864,7 @@
             </div>
           </div>
           <button type="button" aria-expanded="false"
-            class="card-toggle mt-7 flex items-center justify-between w-full text-left text-xs font-semibold uppercase tracking-widest text-stylo-cream/80 hover:text-stylo-cream transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-stylo-cream rounded">
+            class="card-toggle mt-9 flex items-center justify-between w-full text-left text-xs font-semibold uppercase tracking-widest text-stylo-cream/80 hover:text-stylo-cream transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-stylo-cream rounded">
             <span class="card-tag">Capsule 01 signature</span>
             <span
               class="card-plus inline-grid place-items-center w-6 h-6 rounded-full bg-white/10 text-stylo-cream text-sm leading-none transition-transform duration-300">+</span>
@@ -863,11 +876,11 @@
 
   <!-- 3. Structured Apple-Style Responsive Footer (mobile grid-cols-2 -> md:grid-cols-4) -->
   <footer id="footer"
-    class="max-w-[1280px] mx-auto px-5 pt-4 pb-12 sm:px-10 md:px-16 lg:px-24 text-stylo-muted text-xs">
-    <div class="border-t border-white/10 pt-8 pb-8 grid grid-cols-2 md:grid-cols-4 gap-8">
+    class="max-w-[1440px] mx-auto px-5 pt-8 pb-16 sm:px-10 md:px-12 lg:px-16 text-stylo-muted text-xs">
+    <div class="border-t border-white/10 pt-12 pb-12 grid grid-cols-2 md:grid-cols-4 gap-10 lg:gap-12">
       <div>
-        <h3 class="font-semibold text-stylo-bone mb-3">STYLO STUDIO</h3>
-        <ul class="space-y-2">
+        <h3 class="font-semibold text-stylo-bone mb-4">STYLO STUDIO</h3>
+        <ul class="space-y-3">
           <li><a href="#top" class="hover:text-stylo-cream transition-colors">Retired Saint Tees &amp; Cap</a></li>
           <li><a href="#features" data-jump-tab="care" class="hover:text-stylo-cream transition-colors">Craft &amp;
               Fit</a></li>
@@ -876,8 +889,8 @@
         </ul>
       </div>
       <div>
-        <h3 class="font-semibold text-stylo-bone mb-3">Shop Drop 01</h3>
-        <ul class="space-y-2">
+        <h3 class="font-semibold text-stylo-bone mb-4">Shop Drop 01</h3>
+        <ul class="space-y-3">
           <li><a href="#lineup" data-jump-filter="tee" class="hover:text-stylo-cream transition-colors">Shop
               T-Shirts</a></li>
           <li><a href="#lineup" data-jump-filter="cap" class="hover:text-stylo-cream transition-colors">Shop 6-Panel
@@ -887,8 +900,8 @@
         </ul>
       </div>
       <div>
-        <h3 class="font-semibold text-stylo-bone mb-3">Materials</h3>
-        <ul class="space-y-2">
+        <h3 class="font-semibold text-stylo-bone mb-4">Materials</h3>
+        <ul class="space-y-3">
           <li><a href="#features" data-jump-tab="materials" class="hover:text-stylo-cream transition-colors">320 GSM
               Knit</a></li>
           <li><a href="#features" data-jump-tab="materials" class="hover:text-stylo-cream transition-colors">280 GSM
@@ -898,8 +911,8 @@
         </ul>
       </div>
       <div>
-        <h3 class="font-semibold text-stylo-bone mb-3">Support</h3>
-        <ul class="space-y-2">
+        <h3 class="font-semibold text-stylo-bone mb-4">Support</h3>
+        <ul class="space-y-3">
           <li><button type="button" id="footer-size-guide" class="hover:text-stylo-cream transition-colors">Size
               Guide</button></li>
           <li><a href="#features" data-jump-tab="care" class="hover:text-stylo-cream transition-colors">Care
@@ -911,7 +924,7 @@
     </div>
 
     <div
-      class="border-t border-white/10 pt-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+      class="border-t border-white/10 pt-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
       <p>STYLO STUDIO IS AN APPAREL CONCEPT FOR DESIGN PURPOSES.</p>
       <div class="flex flex-wrap gap-x-5 gap-y-1">
         <a href="#top" class="hover:text-stylo-cream transition-colors">PRIVACY</a>
@@ -2133,8 +2146,8 @@
           });
           var isSingle = visibleItems.length === 1;
           collectionGrid.className = isSingle
-            ? 'grid grid-cols-1 gap-8'
-            : 'grid grid-cols-1 md:grid-cols-3 gap-10 md:gap-8 lg:gap-12';
+            ? 'grid grid-cols-1 gap-10'
+            : 'grid grid-cols-1 md:grid-cols-3 gap-12 md:gap-10 lg:gap-14 xl:gap-16';
           collectionGrid.innerHTML = '';
 
           visibleItems.forEach(function (product) {
@@ -2145,7 +2158,7 @@
             var card = document.createElement('article');
             card.setAttribute('data-product-card', product.id);
             card.className = isSingle
-              ? 'grid grid-cols-1 md:grid-cols-[1.08fr_0.92fr] gap-8 lg:gap-14 items-center'
+              ? 'grid grid-cols-1 md:grid-cols-[1.08fr_0.92fr] gap-10 lg:gap-16 items-center'
               : 'flex flex-col justify-between';
 
             var swatchButtonsHtml = Object.keys(COLORWAYS).map(function (key) {
@@ -2168,19 +2181,19 @@
                 var cls = activeSz
                   ? 'border-stylo-cream bg-stylo-cream text-stylo-deep font-bold'
                   : 'border-white/10 bg-white/[0.03] text-stylo-muted hover:border-white/30 font-semibold';
-                return '<button type="button" data-size-btn="' + sz + '" class="py-1.5 rounded-lg border text-[11px] transition-all ' + cls + '">' + sz + '</button>';
+                return '<button type="button" data-size-btn="' + sz + '" class="py-2 rounded-lg border text-[11px] transition-all ' + cls + '">' + sz + '</button>';
               }).join('');
               sizeControlsHtml = ''
-                + '<div class="mt-4">'
-                + '  <div class="flex items-center justify-between mb-1.5">'
+                + '<div class="mt-5">'
+                + '  <div class="flex items-center justify-between mb-2">'
                 + '    <span class="text-[11px] font-semibold uppercase tracking-wider text-stylo-muted">Shirt Size</span>'
                 + '    <button type="button" data-open-size-guide="true" class="text-[11px] font-semibold text-stylo-cream/85 hover:text-stylo-cream underline underline-offset-4">Size guide</button>'
                 + '  </div>'
-                + '  <div class="grid grid-cols-6 gap-1.5">' + pills + '</div>'
+                + '  <div class="grid grid-cols-6 gap-2">' + pills + '</div>'
                 + '</div>';
             } else {
               sizeControlsHtml = ''
-                + '<div class="mt-4 rounded-xl bg-white/[0.04] border border-white/[0.08] px-3 py-2 flex items-center justify-between text-[11px] text-stylo-muted">'
+                + '<div class="mt-5 rounded-xl bg-white/[0.04] border border-white/[0.08] px-3.5 py-2.5 flex items-center justify-between text-[11px] text-stylo-muted">'
                 + '  <span class="font-semibold uppercase tracking-wider text-stylo-bone">One Size</span>'
                 + '  <span>55&ndash;61 cm adjustable buckle</span>'
                 + '</div>';
@@ -2191,54 +2204,54 @@
               ? '<span class="text-xs text-stylo-muted line-through ml-1.5">' + STORE_CONFIG.currency + product.comparePrice + '</span>'
               : '';
 
-            var sizeMaxClass = isSingle ? 'max-w-[500px]' : 'max-w-[420px]';
+            var sizeMaxClass = isSingle ? 'max-w-[520px]' : 'max-w-[440px]';
             var activeSrc = isBack ? col.backImage : col.image;
             var activeAlt = isBack ? (product.name + ' back view in ' + col.name) : (product.name + ' in ' + col.name);
             var stageVisualHtml = '<img data-card-img src="' + activeSrc + '" alt="' + activeAlt + '" class="w-full h-full ' + sizeMaxClass + ' mx-auto select-none pointer-events-none ' + product.cardCrop + ' model-turn">';
 
             var rotateToggleHtml = '';
             if (hasBackPhoto) {
-              rotateToggleHtml = '<div class="mt-2.5 flex justify-center">'
+              rotateToggleHtml = '<div class="mt-3.5 flex justify-center">'
                 + '  <div class="inline-flex items-center bg-white/[0.05] border border-white/10 rounded-full p-0.5 backdrop-blur-xl">'
                 + '    <button type="button" data-rotate-view="front" aria-pressed="' + String(!isBack) + '" class="px-3 py-1 rounded-full text-[11px] font-semibold uppercase tracking-wider transition-all ' + (!isBack ? 'bg-stylo-cream text-stylo-deep' : 'text-stylo-muted hover:text-stylo-bone') + '">Front</button>'
                 + '    <button type="button" data-rotate-view="back" aria-pressed="' + String(isBack) + '" class="px-3 py-1 rounded-full text-[11px] font-semibold uppercase tracking-wider transition-all ' + (isBack ? 'bg-stylo-cream text-stylo-deep' : 'text-stylo-muted hover:text-stylo-bone') + '">&#8635; Back</button>'
                 + '  </div>'
                 + '</div>';
             } else if (product.hasSize) {
-              rotateToggleHtml = '<div class="mt-2.5 flex justify-center">'
-                + '  <span class="px-3 py-1 rounded-full bg-white/[0.03] border border-white/10 text-[10px] font-semibold uppercase tracking-wider text-stylo-muted/80">Back shoot queued</span>'
+              rotateToggleHtml = '<div class="mt-3.5 flex justify-center">'
+                + '  <span class="px-3.5 py-1.5 rounded-full bg-white/[0.03] border border-white/10 text-[10px] font-semibold uppercase tracking-wider text-stylo-muted/80">Back shoot queued</span>'
                 + '</div>';
             }
 
             var stageActionAttr = hasBackPhoto ? 'data-stage-rotate role="button" tabindex="0" title="Click or tap to rotate between front and back view"' : '';
 
             card.innerHTML = ''
-              + '<div class="flex flex-col">'
+              + '<div class="flex flex-col ' + (isSingle ? '' : 'mb-6') + '">'
               + '  <div ' + stageActionAttr + ' class="relative w-full aspect-square flex items-end justify-center ' + (hasBackPhoto ? 'cursor-pointer' : '') + '">'
               + stageVisualHtml
               + '  </div>'
               + rotateToggleHtml
               + '</div>'
-              + '<div class="flex flex-col justify-between pt-4 border-t border-white/10 ' + (isSingle ? 'md:pt-0 md:border-t-0' : '') + '">'
+              + '<div class="flex flex-col justify-between pt-5 border-t border-white/10 ' + (isSingle ? 'md:pt-0 md:border-t-0' : '') + '">'
               + '  <div>'
-              + '    <div class="flex items-center justify-between gap-2 mb-2.5">'
-              + '      <span class="px-2.5 py-0.5 rounded-full bg-stylo-cream/10 border border-stylo-cream/25 text-[10px] font-semibold uppercase tracking-widest text-stylo-cream">' + product.badge + '</span>'
+              + '    <div class="flex items-center justify-between gap-3 mb-3">'
+              + '      <span class="px-3 py-1 rounded-full bg-stylo-cream/10 border border-stylo-cream/25 text-[10px] font-semibold uppercase tracking-widest text-stylo-cream">' + product.badge + '</span>'
               + '      <span class="text-base sm:text-lg font-bold text-stylo-cream">' + STORE_CONFIG.currency + product.price + compareHtml + '</span>'
               + '    </div>'
-              + '    <h3 class="font-bold text-xl sm:text-[22px] tracking-tight text-stylo-bone leading-tight">' + product.name + '</h3>'
-              + '    <p class="mt-1.5 text-stylo-muted text-xs sm:text-sm leading-relaxed">' + product.description + '</p>'
-              + '    <div class="mt-4 pt-3.5 border-t border-white/10">'
-              + '      <div class="flex items-center justify-between gap-2 mb-2">'
+              + '    <h3 class="font-bold text-xl sm:text-[22px] tracking-tight text-stylo-bone leading-tight mb-2">' + product.name + '</h3>'
+              + '    <p class="text-stylo-muted text-xs sm:text-sm leading-[1.65]">' + product.description + '</p>'
+              + '    <div class="mt-5 pt-4 border-t border-white/10">'
+              + '      <div class="flex items-center justify-between gap-2 mb-3">'
               + '        <span data-color-name class="text-xs font-semibold text-stylo-cream">' + col.name + '</span>'
               + '        <span data-color-detail class="text-[11px] text-stylo-muted truncate">' + detailText + '</span>'
               + '      </div>'
-              + '      <div class="flex flex-wrap items-center gap-2.5">' + swatchButtonsHtml + '</div>'
+              + '      <div class="flex flex-wrap items-center gap-3">' + swatchButtonsHtml + '</div>'
               + '    </div>'
               + sizeControlsHtml
               + '  </div>'
-              + '  <div class="mt-5 flex items-center gap-2.5">'
-              + '    <button type="button" data-card-add="' + product.id + '" class="flex-1 bg-stylo-cream text-stylo-deep font-bold text-xs sm:text-sm py-3 px-4 rounded-full transition-all duration-200 hover:scale-[1.02] active:scale-[0.98] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-stylo-cream">Add to Bag &mdash; ' + STORE_CONFIG.currency + product.price + '</button>'
-              + '    <button type="button" data-card-order="' + product.id + '" class="px-4 py-3 rounded-full bg-white/[0.06] border border-white/15 hover:bg-white/12 text-xs font-semibold text-stylo-bone transition-colors">Order Now</button>'
+              + '  <div class="mt-7 flex items-center gap-3">'
+              + '    <button type="button" data-card-add="' + product.id + '" class="flex-1 bg-stylo-cream text-stylo-deep font-bold text-xs sm:text-sm py-3.5 px-4 rounded-full transition-all duration-200 hover:scale-[1.02] active:scale-[0.98] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-stylo-cream">Add to Bag &mdash; ' + STORE_CONFIG.currency + product.price + '</button>'
+              + '    <button type="button" data-card-order="' + product.id + '" class="px-5 py-3.5 rounded-full bg-white/[0.06] border border-white/15 hover:bg-white/12 text-xs font-semibold text-stylo-bone transition-colors">Order Now</button>'
               + '  </div>'
               + '</div>';
 
@@ -2509,10 +2522,10 @@
         // Interactive Orbit Showcase logic (replicating curved colorway arc + ambient stage shifts)
         var ORBIT_ORDER = ['bone-crimson', 'obsidian-cream', 'wine-bone', 'sand-crimson'];
         var ORBIT_AURAS = {
-          'bone-crimson': 'radial-gradient(46% 46% at 50% 48%, rgba(163, 24, 26, 0.22) 0%, rgba(163, 24, 26, 0.08) 44%, rgba(28, 4, 3, 0) 72%)',
-          'obsidian-cream': 'radial-gradient(46% 46% at 50% 48%, rgba(130, 130, 150, 0.14) 0%, rgba(70, 70, 82, 0.06) 44%, rgba(28, 4, 3, 0) 72%)',
-          'wine-bone': 'radial-gradient(46% 46% at 50% 48%, rgba(138, 24, 34, 0.24) 0%, rgba(90, 13, 18, 0.09) 44%, rgba(28, 4, 3, 0) 72%)',
-          'sand-crimson': 'radial-gradient(46% 46% at 50% 48%, rgba(190, 158, 120, 0.16) 0%, rgba(110, 78, 52, 0.06) 44%, rgba(28, 4, 3, 0) 72%)'
+          'bone-crimson': 'radial-gradient(54% 54% at 50% 48%, rgba(163, 24, 26, 0.24) 0%, rgba(163, 24, 26, 0.09) 46%, rgba(28, 4, 3, 0) 76%)',
+          'obsidian-cream': 'radial-gradient(54% 54% at 50% 48%, rgba(130, 130, 150, 0.16) 0%, rgba(70, 70, 82, 0.07) 46%, rgba(28, 4, 3, 0) 76%)',
+          'wine-bone': 'radial-gradient(54% 54% at 50% 48%, rgba(138, 24, 34, 0.26) 0%, rgba(90, 13, 18, 0.1) 46%, rgba(28, 4, 3, 0) 76%)',
+          'sand-crimson': 'radial-gradient(54% 54% at 50% 48%, rgba(190, 158, 120, 0.18) 0%, rgba(110, 78, 52, 0.07) 46%, rgba(28, 4, 3, 0) 76%)'
         };
 
         var orbitState = { index: 0, productId: 'tee', size: 'M' };
@@ -2608,21 +2621,21 @@
           document.querySelectorAll('[data-orbit-swatch]').forEach(function (sw) {
             var isAct = sw.getAttribute('data-orbit-swatch') === key;
             sw.className = isAct
-              ? 'w-6 h-6 rounded-full border border-white/30 ring-2 ring-stylo-cream ring-offset-2 ring-offset-[#100202] transition-all'
-              : 'w-6 h-6 rounded-full border border-white/30 opacity-80 hover:opacity-100 transition-all';
+              ? 'w-7 h-7 rounded-full border border-white/30 ring-2 ring-stylo-cream ring-offset-2 ring-offset-[#100202] transition-all'
+              : 'w-7 h-7 rounded-full border border-white/30 opacity-80 hover:opacity-100 transition-all';
           });
           document.querySelectorAll('[data-orbit-product]').forEach(function (tb) {
             var isAct = tb.getAttribute('data-orbit-product') === orbitState.productId;
             tb.setAttribute('aria-selected', String(isAct));
             tb.className = isAct
-              ? 'orbit-product-tab px-3.5 py-1.5 rounded-full text-[11px] font-semibold uppercase tracking-wider bg-stylo-cream text-stylo-deep transition-all'
-              : 'orbit-product-tab px-3.5 py-1.5 rounded-full text-[11px] font-semibold uppercase tracking-wider text-stylo-muted hover:text-stylo-bone transition-all';
+              ? 'orbit-product-tab px-4 py-2 rounded-full text-[11px] font-semibold uppercase tracking-wider bg-stylo-cream text-stylo-deep transition-all'
+              : 'orbit-product-tab px-4 py-2 rounded-full text-[11px] font-semibold uppercase tracking-wider text-stylo-muted hover:text-stylo-bone transition-all';
           });
           document.querySelectorAll('[data-orbit-size]').forEach(function (sb) {
             var isAct = sb.getAttribute('data-orbit-size') === orbitState.size;
             sb.className = isAct
-              ? 'w-9 h-9 rounded-full border border-stylo-cream bg-stylo-cream text-stylo-deep text-[11px] font-bold transition-all'
-              : 'w-9 h-9 rounded-full border border-white/15 bg-white/[0.04] text-[11px] font-semibold text-stylo-muted hover:border-white/35 transition-all';
+              ? 'w-9 h-9 sm:w-10 sm:h-10 rounded-full border border-stylo-cream bg-stylo-cream text-stylo-deep text-[11px] font-bold transition-all'
+              : 'w-9 h-9 sm:w-10 sm:h-10 rounded-full border border-white/15 bg-white/[0.04] text-[11px] font-semibold text-stylo-muted hover:border-white/35 transition-all';
           });
         }
 
