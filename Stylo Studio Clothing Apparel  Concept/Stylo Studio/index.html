@@ -1162,8 +1162,10 @@
         var STORE_CONFIG = {
           brandName: 'STYLO STUDIO',
           currency: 'GHC',
-          whatsappNumber: '233000000000', // Replace with live WhatsApp digits (country code + number, no '+' or spaces)
-          snapchatUsername: 'stylostudio', // Replace with live Snapchat username
+          whatsappNumber: '', // Optional: add raw digits (e.g. '233XXXXXXXXX') to pre-fill ?text= inside WhatsApp
+          whatsappUrl: 'https://wa.me/qr/HOYZWKLRVVCJA1',
+          snapchatUsername: '',
+          snapchatUrl: 'https://snapchat.com/t/NEuAlCVY',
           storageKey: 'stylo_studio_bag_v1'
         };
 
@@ -1362,13 +1364,21 @@
           return lines.join('\n');
         }
 
-        function buildWhatsAppUrl(phoneDigits, messageText) {
-          var digits = sanitizeDigits(phoneDigits);
+        function buildWhatsAppUrl(target, messageText) {
+          var raw = String(target || '').trim();
+          if (/^https?:\/\//i.test(raw)) {
+            return raw;
+          }
+          var digits = sanitizeDigits(raw);
           return 'https://wa.me/' + digits + '?text=' + encodeURIComponent(String(messageText || ''));
         }
 
-        function buildSnapchatUrl(username) {
-          var handle = sanitizeHandle(username);
+        function buildSnapchatUrl(target) {
+          var raw = String(target || '').trim();
+          if (/^https?:\/\//i.test(raw)) {
+            return raw;
+          }
+          var handle = sanitizeHandle(raw);
           return 'https://www.snapchat.com/add/' + encodeURIComponent(handle);
         }
 
@@ -1737,8 +1747,9 @@
             checkoutForm.classList.toggle('hidden', state.cart.length === 0);
           }
           if (placeholderNotice) {
-            var isPlaceholder = STORE_CONFIG.whatsappNumber === '233000000000' || STORE_CONFIG.snapchatUsername === 'stylostudio';
-            placeholderNotice.classList.toggle('hidden', !isPlaceholder || state.cart.length === 0);
+            var hasLiveWa = Boolean(sanitizeDigits(STORE_CONFIG.whatsappNumber) || /^https?:\/\//i.test(STORE_CONFIG.whatsappUrl || ''));
+            var hasLiveSnap = Boolean(sanitizeHandle(STORE_CONFIG.snapchatUsername) || /^https?:\/\//i.test(STORE_CONFIG.snapchatUrl || ''));
+            placeholderNotice.classList.toggle('hidden', (hasLiveWa && hasLiveSnap) || state.cart.length === 0);
           }
 
           if (state.cart.length === 0) {
@@ -2338,6 +2349,7 @@
 
         function setOrderPlatform(platform) {
           state.platform = platform === 'snapchat' ? 'snapchat' : 'whatsapp';
+          var usesRawWaDigits = Boolean(sanitizeDigits(STORE_CONFIG.whatsappNumber));
           document.querySelectorAll('.platform-pill').forEach(function (btn) {
             var isTarget = btn.getAttribute('data-platform') === state.platform;
             btn.setAttribute('aria-pressed', String(isTarget));
@@ -2346,14 +2358,20 @@
               : 'platform-pill flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl border border-white/10 bg-white/[0.03] text-stylo-muted hover:border-white/25 text-xs font-semibold transition-all';
           });
           if (platformHelperText) {
-            platformHelperText.textContent = state.platform === 'snapchat'
-              ? 'Copies your itemized order to clipboard automatically, then opens Snapchat chat so you can paste and send.'
-              : 'Opens WhatsApp with your itemized order pre-filled in chat.';
+            if (state.platform === 'snapchat') {
+              platformHelperText.textContent = 'Copies your itemized order to clipboard automatically, then opens Snapchat chat so you can paste and send.';
+            } else {
+              platformHelperText.textContent = usesRawWaDigits
+                ? 'Opens WhatsApp with your itemized order pre-filled in chat.'
+                : 'Copies your itemized order to clipboard automatically, then opens WhatsApp chat so you can paste and send.';
+            }
           }
           if (placeOrderBtn) {
-            placeOrderBtn.textContent = state.platform === 'snapchat'
-              ? 'Copy Order & Open Snapchat'
-              : 'Send Order via WhatsApp';
+            if (state.platform === 'snapchat') {
+              placeOrderBtn.textContent = 'Copy Order & Open Snapchat';
+            } else {
+              placeOrderBtn.textContent = usesRawWaDigits ? 'Send Order via WhatsApp' : 'Copy Order & Open WhatsApp';
+            }
           }
         }
 
@@ -2384,9 +2402,13 @@
           }, state.cart, STORE_CONFIG);
 
           var platform = state.platform;
+          var waTarget = sanitizeDigits(STORE_CONFIG.whatsappNumber) ? STORE_CONFIG.whatsappNumber : STORE_CONFIG.whatsappUrl;
+          var snapTarget = STORE_CONFIG.snapchatUrl || STORE_CONFIG.snapchatUsername;
           var targetUrl = platform === 'snapchat'
-            ? buildSnapchatUrl(STORE_CONFIG.snapchatUsername)
-            : buildWhatsAppUrl(STORE_CONFIG.whatsappNumber, summary);
+            ? buildSnapchatUrl(snapTarget)
+            : buildWhatsAppUrl(waTarget, summary);
+          var needsClipboardCopy = platform === 'snapchat' || !sanitizeDigits(STORE_CONFIG.whatsappNumber);
+          var platformLabel = platform === 'snapchat' ? 'Snapchat' : 'WhatsApp';
 
           if (fallbackSummary) {
             fallbackSummary.value = summary;
@@ -2394,26 +2416,26 @@
           }
           if (fallbackOpenLink) {
             fallbackOpenLink.href = targetUrl;
-            fallbackOpenLink.textContent = platform === 'snapchat' ? 'Open Snapchat' : 'Open WhatsApp';
+            fallbackOpenLink.textContent = 'Open ' + platformLabel;
           }
 
-          if (platform === 'snapchat') {
+          if (needsClipboardCopy) {
             return copyOrderText(summary).then(function (copied) {
               var win = typeof window.open === 'function' ? window.open(targetUrl, '_blank', 'noopener,noreferrer') : null;
               if (fallbackBox) fallbackBox.classList.remove('hidden');
               if (fallbackStatus) {
                 if (!win) {
                   fallbackStatus.textContent = copied
-                    ? 'Order ' + orderRef + ' copied! Popup blocked \u2014 tap Open Snapchat below and paste in chat.'
-                    : 'Popup blocked \u2014 copy the order box below, then tap Open Snapchat (' + orderRef + ').';
+                    ? 'Order ' + orderRef + ' copied! Popup blocked \u2014 tap Open ' + platformLabel + ' below and paste in chat.'
+                    : 'Popup blocked \u2014 copy the order box below, then tap Open ' + platformLabel + ' (' + orderRef + ').';
                 } else {
                   fallbackStatus.textContent = copied
-                    ? 'Order ' + orderRef + ' copied! Paste it into your Snapchat chat (or tap Open Snapchat below).'
-                    : 'Copy the order box below and paste it into your Snapchat chat (' + orderRef + ').';
+                    ? 'Order ' + orderRef + ' copied! Paste it into your ' + platformLabel + ' chat (or tap Open ' + platformLabel + ' below).'
+                    : 'Copy the order box below and paste it into your ' + platformLabel + ' chat (' + orderRef + ').';
                 }
               }
-              showToast(copied ? 'Order copied for Snapchat' : 'Order ready to copy for Snapchat');
-              return { ok: true, platform: 'snapchat', copied: copied, url: targetUrl, popupBlocked: !win, summary: summary };
+              showToast(copied ? 'Order copied for ' + platformLabel : 'Order ready to copy for ' + platformLabel);
+              return { ok: true, platform: platform, copied: copied, url: targetUrl, popupBlocked: !win, summary: summary };
             });
           }
 
@@ -2422,7 +2444,7 @@
           if (fallbackStatus) {
             fallbackStatus.textContent = waWin
               ? 'Order ' + orderRef + ' ready in WhatsApp. If it did not open automatically, tap Open WhatsApp below.'
-              : 'Popup blocked — tap Open WhatsApp below to send Order ' + orderRef + '.';
+              : 'Popup blocked \u2014 tap Open WhatsApp below to send Order ' + orderRef + '.';
           }
           showToast('Opening WhatsApp order (' + orderRef + ')');
           return Promise.resolve({ ok: true, platform: 'whatsapp', copied: false, url: targetUrl, popupBlocked: !waWin, summary: summary });
