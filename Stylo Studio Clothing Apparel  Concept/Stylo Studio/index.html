@@ -336,13 +336,13 @@
           </span>
         </a>
 
-        <!-- Desktop glass pill links: matched height, tab-aware links & ORDER trigger -->
+        <!-- Desktop glass pill links: matched height, storefront links & ORDER trigger -->
         <div
           class="hidden md:inline-flex items-center gap-0.5 lg:gap-1 h-10 lg:h-11 bg-white/[0.06] border border-white/[0.09] rounded-full px-1 lg:px-1.5 backdrop-blur-xl shrink-0">
           <a href="#top"
             class="inline-flex items-center px-2.5 py-1.5 lg:px-4 lg:py-2 rounded-full text-[11px] lg:text-xs font-semibold uppercase tracking-wider text-stylo-muted hover:bg-white/10 hover:text-stylo-bone transition-colors">DESIGN</a>
-          <a href="#features" data-jump-tab="design"
-            class="inline-flex items-center px-2.5 py-1.5 lg:px-4 lg:py-2 rounded-full text-[11px] lg:text-xs font-semibold uppercase tracking-wider text-stylo-muted hover:bg-white/10 hover:text-stylo-bone transition-colors">FEATURES</a>
+          <a href="#collection"
+            class="inline-flex items-center px-2.5 py-1.5 lg:px-4 lg:py-2 rounded-full text-[11px] lg:text-xs font-semibold uppercase tracking-wider text-stylo-muted hover:bg-white/10 hover:text-stylo-bone transition-colors">COLLECTION</a>
           <a href="#features" data-jump-tab="materials"
             class="inline-flex items-center px-2.5 py-1.5 lg:px-4 lg:py-2 rounded-full text-[11px] lg:text-xs font-semibold uppercase tracking-wider text-stylo-muted hover:bg-white/10 hover:text-stylo-bone transition-colors">CRAFT</a>
           <button type="button"
@@ -388,8 +388,8 @@
       class="hidden md:hidden absolute top-[74px] inset-x-4 z-40 rounded-2xl bg-stylo-deep/95 border border-white/10 backdrop-blur-2xl p-3 space-y-1 shadow-2xl">
       <a href="#top"
         class="block px-4 py-2.5 rounded-xl text-sm font-medium uppercase tracking-wider text-stylo-muted hover:bg-white/10 hover:text-stylo-bone transition-colors">DESIGN</a>
-      <a href="#features" data-jump-tab="design"
-        class="block px-4 py-2.5 rounded-xl text-sm font-medium uppercase tracking-wider text-stylo-muted hover:bg-white/10 hover:text-stylo-bone transition-colors">FEATURES</a>
+      <a href="#collection"
+        class="block px-4 py-2.5 rounded-xl text-sm font-medium uppercase tracking-wider text-stylo-muted hover:bg-white/10 hover:text-stylo-bone transition-colors">COLLECTION</a>
       <a href="#features" data-jump-tab="materials"
         class="block px-4 py-2.5 rounded-xl text-sm font-medium uppercase tracking-wider text-stylo-muted hover:bg-white/10 hover:text-stylo-bone transition-colors">CRAFT</a>
       <button type="button"
@@ -422,14 +422,14 @@
 
       <!-- Buttons: full-width stacked on mobile -> inline pills from sm: upward -->
       <div class="actions-enter mt-5 sm:mt-6 w-full sm:w-auto flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+        <a href="#collection"
+          class="magnetic-btn inline-flex items-center justify-center bg-stylo-cream text-stylo-deep font-semibold text-sm lg:text-base px-6 py-3 lg:px-7 lg:py-3.5 rounded-full hover:scale-[1.03] active:scale-[0.97] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-stylo-cream whitespace-nowrap">
+          Shop Collection
+        </a>
         <button id="order-btn" type="button"
-          class="open-bag magnetic-btn inline-flex items-center justify-center bg-stylo-cream text-stylo-deep font-semibold text-sm lg:text-base px-6 py-3 lg:px-7 lg:py-3.5 rounded-full hover:scale-[1.03] active:scale-[0.97] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-stylo-cream whitespace-nowrap">
+          class="open-bag magnetic-btn inline-flex items-center justify-center bg-white/[0.06] border border-white/15 hover:bg-white/12 hover:border-white/30 text-stylo-bone font-medium text-sm lg:text-base px-6 py-3 lg:px-7 lg:py-3.5 rounded-full backdrop-blur-md hover:scale-[1.02] active:scale-[0.98] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-stylo-cream whitespace-nowrap">
           Order Set - GHC300
         </button>
-        <a href="#features"
-          class="magnetic-btn inline-flex items-center justify-center bg-white/[0.06] border border-white/15 hover:bg-white/12 hover:border-white/30 text-stylo-bone font-medium text-sm lg:text-base px-6 py-3 lg:px-7 lg:py-3.5 rounded-full backdrop-blur-md hover:scale-[1.02] active:scale-[0.98] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-stylo-cream whitespace-nowrap">
-          EXPLORE CRAFT
-        </a>
       </div>
       <p id="order-status" class="mt-2.5 text-xs sm:text-sm text-stylo-cream font-medium min-h-[1.25rem]" role="status"
         aria-live="polite"></p>
@@ -465,6 +465,45 @@
   </header>
 
   <main>
+    <!-- Drop 01 Collection: T-Shirt & Cap Concepts with Live Colorways & Sizes -->
+    <section id="collection" class="max-w-[1280px] mx-auto px-5 pt-14 pb-8 sm:px-10 sm:pt-20 sm:pb-10 md:px-16 lg:px-24">
+      <div class="mb-8 md:mb-10 flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+        <div>
+          <p class="reveal text-[11px] font-semibold uppercase tracking-[0.22em] text-stylo-cream/85 mb-2.5">
+            Drop 01 &bull; Apparel Concepts
+          </p>
+          <h2 class="reveal font-bold tracking-[-0.03em] leading-[1.06] text-[clamp(30px,5vw,56px)] max-w-[18ch] text-stylo-bone">
+            Tees &amp; caps. <span class="text-stylo-muted">Four studio tones.</span>
+          </h2>
+          <p class="reveal mt-3 text-stylo-muted text-sm sm:text-base max-w-[52ch]" style="--reveal-delay: 80ms">
+            Switch colorways to preview each garment on studio models, choose your shirt size, and send your order request straight to WhatsApp or Snapchat.
+          </p>
+        </div>
+
+        <div class="reveal inline-flex flex-wrap self-start lg:self-auto bg-white/[0.05] border border-white/10 rounded-full p-1 gap-1 backdrop-blur-xl"
+          role="tablist" aria-label="Filter collection">
+          <button type="button" role="tab" aria-selected="true" data-filter="all"
+            class="collection-filter px-4 py-2 rounded-full text-xs font-semibold uppercase tracking-wider bg-stylo-cream text-stylo-deep transition-all duration-300">
+            All
+          </button>
+          <button type="button" role="tab" aria-selected="false" data-filter="tee"
+            class="collection-filter px-4 py-2 rounded-full text-xs font-semibold uppercase tracking-wider text-stylo-muted hover:text-stylo-bone transition-all duration-300">
+            T-Shirts
+          </button>
+          <button type="button" role="tab" aria-selected="false" data-filter="cap"
+            class="collection-filter px-4 py-2 rounded-full text-xs font-semibold uppercase tracking-wider text-stylo-muted hover:text-stylo-bone transition-all duration-300">
+            Caps
+          </button>
+          <button type="button" role="tab" aria-selected="false" data-filter="set"
+            class="collection-filter px-4 py-2 rounded-full text-xs font-semibold uppercase tracking-wider text-stylo-muted hover:text-stylo-bone transition-all duration-300">
+            2-Piece Sets
+          </button>
+        </div>
+      </div>
+
+      <div id="collection-grid" class="grid grid-cols-1 md:grid-cols-3 gap-5 md:gap-6"></div>
+    </section>
+
     <!-- 2. Row of Three Apple Bento Feature Cards (mobile grid-cols-1 -> md:grid-cols-3) -->
     <section id="features" class="max-w-[1280px] mx-auto px-5 py-16 sm:px-10 sm:py-20 md:px-16 lg:px-24 lg:py-24">
       <div class="mb-10 md:mb-12 flex flex-col lg:flex-row lg:items-end justify-between gap-6">
@@ -615,11 +654,11 @@
         </ul>
       </div>
       <div>
-        <h3 class="font-semibold text-stylo-bone mb-3">Features</h3>
+        <h3 class="font-semibold text-stylo-bone mb-3">Shop Drop 01</h3>
         <ul class="space-y-2">
-          <li><a href="#features" data-jump-tab="design" class="hover:text-stylo-cream transition-colors">Structured Tee</a></li>
-          <li><a href="#features" data-jump-tab="design" class="hover:text-stylo-cream transition-colors">6-Panel Cap</a></li>
-          <li><a href="#features" data-jump-tab="design" class="hover:text-stylo-cream transition-colors">Matched Crest</a></li>
+          <li><a href="#collection" data-jump-filter="tee" class="hover:text-stylo-cream transition-colors">Shop T-Shirts</a></li>
+          <li><a href="#collection" data-jump-filter="cap" class="hover:text-stylo-cream transition-colors">Shop 6-Panel Caps</a></li>
+          <li><a href="#collection" data-jump-filter="set" class="hover:text-stylo-cream transition-colors">Capsule 2-Piece Sets</a></li>
         </ul>
       </div>
       <div>
@@ -670,11 +709,11 @@
 
         <!-- Product Summary -->
         <div class="mt-4 flex items-center gap-4 bg-white/[0.04] border border-white/[0.08] rounded-2xl p-3">
-          <img src="./assets/hero-capsule.jpg" alt="RETIRED SAINT TEES and CAP"
+          <img id="bag-preview-img" src="./assets/hero-capsule.jpg" alt="RETIRED SAINT TEES and CAP"
             class="w-16 h-16 rounded-xl object-cover object-[50%_38%] shrink-0">
-          <div>
-            <p class="font-semibold text-sm text-stylo-bone">RETIRED SAINT TEES &amp; CAP</p>
-            <p id="bag-summary" class="text-xs text-stylo-muted mt-0.5">Complete 2-Piece Set &bull; Size M</p>
+          <div class="min-w-0">
+            <p class="font-semibold text-sm text-stylo-bone">RETIRED SAINT APPAREL</p>
+            <p id="bag-summary" class="text-xs text-stylo-muted mt-0.5 truncate">Complete 2-Piece Set &bull; Bone / Crimson &bull; Size M</p>
             <p id="bag-unit-price" class="text-sm font-bold text-stylo-cream mt-1">GHC300</p>
           </div>
         </div>
@@ -683,20 +722,47 @@
         <div class="mt-5">
           <p class="text-xs font-semibold uppercase tracking-wider text-stylo-muted mb-2">Select Piece</p>
           <div class="grid grid-cols-1 gap-2" id="option-group">
-            <button type="button" data-label="Complete 2-Piece Set" data-price="300" data-has-size="true"
+            <button type="button" data-product-id="set" data-label="Complete 2-Piece Set" data-price="300" data-has-size="true"
               class="option-pill flex items-center justify-between px-4 py-2.5 rounded-xl border border-stylo-cream bg-stylo-cream/10 text-stylo-bone text-xs sm:text-sm font-semibold transition-all">
               <span>Tee &amp; Cap Set</span>
               <span class="text-stylo-cream">GHC300</span>
             </button>
-            <button type="button" data-label="320 GSM Tee Only" data-price="200" data-has-size="true"
+            <button type="button" data-product-id="tee" data-label="Retired Saint 320 GSM Tee" data-price="200" data-has-size="true"
               class="option-pill flex items-center justify-between px-4 py-2.5 rounded-xl border border-white/10 bg-white/[0.03] text-stylo-muted hover:border-white/25 text-xs sm:text-sm font-medium transition-all">
               <span>Heavyweight Tee Only</span>
               <span>GHC200</span>
             </button>
-            <button type="button" data-label="RETIRED SAINT Cap Only" data-price="120" data-has-size="false"
+            <button type="button" data-product-id="cap" data-label="Retired Saint 6-Panel Cap" data-price="120" data-has-size="false"
               class="option-pill flex items-center justify-between px-4 py-2.5 rounded-xl border border-white/10 bg-white/[0.03] text-stylo-muted hover:border-white/25 text-xs sm:text-sm font-medium transition-all">
               <span>6-Panel Cap Only</span>
               <span>GHC120</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Colorway Selector -->
+        <div class="mt-5">
+          <p class="text-xs font-semibold uppercase tracking-wider text-stylo-muted mb-2">Colorway</p>
+          <div id="bag-color-group" class="grid grid-cols-2 gap-2">
+            <button type="button" data-bag-color="bone-crimson"
+              class="bag-color-pill flex items-center gap-2 px-3 py-2 rounded-xl border border-stylo-cream bg-stylo-cream/10 text-stylo-bone text-xs font-semibold transition-all">
+              <span class="w-3.5 h-3.5 rounded-full border border-white/30 shrink-0" style="background:#efe2b8"></span>
+              <span class="truncate">Bone / Crimson</span>
+            </button>
+            <button type="button" data-bag-color="obsidian-cream"
+              class="bag-color-pill flex items-center gap-2 px-3 py-2 rounded-xl border border-white/10 bg-white/[0.03] text-stylo-muted hover:border-white/25 text-xs font-medium transition-all">
+              <span class="w-3.5 h-3.5 rounded-full border border-white/30 shrink-0" style="background:#161618"></span>
+              <span class="truncate">Obsidian / Cream</span>
+            </button>
+            <button type="button" data-bag-color="wine-bone"
+              class="bag-color-pill flex items-center gap-2 px-3 py-2 rounded-xl border border-white/10 bg-white/[0.03] text-stylo-muted hover:border-white/25 text-xs font-medium transition-all">
+              <span class="w-3.5 h-3.5 rounded-full border border-white/30 shrink-0" style="background:#5a0d0d"></span>
+              <span class="truncate">Wine / Bone</span>
+            </button>
+            <button type="button" data-bag-color="sand-crimson"
+              class="bag-color-pill flex items-center gap-2 px-3 py-2 rounded-xl border border-white/10 bg-white/[0.03] text-stylo-muted hover:border-white/25 text-xs font-medium transition-all">
+              <span class="w-3.5 h-3.5 rounded-full border border-white/30 shrink-0" style="background:#cbbba0"></span>
+              <span class="truncate">Sand / Crimson</span>
             </button>
           </div>
         </div>
@@ -774,6 +840,68 @@
             <li class="text-stylo-muted/75 py-2">Your bag is empty. Select a piece above to add it.</li>
           </ul>
         </div>
+
+        <!-- Customer Details & Platform Order Redirect -->
+        <form id="checkout-form" class="hidden mt-5 pt-4 border-t border-white/10 space-y-3" novalidate>
+          <div>
+            <p class="text-xs font-semibold uppercase tracking-wider text-stylo-muted mb-2">Send Order Request</p>
+            <div class="space-y-2">
+              <input id="checkout-name" type="text" autocomplete="name" required
+                placeholder="Your full name *"
+                class="w-full rounded-xl bg-white/[0.05] border border-white/15 px-3.5 py-2.5 text-xs sm:text-sm text-stylo-bone placeholder:text-stylo-muted/60 focus:outline-none focus:border-stylo-cream">
+              <input id="checkout-contact" type="text" autocomplete="tel"
+                placeholder="Phone or Snapchat handle (optional)"
+                class="w-full rounded-xl bg-white/[0.05] border border-white/15 px-3.5 py-2.5 text-xs sm:text-sm text-stylo-bone placeholder:text-stylo-muted/60 focus:outline-none focus:border-stylo-cream">
+              <textarea id="checkout-notes" rows="2"
+                placeholder="Delivery location / landmark or note (optional)"
+                class="w-full rounded-xl bg-white/[0.05] border border-white/15 px-3.5 py-2 text-xs sm:text-sm text-stylo-bone placeholder:text-stylo-muted/60 focus:outline-none focus:border-stylo-cream resize-none"></textarea>
+            </div>
+          </div>
+
+          <div>
+            <p class="text-xs font-semibold uppercase tracking-wider text-stylo-muted mb-2">Choose Platform</p>
+            <div class="grid grid-cols-2 gap-2">
+              <button type="button" data-platform="whatsapp" aria-pressed="true"
+                class="platform-pill flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl border border-stylo-cream bg-stylo-cream/15 text-stylo-bone text-xs font-bold transition-all">
+                <span>WhatsApp</span>
+              </button>
+              <button type="button" data-platform="snapchat" aria-pressed="false"
+                class="platform-pill flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl border border-white/10 bg-white/[0.03] text-stylo-muted hover:border-white/25 text-xs font-semibold transition-all">
+                <span>Snapchat</span>
+              </button>
+            </div>
+            <p id="platform-helper-text" class="mt-1.5 text-[11px] text-stylo-muted leading-snug">
+              Opens WhatsApp with your itemized order pre-filled in chat.
+            </p>
+          </div>
+
+          <p id="checkout-error" class="text-xs font-medium text-rose-300 min-h-[1rem]" role="alert"></p>
+
+          <button id="place-order-btn" type="submit"
+            class="w-full bg-stylo-cream text-stylo-deep font-bold text-xs sm:text-sm py-3.5 rounded-full transition-all duration-200 hover:scale-[1.02] active:scale-[0.98] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-stylo-cream">
+            Send Order via WhatsApp
+          </button>
+
+          <p id="placeholder-config-notice" class="hidden text-[11px] text-stylo-cream/75 bg-white/[0.03] border border-white/10 rounded-xl px-3 py-2">
+            Owner note: update <code class="text-stylo-bone">STORE_CONFIG.whatsappNumber</code> and <code class="text-stylo-bone">snapchatUsername</code> in <code class="text-stylo-bone">index.html</code> with your live accounts before launch.
+          </p>
+
+          <div id="order-fallback-box" class="hidden rounded-2xl bg-white/[0.05] border border-stylo-cream/30 p-3.5 space-y-2.5">
+            <p id="fallback-status" class="text-xs font-semibold text-stylo-cream"></p>
+            <textarea id="fallback-summary" rows="4" readonly
+              class="w-full rounded-xl bg-black/40 border border-white/10 p-2.5 text-[11px] text-stylo-bone font-mono focus:outline-none"></textarea>
+            <div class="flex flex-wrap items-center gap-2">
+              <button id="fallback-copy-btn" type="button"
+                class="px-3.5 py-2 rounded-full bg-white/10 hover:bg-white/20 text-xs font-semibold text-stylo-bone transition-colors">
+                Copy Order Text
+              </button>
+              <a id="fallback-open-link" href="#" target="_blank" rel="noopener noreferrer"
+                class="flex-1 text-center px-3.5 py-2 rounded-full bg-stylo-cream text-stylo-deep text-xs font-bold hover:opacity-95 transition-opacity">
+                Open Chat
+              </a>
+            </div>
+          </div>
+        </form>
       </div>
 
       <!-- Bag Subtotal Footer -->
@@ -797,6 +925,228 @@
 
   <script>
       (function () {
+        var STORE_CONFIG = {
+          brandName: 'STYLO STUDIO',
+          currency: 'GHC',
+          whatsappNumber: '233000000000', // Replace with live WhatsApp digits (country code + number, no '+' or spaces)
+          snapchatUsername: 'stylostudio', // Replace with live Snapchat username
+          storageKey: 'stylo_studio_bag_v1'
+        };
+
+        var VALID_SIZES = ['XS', 'S', 'M', 'L', 'XL', 'XXL'];
+
+        var COLORWAYS = {
+          'bone-crimson': {
+            key: 'bone-crimson',
+            name: 'Bone Cream / Crimson',
+            shortName: 'Bone / Crimson',
+            swatch: '#efe2b8',
+            accent: '#a3181a',
+            teeDetail: 'Bone Cream 320 GSM + Crimson Piping',
+            capDetail: 'Crimson 280 GSM + Cream Stitch',
+            image: './assets/hero-capsule.jpg'
+          },
+          'obsidian-cream': {
+            key: 'obsidian-cream',
+            name: 'Obsidian Black / Cream',
+            shortName: 'Obsidian / Cream',
+            swatch: '#161618',
+            accent: '#efe2b8',
+            teeDetail: 'Obsidian Black 320 GSM + Cream Piping',
+            capDetail: 'Obsidian Black 280 GSM + Cream Stitch',
+            image: './assets/obsidian-cream.jpg'
+          },
+          'wine-bone': {
+            key: 'wine-bone',
+            name: 'Deep Wine / Bone',
+            shortName: 'Wine / Bone',
+            swatch: '#5a0d0d',
+            accent: '#efe2b8',
+            teeDetail: 'Deep Wine 320 GSM + Bone Piping',
+            capDetail: 'Bone Cream 280 GSM + Wine Stitch',
+            image: './assets/wine-bone.jpg'
+          },
+          'sand-crimson': {
+            key: 'sand-crimson',
+            name: 'Warm Sandstone / Crimson',
+            shortName: 'Sand / Crimson',
+            swatch: '#cbbba0',
+            accent: '#a3181a',
+            teeDetail: 'Warm Sandstone 320 GSM + Crimson Piping',
+            capDetail: 'Warm Sandstone 280 GSM + Crimson Stitch',
+            image: './assets/sand-crimson.jpg'
+          }
+        };
+
+        var CATALOG = [
+          {
+            id: 'tee',
+            category: 'tee',
+            name: 'Retired Saint 320 GSM Tee',
+            shortTitle: '320 GSM Tee Only',
+            badge: 'Heavyweight Tee',
+            price: 200,
+            comparePrice: null,
+            hasSize: true,
+            description: 'Double-knit organic cotton with contrast raglan piping, zero-sag neck rib, and embroidered chest shield crest.',
+            cardCrop: 'object-cover object-[50%_72%]',
+            defaultColorway: 'bone-crimson'
+          },
+          {
+            id: 'cap',
+            category: 'cap',
+            name: 'Retired Saint 6-Panel Cap',
+            shortTitle: '6-Panel Cap Only',
+            badge: '280 GSM Twill',
+            price: 120,
+            comparePrice: null,
+            hasSize: false,
+            description: 'Structured 6-panel water-repellent twill crown with curved RETIRED SAINT embroidery and multi-row brim stitching.',
+            cardCrop: 'object-cover object-[50%_18%]',
+            defaultColorway: 'obsidian-cream'
+          },
+          {
+            id: 'set',
+            category: 'set',
+            name: 'Capsule 01 2-Piece Set',
+            shortTitle: 'Complete 2-Piece Set',
+            badge: 'Save GHC20',
+            price: 300,
+            comparePrice: 320,
+            hasSize: true,
+            description: 'Matched 320 gsm heavyweight raglan tee and 280 gsm 6-panel twill cap styled as one cohesive daily uniform.',
+            cardCrop: 'object-cover object-[50%_42%]',
+            defaultColorway: 'wine-bone'
+          }
+        ];
+
+        function findProduct(catalog, productId) {
+          return (catalog || CATALOG).find(function (p) { return p.id === productId; }) || null;
+        }
+
+        function clampQty(n) {
+          var num = Math.floor(Number(n) || 1);
+          return Math.max(1, Math.min(20, num));
+        }
+
+        function normalizeSizeLabel(hasSize, rawSizeLabel) {
+          if (!hasSize) return 'One Size';
+          var cleaned = String(rawSizeLabel || 'Size M').trim();
+          if (cleaned.indexOf('Size ') !== 0) cleaned = 'Size ' + cleaned;
+          var code = cleaned.replace('Size ', '').toUpperCase();
+          return VALID_SIZES.indexOf(code) !== -1 ? 'Size ' + code : 'Size M';
+        }
+
+        function buildCartKey(productId, colorwayKey, sizeLabel) {
+          return String(productId) + '|' + String(colorwayKey) + '|' + String(sizeLabel);
+        }
+
+        function mergeCartItem(cart, entry, catalog, colorways) {
+          var list = Array.isArray(cart) ? cart.map(function (i) { return Object.assign({}, i); }) : [];
+          var cat = catalog || CATALOG;
+          var cols = colorways || COLORWAYS;
+          var product = findProduct(cat, entry && entry.id);
+          var colorway = cols[entry && entry.colorway];
+          if (!product || !colorway) return list;
+
+          var sizeLabel = normalizeSizeLabel(product.hasSize, entry.sizeLabel);
+          var qty = clampQty(entry.qty);
+          var key = buildCartKey(product.id, colorway.key, sizeLabel);
+          var existing = list.find(function (item) {
+            return buildCartKey(item.id, item.colorway, item.sizeLabel) === key;
+          });
+
+          if (existing) {
+            existing.qty = Math.min(20, existing.qty + qty);
+          } else {
+            list.push({
+              id: product.id,
+              name: product.name,
+              colorway: colorway.key,
+              colorwayName: colorway.name,
+              swatch: colorway.swatch,
+              sizeLabel: sizeLabel,
+              price: product.price,
+              qty: qty
+            });
+          }
+          return list;
+        }
+
+        function parseStoredCart(rawJson, catalog, colorways) {
+          if (!rawJson || typeof rawJson !== 'string') return [];
+          try {
+            var parsed = JSON.parse(rawJson);
+            if (!Array.isArray(parsed)) return [];
+            return parsed.reduce(function (acc, item) {
+              return mergeCartItem(acc, item, catalog, colorways);
+            }, []);
+          } catch (e) {
+            return [];
+          }
+        }
+
+        function sanitizeDigits(raw) {
+          return String(raw || '').replace(/\D+/g, '');
+        }
+
+        function sanitizeHandle(raw) {
+          return String(raw || '').trim().replace(/^@+/, '');
+        }
+
+        function generateOrderRef(nowMs) {
+          var num = Math.abs(Number(nowMs || Date.now())) % 9000 + 1000;
+          return '#SS-' + String(num);
+        }
+
+        function formatOrderSummary(orderRef, customer, cart, config) {
+          var cfg = config || STORE_CONFIG;
+          var cust = customer || {};
+          var name = String(cust.name || '').trim();
+          var contact = String(cust.contact || '').trim();
+          var notes = String(cust.notes || '').trim();
+          var lines = [
+            cfg.brandName + ' - ORDER REQUEST (' + orderRef + ')',
+            'Customer: ' + (name || 'Customer')
+          ];
+          if (contact) lines.push('Contact: ' + contact);
+          if (notes) lines.push('Delivery / Notes: ' + notes);
+          lines.push('----------------------------');
+          var total = 0;
+          (cart || []).forEach(function (item) {
+            var lineTotal = item.price * item.qty;
+            total += lineTotal;
+            var colName = item.colorwayName || (COLORWAYS[item.colorway] && COLORWAYS[item.colorway].name) || item.colorway;
+            lines.push(item.qty + 'x ' + item.name + ' - ' + colName + ' (' + item.sizeLabel + ') - ' + cfg.currency + lineTotal);
+          });
+          lines.push('----------------------------');
+          lines.push('Estimated Total: ' + cfg.currency + total);
+          return lines.join('\n');
+        }
+
+        function buildWhatsAppUrl(phoneDigits, messageText) {
+          var digits = sanitizeDigits(phoneDigits);
+          return 'https://wa.me/' + digits + '?text=' + encodeURIComponent(String(messageText || ''));
+        }
+
+        function buildSnapchatUrl(username) {
+          var handle = sanitizeHandle(username);
+          return 'https://www.snapchat.com/add/' + encodeURIComponent(handle);
+        }
+
+        window.StyloStorefront = {
+          STORE_CONFIG: STORE_CONFIG,
+          COLORWAYS: COLORWAYS,
+          CATALOG: CATALOG,
+          buildCartKey: buildCartKey,
+          mergeCartItem: mergeCartItem,
+          parseStoredCart: parseStoredCart,
+          generateOrderRef: generateOrderRef,
+          formatOrderSummary: formatOrderSummary,
+          buildWhatsAppUrl: buildWhatsAppUrl,
+          buildSnapchatUrl: buildSnapchatUrl
+        };
+
         var prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
         // Split each hero headline line into individual animated letters so they reveal before the portrait appears
@@ -1056,6 +1406,7 @@
         var closeBtn = document.getElementById('bag-close');
         var orderStatus = document.getElementById('order-status');
         var bagBadge = document.getElementById('bag-badge');
+        var previewImgEl = document.getElementById('bag-preview-img');
         var summaryEl = document.getElementById('bag-summary');
         var unitPriceEl = document.getElementById('bag-unit-price');
         var totalEl = document.getElementById('bag-total');
@@ -1068,17 +1419,52 @@
         var sizeGuidePanel = document.getElementById('size-guide-panel');
         var cartListEl = document.getElementById('cart-items-list');
         var clearBagBtn = document.getElementById('clear-bag-btn');
+        var checkoutForm = document.getElementById('checkout-form');
+        var checkoutName = document.getElementById('checkout-name');
+        var checkoutContact = document.getElementById('checkout-contact');
+        var checkoutNotes = document.getElementById('checkout-notes');
+        var checkoutError = document.getElementById('checkout-error');
+        var platformHelperText = document.getElementById('platform-helper-text');
+        var placeOrderBtn = document.getElementById('place-order-btn');
+        var placeholderNotice = document.getElementById('placeholder-config-notice');
+        var fallbackBox = document.getElementById('order-fallback-box');
+        var fallbackStatus = document.getElementById('fallback-status');
+        var fallbackSummary = document.getElementById('fallback-summary');
+        var fallbackCopyBtn = document.getElementById('fallback-copy-btn');
+        var fallbackOpenLink = document.getElementById('fallback-open-link');
         var lastFocusedEl = null;
 
-        var state = { label: 'Complete 2-Piece Set', price: 300, hasSize: true, size: 'M', qty: 1, cart: [] };
+        var initialSavedCart = [];
+        try {
+          if (typeof localStorage !== 'undefined') {
+            initialSavedCart = parseStoredCart(localStorage.getItem(STORE_CONFIG.storageKey), CATALOG, COLORWAYS);
+          }
+        } catch (e) {}
+
+        var state = {
+          productId: 'set',
+          colorway: 'bone-crimson',
+          label: 'Complete 2-Piece Set',
+          price: 300,
+          hasSize: true,
+          size: 'M',
+          qty: 1,
+          platform: 'whatsapp',
+          cart: initialSavedCart
+        };
 
         function syncBagUI() {
           var draftTotal = state.price * state.qty;
           var sizeLabel = state.hasSize ? 'Size ' + state.size : 'One Size';
-          summaryEl.textContent = state.label + ' \u2022 ' + sizeLabel;
-          unitPriceEl.textContent = 'GHC' + state.price;
-          qtyEl.textContent = String(state.qty);
-          confirmBtn.textContent = 'ADD TO BAG - GHC' + draftTotal;
+          var col = COLORWAYS[state.colorway] || COLORWAYS['bone-crimson'];
+          if (previewImgEl && col) {
+            previewImgEl.src = col.image;
+            previewImgEl.alt = state.label + ' in ' + col.name;
+          }
+          if (summaryEl) summaryEl.textContent = state.label + ' \u2022 ' + col.shortName + ' \u2022 ' + sizeLabel;
+          if (unitPriceEl) unitPriceEl.textContent = STORE_CONFIG.currency + state.price;
+          if (qtyEl) qtyEl.textContent = String(state.qty);
+          if (confirmBtn) confirmBtn.textContent = 'ADD TO BAG - ' + STORE_CONFIG.currency + draftTotal;
 
           if (sizeSection && capSizeNote) {
             sizeSection.classList.toggle('hidden', !state.hasSize);
@@ -1109,8 +1495,17 @@
             clearBagBtn.classList.add('hidden');
           }
 
+          if (checkoutForm) {
+            checkoutForm.classList.toggle('hidden', state.cart.length === 0);
+          }
+          if (placeholderNotice) {
+            var isPlaceholder = STORE_CONFIG.whatsappNumber === '233000000000' || STORE_CONFIG.snapchatUsername === 'stylostudio';
+            placeholderNotice.classList.toggle('hidden', !isPlaceholder || state.cart.length === 0);
+          }
+
           if (state.cart.length === 0) {
             cartListEl.innerHTML = '<li class="text-stylo-muted/75 py-2">Your bag is empty. Select a piece above to add it.</li>';
+            if (fallbackBox) fallbackBox.classList.add('hidden');
             return;
           }
 
@@ -1120,9 +1515,27 @@
             li.className = 'flex items-center justify-between gap-3 rounded-xl bg-white/[0.04] border border-white/[0.08] px-3 py-2.5';
 
             var info = document.createElement('div');
-            info.innerHTML = '<p class="font-semibold text-stylo-bone"></p><p class="text-[11px] text-stylo-muted"></p>';
-            info.firstChild.textContent = item.label + ' (' + item.sizeLabel + ')';
-            info.lastChild.textContent = 'GHC' + item.price + ' each';
+            info.className = 'min-w-0';
+            var titleRow = document.createElement('p');
+            titleRow.className = 'font-semibold text-stylo-bone flex items-center gap-2 truncate';
+            if (item.swatch) {
+              var dot = document.createElement('span');
+              dot.className = 'w-2.5 h-2.5 rounded-full border border-white/25 shrink-0';
+              dot.style.background = item.swatch;
+              titleRow.appendChild(dot);
+            }
+            var titleText = document.createElement('span');
+            titleText.className = 'truncate';
+            titleText.textContent = (item.name || item.label) + ' (' + item.sizeLabel + ')';
+            titleRow.appendChild(titleText);
+
+            var metaRow = document.createElement('p');
+            metaRow.className = 'text-[11px] text-stylo-muted truncate';
+            var colPart = item.colorwayName ? item.colorwayName + ' \u2022 ' : '';
+            metaRow.textContent = colPart + STORE_CONFIG.currency + item.price + ' each';
+
+            info.appendChild(titleRow);
+            info.appendChild(metaRow);
 
             var controls = document.createElement('div');
             controls.className = 'flex items-center gap-1.5 shrink-0';
@@ -1134,6 +1547,7 @@
             decBtn.textContent = '-';
             decBtn.addEventListener('click', function () {
               if (item.qty > 1) { item.qty--; } else { state.cart.splice(idx, 1); }
+              saveCart(state.cart);
               renderCart();
             });
 
@@ -1147,7 +1561,7 @@
             incBtn.setAttribute('aria-label', 'Increase item quantity');
             incBtn.textContent = '+';
             incBtn.addEventListener('click', function () {
-              if (item.qty < 10) { item.qty++; renderCart(); }
+              if (item.qty < 20) { item.qty++; saveCart(state.cart); renderCart(); }
             });
 
             var remBtn = document.createElement('button');
@@ -1157,6 +1571,7 @@
             remBtn.textContent = 'Remove';
             remBtn.addEventListener('click', function () {
               state.cart.splice(idx, 1);
+              saveCart(state.cart);
               renderCart();
             });
 
@@ -1225,6 +1640,7 @@
 
         document.querySelectorAll('.option-pill').forEach(function (btn) {
           btn.addEventListener('click', function () {
+            state.productId = btn.getAttribute('data-product-id') || 'set';
             state.label = btn.getAttribute('data-label');
             state.price = Number(btn.getAttribute('data-price'));
             state.hasSize = btn.getAttribute('data-has-size') !== 'false';
@@ -1232,6 +1648,17 @@
               b.className = 'option-pill flex items-center justify-between px-4 py-2.5 rounded-xl border border-white/10 bg-white/[0.03] text-stylo-muted hover:border-white/25 text-xs sm:text-sm font-medium transition-all';
             });
             btn.className = 'option-pill flex items-center justify-between px-4 py-2.5 rounded-xl border border-stylo-cream bg-stylo-cream/10 text-stylo-bone text-xs sm:text-sm font-semibold transition-all';
+            syncBagUI();
+          });
+        });
+
+        document.querySelectorAll('.bag-color-pill').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            state.colorway = btn.getAttribute('data-bag-color') || 'bone-crimson';
+            document.querySelectorAll('.bag-color-pill').forEach(function (b) {
+              b.className = 'bag-color-pill flex items-center gap-2 px-3 py-2 rounded-xl border border-white/10 bg-white/[0.03] text-stylo-muted hover:border-white/25 text-xs font-medium transition-all';
+            });
+            btn.className = 'bag-color-pill flex items-center gap-2 px-3 py-2 rounded-xl border border-stylo-cream bg-stylo-cream/10 text-stylo-bone text-xs font-semibold transition-all';
             syncBagUI();
           });
         });
@@ -1247,53 +1674,391 @@
           });
         });
 
-        document.getElementById('qty-minus').addEventListener('click', function () {
-          if (state.qty > 1) { state.qty--; syncBagUI(); }
-        });
-        document.getElementById('qty-plus').addEventListener('click', function () {
-          if (state.qty < 10) { state.qty++; syncBagUI(); }
-        });
-
-        if (clearBagBtn) {
-          clearBagBtn.addEventListener('click', function () {
-            state.cart = [];
-            drawerFeedback.textContent = 'Bag cleared.';
-            renderCart();
-          });
-        }
-
         var toastEl = document.getElementById('bag-toast');
         var toastText = document.getElementById('bag-toast-text');
         var toastTimer = null;
 
-        confirmBtn.addEventListener('click', function () {
-          var sizeLabel = state.hasSize ? 'Size ' + state.size : 'One Size';
-          var existing = state.cart.find(function (item) {
-            return item.label === state.label && item.sizeLabel === sizeLabel;
-          });
-          if (existing) {
-            existing.qty = Math.min(20, existing.qty + state.qty);
-          } else {
-            state.cart.push({ label: state.label, price: state.price, sizeLabel: sizeLabel, qty: state.qty });
-          }
+        function showToast(message) {
+          if (!toastEl || !toastText) return;
+          toastText.textContent = message;
+          toastEl.classList.remove('opacity-0', 'translate-y-4');
+          clearTimeout(toastTimer);
+          toastTimer = setTimeout(function () {
+            toastEl.classList.add('opacity-0', 'translate-y-4');
+          }, 3000);
+        }
 
+        function saveCart(nextCart) {
+          state.cart = nextCart;
+          try {
+            if (typeof localStorage !== 'undefined') {
+              localStorage.setItem(STORE_CONFIG.storageKey, JSON.stringify(state.cart));
+            }
+          } catch (e) {}
+        }
+
+        function addItemToBag(productId, colorwayKey, sizeLabel, qty) {
+          var nextCart = mergeCartItem(
+            state.cart,
+            { id: productId, colorway: colorwayKey, sizeLabel: sizeLabel, qty: qty || 1 },
+            CATALOG,
+            COLORWAYS
+          );
+          var prevLen = JSON.stringify(state.cart).length;
+          saveCart(nextCart);
           renderCart();
-          bagBadge.classList.remove('badge-pop');
-          void bagBadge.offsetWidth;
-          bagBadge.classList.add('badge-pop');
-
-          var addedTotal = state.price * state.qty;
-          drawerFeedback.textContent = 'Added ' + state.qty + 'x ' + state.label + ' (' + sizeLabel + ') - GHC' + addedTotal;
-          if (toastEl && toastText) {
-            toastText.textContent = 'Added ' + state.qty + 'x ' + state.label + ' (' + sizeLabel + ')';
-            toastEl.classList.remove('opacity-0', 'translate-y-4');
-            clearTimeout(toastTimer);
-            toastTimer = setTimeout(function () {
-              toastEl.classList.add('opacity-0', 'translate-y-4');
-            }, 3000);
+          if (bagBadge && (state.cart.length > 0 || prevLen > 2)) {
+            bagBadge.classList.remove('badge-pop');
+            void bagBadge.offsetWidth;
+            bagBadge.classList.add('badge-pop');
           }
+          var product = findProduct(CATALOG, productId);
+          var colorway = COLORWAYS[colorwayKey];
+          if (product && colorway) {
+            var resolvedSize = normalizeSizeLabel(product.hasSize, sizeLabel);
+            showToast('Added ' + clampQty(qty || 1) + 'x ' + product.name + ' - ' + colorway.shortName + ' (' + resolvedSize + ')');
+          }
+          return state.cart;
+        }
+
+        function getCart() {
+          return state.cart.map(function (i) { return Object.assign({}, i); });
+        }
+
+        // Collection cards state, colorway switcher & category filters
+        var collectionGrid = document.getElementById('collection-grid');
+        var activeFilter = 'all';
+        var cardSelections = {};
+        CATALOG.forEach(function (item) {
+          cardSelections[item.id] = { colorway: item.defaultColorway, size: 'M' };
         });
 
+        function renderCollectionGrid() {
+          if (!collectionGrid) return;
+          var visibleItems = CATALOG.filter(function (item) {
+            return activeFilter === 'all' || item.category === activeFilter;
+          });
+          var isSingle = visibleItems.length === 1;
+          collectionGrid.className = isSingle
+            ? 'grid grid-cols-1 gap-5 md:gap-6'
+            : 'grid grid-cols-1 md:grid-cols-3 gap-5 md:gap-6';
+          collectionGrid.innerHTML = '';
+
+          visibleItems.forEach(function (product) {
+            var sel = cardSelections[product.id];
+            var col = COLORWAYS[sel.colorway] || COLORWAYS[product.defaultColorway];
+            var card = document.createElement('article');
+            card.setAttribute('data-product-card', product.id);
+            card.className = isSingle
+              ? 'spotlight-card bg-gradient-to-b from-white/[0.08] to-white/[0.02] border border-white/[0.09] rounded-[28px] p-5 sm:p-7 grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8 items-center transition-all duration-300 hover:border-stylo-cream/25'
+              : 'spotlight-card bg-gradient-to-b from-white/[0.08] to-white/[0.02] border border-white/[0.09] rounded-[28px] p-5 sm:p-6 flex flex-col justify-between transition-all duration-300 hover:-translate-y-1 hover:border-stylo-cream/25 hover:shadow-[0_24px_60px_rgba(0,0,0,0.45)]';
+
+            var swatchButtonsHtml = Object.keys(COLORWAYS).map(function (key) {
+              var c = COLORWAYS[key];
+              var isSelected = c.key === col.key;
+              var ringClass = isSelected
+                ? 'ring-2 ring-stylo-cream ring-offset-2 ring-offset-[#160303] scale-105'
+                : 'opacity-80 hover:opacity-100 hover:scale-105';
+              return '<button type="button" data-swatch-btn="' + c.key + '" aria-label="Select ' + c.name + ' colorway" aria-pressed="' + String(isSelected) + '" '
+                + 'class="w-7 h-7 rounded-full border border-white/25 grid place-items-center transition-all ' + ringClass + '" '
+                + 'style="background:' + c.swatch + '">'
+                + '<span class="w-2.5 h-2.5 rounded-full border border-black/25" style="background:' + c.accent + '"></span>'
+                + '</button>';
+            }).join('');
+
+            var sizeControlsHtml = '';
+            if (product.hasSize) {
+              var pills = VALID_SIZES.map(function (sz) {
+                var activeSz = sel.size === sz;
+                var cls = activeSz
+                  ? 'border-stylo-cream bg-stylo-cream text-stylo-deep font-bold'
+                  : 'border-white/10 bg-white/[0.03] text-stylo-muted hover:border-white/30 font-semibold';
+                return '<button type="button" data-size-btn="' + sz + '" class="py-1.5 rounded-lg border text-[11px] transition-all ' + cls + '">' + sz + '</button>';
+              }).join('');
+              sizeControlsHtml = ''
+                + '<div class="mt-4">'
+                + '  <div class="flex items-center justify-between mb-1.5">'
+                + '    <span class="text-[11px] font-semibold uppercase tracking-wider text-stylo-muted">Shirt Size</span>'
+                + '    <button type="button" data-open-size-guide="true" class="text-[11px] font-semibold text-stylo-cream/85 hover:text-stylo-cream underline underline-offset-4">Size guide</button>'
+                + '  </div>'
+                + '  <div class="grid grid-cols-6 gap-1.5">' + pills + '</div>'
+                + '</div>';
+            } else {
+              sizeControlsHtml = ''
+                + '<div class="mt-4 rounded-xl bg-white/[0.04] border border-white/[0.08] px-3 py-2 flex items-center justify-between text-[11px] text-stylo-muted">'
+                + '  <span class="font-semibold uppercase tracking-wider text-stylo-bone">One Size</span>'
+                + '  <span>55&ndash;61 cm adjustable buckle</span>'
+                + '</div>';
+            }
+
+            var detailText = product.category === 'cap' ? col.capDetail : col.teeDetail;
+            var compareHtml = product.comparePrice
+              ? '<span class="text-xs text-stylo-muted line-through ml-1.5">' + STORE_CONFIG.currency + product.comparePrice + '</span>'
+              : '';
+
+            card.innerHTML = ''
+              + '<div class="relative aspect-square rounded-[22px] overflow-hidden bg-stylo-deep border border-white/[0.08]">'
+              + '  <img data-card-img src="' + col.image + '" alt="' + product.name + ' in ' + col.name + '" class="w-full h-full ' + product.cardCrop + ' transition-all duration-500">'
+              + '  <div class="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-stylo-deep/85 via-stylo-deep/30 to-transparent pointer-events-none"></div>'
+              + '  <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-stylo-deep/85 border border-white/15 text-[10px] font-semibold uppercase tracking-wider text-stylo-cream backdrop-blur-md">' + product.badge + '</span>'
+              + '  <div class="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-stylo-deep/85 border border-white/15 text-xs font-bold text-stylo-bone backdrop-blur-md">' + STORE_CONFIG.currency + product.price + compareHtml + '</div>'
+              + '</div>'
+              + '<div class="flex flex-col justify-between mt-4 ' + (isSingle ? 'md:mt-0' : '') + '">'
+              + '  <div>'
+              + '    <h3 class="font-bold text-xl sm:text-[22px] tracking-tight text-stylo-bone leading-tight">' + product.name + '</h3>'
+              + '    <p class="mt-1.5 text-stylo-muted text-xs sm:text-sm leading-relaxed">' + product.description + '</p>'
+              + '    <div class="mt-4 pt-3.5 border-t border-white/10">'
+              + '      <div class="flex items-center justify-between gap-2 mb-2">'
+              + '        <span data-color-name class="text-xs font-semibold text-stylo-cream">' + col.name + '</span>'
+              + '        <span data-color-detail class="text-[11px] text-stylo-muted truncate">' + detailText + '</span>'
+              + '      </div>'
+              + '      <div class="flex flex-wrap items-center gap-2.5">' + swatchButtonsHtml + '</div>'
+              + '    </div>'
+              + sizeControlsHtml
+              + '  </div>'
+              + '  <div class="mt-5 flex items-center gap-2.5">'
+              + '    <button type="button" data-card-add="' + product.id + '" class="flex-1 bg-stylo-cream text-stylo-deep font-bold text-xs sm:text-sm py-3 px-4 rounded-full transition-all duration-200 hover:scale-[1.02] active:scale-[0.98] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-stylo-cream">Add to Bag &mdash; ' + STORE_CONFIG.currency + product.price + '</button>'
+              + '    <button type="button" data-card-order="' + product.id + '" class="px-4 py-3 rounded-full bg-white/[0.06] border border-white/15 hover:bg-white/12 text-xs font-semibold text-stylo-bone transition-colors">Order Now</button>'
+              + '  </div>'
+              + '</div>';
+
+            collectionGrid.appendChild(card);
+
+            card.querySelectorAll('[data-swatch-btn]').forEach(function (swBtn) {
+              swBtn.addEventListener('click', function () {
+                sel.colorway = swBtn.getAttribute('data-swatch-btn');
+                renderCollectionGrid();
+              });
+            });
+
+            card.querySelectorAll('[data-size-btn]').forEach(function (szBtn) {
+              szBtn.addEventListener('click', function () {
+                sel.size = szBtn.getAttribute('data-size-btn');
+                renderCollectionGrid();
+              });
+            });
+
+            var guideBtn = card.querySelector('[data-open-size-guide]');
+            if (guideBtn) {
+              guideBtn.addEventListener('click', function () {
+                openBag(true);
+              });
+            }
+
+            var addBtn = card.querySelector('[data-card-add]');
+            if (addBtn) {
+              addBtn.addEventListener('click', function () {
+                var sizeArg = product.hasSize ? 'Size ' + sel.size : 'One Size';
+                addItemToBag(product.id, sel.colorway, sizeArg, 1);
+              });
+            }
+
+            var quickOrderBtn = card.querySelector('[data-card-order]');
+            if (quickOrderBtn) {
+              quickOrderBtn.addEventListener('click', function () {
+                var sizeArg = product.hasSize ? 'Size ' + sel.size : 'One Size';
+                addItemToBag(product.id, sel.colorway, sizeArg, 1);
+                openBag(false);
+              });
+            }
+          });
+        }
+
+        function setCollectionFilter(filterKey) {
+          activeFilter = filterKey || 'all';
+          document.querySelectorAll('.collection-filter').forEach(function (btn) {
+            var isTarget = btn.getAttribute('data-filter') === activeFilter;
+            btn.setAttribute('aria-selected', String(isTarget));
+            btn.className = isTarget
+              ? 'collection-filter px-4 py-2 rounded-full text-xs font-semibold uppercase tracking-wider bg-stylo-cream text-stylo-deep transition-all duration-300'
+              : 'collection-filter px-4 py-2 rounded-full text-xs font-semibold uppercase tracking-wider text-stylo-muted hover:text-stylo-bone transition-all duration-300';
+          });
+          renderCollectionGrid();
+        }
+
+        document.querySelectorAll('.collection-filter').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            setCollectionFilter(btn.getAttribute('data-filter'));
+          });
+        });
+
+        document.querySelectorAll('[data-jump-filter]').forEach(function (link) {
+          link.addEventListener('click', function () {
+            setCollectionFilter(link.getAttribute('data-jump-filter'));
+          });
+        });
+
+        var qtyMinusBtn = document.getElementById('qty-minus');
+        var qtyPlusBtn = document.getElementById('qty-plus');
+        if (qtyMinusBtn) {
+          qtyMinusBtn.addEventListener('click', function () {
+            if (state.qty > 1) { state.qty--; syncBagUI(); }
+          });
+        }
+        if (qtyPlusBtn) {
+          qtyPlusBtn.addEventListener('click', function () {
+            if (state.qty < 10) { state.qty++; syncBagUI(); }
+          });
+        }
+
+        if (clearBagBtn) {
+          clearBagBtn.addEventListener('click', function () {
+            saveCart([]);
+            if (drawerFeedback) drawerFeedback.textContent = 'Bag cleared.';
+            renderCart();
+          });
+        }
+
+        if (confirmBtn) {
+          confirmBtn.addEventListener('click', function () {
+            var sizeLabel = state.hasSize ? 'Size ' + state.size : 'One Size';
+            addItemToBag(state.productId || 'set', state.colorway || 'bone-crimson', sizeLabel, state.qty);
+            var addedTotal = state.price * state.qty;
+            if (drawerFeedback) {
+              drawerFeedback.textContent = 'Added ' + state.qty + 'x ' + state.label + ' (' + sizeLabel + ') - GHC' + addedTotal;
+            }
+          });
+        }
+
+        function copyOrderText(text) {
+          if (typeof navigator !== 'undefined' && navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+            return navigator.clipboard.writeText(text).then(function () {
+              return true;
+            }).catch(function () {
+              return fallbackExecCopy(text);
+            });
+          }
+          return Promise.resolve(fallbackExecCopy(text));
+        }
+
+        function fallbackExecCopy(text) {
+          try {
+            var ta = document.createElement('textarea');
+            ta.value = text;
+            ta.setAttribute('readonly', '');
+            ta.style.position = 'fixed';
+            ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.select();
+            var copied = typeof document.execCommand === 'function' ? document.execCommand('copy') : false;
+            document.body.removeChild(ta);
+            return Boolean(copied);
+          } catch (e) {
+            return false;
+          }
+        }
+
+        function setOrderPlatform(platform) {
+          state.platform = platform === 'snapchat' ? 'snapchat' : 'whatsapp';
+          document.querySelectorAll('.platform-pill').forEach(function (btn) {
+            var isTarget = btn.getAttribute('data-platform') === state.platform;
+            btn.setAttribute('aria-pressed', String(isTarget));
+            btn.className = isTarget
+              ? 'platform-pill flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl border border-stylo-cream bg-stylo-cream/15 text-stylo-bone text-xs font-bold transition-all'
+              : 'platform-pill flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl border border-white/10 bg-white/[0.03] text-stylo-muted hover:border-white/25 text-xs font-semibold transition-all';
+          });
+          if (platformHelperText) {
+            platformHelperText.textContent = state.platform === 'snapchat'
+              ? 'Copies your itemized order to clipboard automatically, then opens Snapchat chat so you can paste and send.'
+              : 'Opens WhatsApp with your itemized order pre-filled in chat.';
+          }
+          if (placeOrderBtn) {
+            placeOrderBtn.textContent = state.platform === 'snapchat'
+              ? 'Copy Order & Open Snapchat'
+              : 'Send Order via WhatsApp';
+          }
+        }
+
+        document.querySelectorAll('.platform-pill').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            setOrderPlatform(btn.getAttribute('data-platform'));
+          });
+        });
+
+        function submitOrderRequest() {
+          if (state.cart.length === 0) {
+            if (checkoutError) checkoutError.textContent = 'Add at least one piece to your bag before placing an order.';
+            return Promise.resolve({ ok: false, reason: 'empty_cart' });
+          }
+          var nameVal = checkoutName ? String(checkoutName.value || '').trim() : '';
+          if (!nameVal) {
+            if (checkoutError) checkoutError.textContent = 'Please enter your name so we can label your order request.';
+            if (checkoutName && typeof checkoutName.focus === 'function') checkoutName.focus();
+            return Promise.resolve({ ok: false, reason: 'missing_name' });
+          }
+
+          if (checkoutError) checkoutError.textContent = '';
+          var orderRef = generateOrderRef(Date.now());
+          var summary = formatOrderSummary(orderRef, {
+            name: nameVal,
+            contact: checkoutContact ? checkoutContact.value : '',
+            notes: checkoutNotes ? checkoutNotes.value : ''
+          }, state.cart, STORE_CONFIG);
+
+          var platform = state.platform;
+          var targetUrl = platform === 'snapchat'
+            ? buildSnapchatUrl(STORE_CONFIG.snapchatUsername)
+            : buildWhatsAppUrl(STORE_CONFIG.whatsappNumber, summary);
+
+          if (fallbackSummary) {
+            fallbackSummary.value = summary;
+            fallbackSummary.textContent = summary;
+          }
+          if (fallbackOpenLink) {
+            fallbackOpenLink.href = targetUrl;
+            fallbackOpenLink.textContent = platform === 'snapchat' ? 'Open Snapchat' : 'Open WhatsApp';
+          }
+
+          if (platform === 'snapchat') {
+            return copyOrderText(summary).then(function (copied) {
+              var win = typeof window.open === 'function' ? window.open(targetUrl, '_blank', 'noopener,noreferrer') : null;
+              if (fallbackBox) fallbackBox.classList.remove('hidden');
+              if (fallbackStatus) {
+                fallbackStatus.textContent = copied
+                  ? 'Order ' + orderRef + ' copied! Paste it into your Snapchat chat (or tap Open Snapchat below).'
+                  : 'Copy the order box below and paste it into your Snapchat chat (' + orderRef + ').';
+              }
+              showToast(copied ? 'Order copied for Snapchat' : 'Order ready to copy for Snapchat');
+              return { ok: true, platform: 'snapchat', copied: copied, url: targetUrl, popupBlocked: !win, summary: summary };
+            });
+          }
+
+          var waWin = typeof window.open === 'function' ? window.open(targetUrl, '_blank', 'noopener,noreferrer') : null;
+          if (fallbackBox) fallbackBox.classList.remove('hidden');
+          if (fallbackStatus) {
+            fallbackStatus.textContent = waWin
+              ? 'Order ' + orderRef + ' ready in WhatsApp. If it did not open automatically, tap Open WhatsApp below.'
+              : 'Popup blocked — tap Open WhatsApp below to send Order ' + orderRef + '.';
+          }
+          showToast('Opening WhatsApp order (' + orderRef + ')');
+          return Promise.resolve({ ok: true, platform: 'whatsapp', copied: false, url: targetUrl, popupBlocked: !waWin, summary: summary });
+        }
+
+        if (checkoutForm) {
+          checkoutForm.addEventListener('submit', function (e) {
+            e.preventDefault();
+            submitOrderRequest();
+          });
+        }
+
+        if (fallbackCopyBtn && fallbackSummary) {
+          fallbackCopyBtn.addEventListener('click', function () {
+            copyOrderText(fallbackSummary.value || fallbackSummary.textContent || '').then(function (ok) {
+              if (fallbackStatus) {
+                fallbackStatus.textContent = ok ? 'Copied order text to clipboard.' : 'Select and copy the text box above manually.';
+              }
+            });
+          });
+        }
+
+        window.StyloStorefront.addItemToBag = addItemToBag;
+        window.StyloStorefront.getCart = getCart;
+        window.StyloStorefront.setCollectionFilter = setCollectionFilter;
+        window.StyloStorefront.setOrderPlatform = setOrderPlatform;
+        window.StyloStorefront.submitOrderRequest = submitOrderRequest;
+
+        setOrderPlatform(state.platform);
+        renderCollectionGrid();
         syncBagUI();
         renderCart();
       })();
