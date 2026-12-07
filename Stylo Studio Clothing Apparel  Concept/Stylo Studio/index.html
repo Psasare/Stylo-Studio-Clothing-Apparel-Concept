@@ -638,11 +638,11 @@
               </defs>
             </svg>
             <div id="orbit-exit-wrap" class="pointer-events-none absolute inset-0 flex items-center justify-center opacity-0 z-10" aria-hidden="true">
-              <img id="orbit-exit-img" src="./assets/hero-capsule.webp" alt=""
+              <img id="orbit-exit-img" src="./assets/tee-bone-crimson.webp" alt=""
                 class="w-full max-w-[440px] sm:max-w-[520px] lg:max-w-[560px] xl:max-w-[600px] mx-auto aspect-square object-contain object-bottom portrait-bottom-fade">
             </div>
             <div id="orbit-active-wrap" class="relative z-20 flex flex-col items-center justify-center w-full">
-              <img id="orbit-active-img" src="./assets/hero-capsule.webp"
+              <img id="orbit-active-img" src="./assets/tee-bone-crimson.webp"
                 alt="Retired Saint 320 GSM Tee in Bone Cream / Crimson"
                 class="w-full max-w-[440px] sm:max-w-[520px] lg:max-w-[560px] xl:max-w-[600px] mx-auto aspect-square object-contain object-bottom portrait-bottom-fade drop-shadow-[0_28px_56px_rgba(0,0,0,0.48)] select-none pointer-events-none">
             </div>
@@ -1371,6 +1371,8 @@
             teeDetail: 'Bone Cream 320 GSM + Crimson Piping',
             capDetail: 'Crimson 280 GSM + Cream Stitch',
             image: './assets/hero-capsule.webp',
+            teeImage: './assets/tee-bone-crimson.webp',
+            capImage: './assets/cap-bone-crimson.webp',
             backImage: null
           },
           'obsidian-cream': {
@@ -1382,6 +1384,8 @@
             teeDetail: 'Obsidian Black 320 GSM + Cream Piping',
             capDetail: 'Obsidian Black 280 GSM + Cream Stitch',
             image: './assets/obsidian-cream.webp',
+            teeImage: './assets/tee-obsidian-cream.webp',
+            capImage: './assets/cap-obsidian-cream.webp',
             backImage: null
           },
           'wine-bone': {
@@ -1393,6 +1397,8 @@
             teeDetail: 'Deep Wine 320 GSM + Bone Piping',
             capDetail: 'Bone Cream 280 GSM + Wine Stitch',
             image: './assets/wine-bone.webp',
+            teeImage: './assets/tee-wine-bone.webp',
+            capImage: './assets/cap-wine-bone.webp',
             backImage: null
           },
           'sand-crimson': {
@@ -1404,6 +1410,8 @@
             teeDetail: 'Warm Sandstone 320 GSM + Crimson Piping',
             capDetail: 'Warm Sandstone 280 GSM + Crimson Stitch',
             image: './assets/sand-crimson.webp',
+            teeImage: './assets/tee-sand-crimson.webp',
+            capImage: './assets/cap-sand-crimson.webp',
             backImage: null
           }
         };
@@ -1452,6 +1460,13 @@
 
         function findProduct(catalog, productId) {
           return (catalog || CATALOG).find(function (p) { return p.id === productId; }) || null;
+        }
+
+        function resolveShowcaseImage(col, productCategory, scope) {
+          if (!col) return '';
+          if (scope === 'tee' && productCategory === 'tee' && col.teeImage) return col.teeImage;
+          if (scope === 'cap' && productCategory === 'cap' && col.capImage) return col.capImage;
+          return col.image;
         }
 
         function recommendShirtSize(heightCm, weightKg, fitPref) {
@@ -2473,7 +2488,7 @@
               : '';
 
             var sizeMaxClass = isSingle ? 'max-w-[560px]' : 'max-w-[480px] sm:max-w-[520px]';
-            var activeSrc = isBack ? col.backImage : col.image;
+            var activeSrc = isBack ? col.backImage : resolveShowcaseImage(col, product.category, activeFilter);
             var activeAlt = isBack ? (product.name + ' back view in ' + col.name) : (product.name + ' in ' + col.name);
             var stageVisualHtml = '<img data-card-img src="' + activeSrc + '" alt="' + activeAlt + '" class="w-full h-full ' + sizeMaxClass + ' mx-auto select-none pointer-events-none ' + product.cardCrop + ' model-turn">';
 
@@ -2964,14 +2979,14 @@
           }
 
           if (direction && prevColorKey && COLORWAYS[prevColorKey] && orbitExitWrap && orbitExitImg) {
-            orbitExitImg.src = COLORWAYS[prevColorKey].image;
+            orbitExitImg.src = resolveShowcaseImage(COLORWAYS[prevColorKey], product.category, product.category);
             orbitExitWrap.classList.remove('orbit-out-fwd', 'orbit-out-rev');
             void orbitExitWrap.offsetWidth;
             orbitExitWrap.classList.add(direction > 0 ? 'orbit-out-fwd' : 'orbit-out-rev');
           }
 
           if (orbitActiveImg) {
-            orbitActiveImg.src = col.image;
+            orbitActiveImg.src = resolveShowcaseImage(col, product.category, product.category);
             orbitActiveImg.alt = product.name + ' in ' + col.name;
           }
           if (orbitActiveWrap && direction) {
@@ -3290,10 +3305,14 @@
         }
         if (typeof Image === 'function') {
           Object.keys(COLORWAYS).forEach(function (k) {
-            if (COLORWAYS[k] && COLORWAYS[k].image) {
-              var preloadImg = new Image();
-              preloadImg.src = COLORWAYS[k].image;
-            }
+            var cw = COLORWAYS[k];
+            if (!cw) return;
+            [cw.image, cw.teeImage, cw.capImage].forEach(function (src) {
+              if (src) {
+                var preloadImg = new Image();
+                preloadImg.src = src;
+              }
+            });
           });
         }
         if (orbitAddBtn) {
