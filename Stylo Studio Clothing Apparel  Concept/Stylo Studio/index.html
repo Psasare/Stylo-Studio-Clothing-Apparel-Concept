@@ -972,7 +972,7 @@
             <!-- Product Summary -->
             <div class="mt-3 flex items-center gap-4 bg-white/[0.04] border border-white/[0.08] rounded-2xl p-3">
               <img id="bag-preview-img" src="./assets/hero-capsule.webp" alt="RETIRED SAINT TEES and CAP"
-                class="w-16 h-16 rounded-xl bg-stylo-deep object-cover object-[50%_38%] shrink-0">
+                class="w-16 h-16 rounded-xl bg-stylo-deep object-contain p-1 shrink-0">
               <div class="min-w-0">
                 <p class="font-semibold text-sm text-stylo-bone">RETIRED SAINT APPAREL</p>
                 <p id="bag-summary" class="text-xs text-stylo-muted mt-0.5 truncate">Complete 2-Piece Set &bull; Bone /
@@ -2012,7 +2012,7 @@
           var sizeLabel = state.hasSize ? 'Size ' + state.size : 'One Size';
           var col = COLORWAYS[state.colorway] || COLORWAYS['bone-crimson'];
           if (previewImgEl && col) {
-            previewImgEl.src = col.image;
+            previewImgEl.src = resolveShowcaseImage(col, state.productId, state.productId);
             previewImgEl.alt = state.label + ' in ' + col.name;
           }
           if (summaryEl) summaryEl.textContent = state.label + ' \u2022 ' + col.shortName + ' \u2022 ' + sizeLabel;
