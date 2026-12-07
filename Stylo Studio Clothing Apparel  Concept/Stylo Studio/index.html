@@ -639,12 +639,12 @@
             </svg>
             <div id="orbit-exit-wrap" class="pointer-events-none absolute inset-0 flex items-center justify-center opacity-0 z-10" aria-hidden="true">
               <img id="orbit-exit-img" src="./assets/tee-bone-crimson.webp" alt=""
-                class="w-full max-w-[440px] sm:max-w-[520px] lg:max-w-[560px] xl:max-w-[600px] mx-auto aspect-square object-contain object-bottom portrait-bottom-fade">
+                class="w-full max-w-[440px] sm:max-w-[520px] lg:max-w-[560px] xl:max-w-[600px] mx-auto aspect-square object-contain object-center">
             </div>
             <div id="orbit-active-wrap" class="relative z-20 flex flex-col items-center justify-center w-full">
               <img id="orbit-active-img" src="./assets/tee-bone-crimson.webp"
                 alt="Retired Saint 320 GSM Tee in Bone Cream / Crimson"
-                class="w-full max-w-[440px] sm:max-w-[520px] lg:max-w-[560px] xl:max-w-[600px] mx-auto aspect-square object-contain object-bottom portrait-bottom-fade drop-shadow-[0_28px_56px_rgba(0,0,0,0.48)] select-none pointer-events-none">
+                class="w-full max-w-[440px] sm:max-w-[520px] lg:max-w-[560px] xl:max-w-[600px] mx-auto aspect-square object-contain object-center drop-shadow-[0_28px_56px_rgba(0,0,0,0.48)] select-none pointer-events-none">
             </div>
             <p id="orbit-tagline" class="relative z-20 mt-5 text-center text-xs sm:text-sm font-medium tracking-wide text-stylo-muted/90">
               Heavyweight form, effortless drape
@@ -1460,6 +1460,12 @@
 
         function findProduct(catalog, productId) {
           return (catalog || CATALOG).find(function (p) { return p.id === productId; }) || null;
+        }
+
+        function isStandaloneShowcase(col, productCategory, scope) {
+          if (!col) return false;
+          return (scope === 'tee' && productCategory === 'tee' && Boolean(col.teeImage))
+            || (scope === 'cap' && productCategory === 'cap' && Boolean(col.capImage));
         }
 
         function resolveShowcaseImage(col, productCategory, scope) {
@@ -2489,8 +2495,10 @@
 
             var sizeMaxClass = isSingle ? 'max-w-[560px]' : 'max-w-[480px] sm:max-w-[520px]';
             var activeSrc = isBack ? col.backImage : resolveShowcaseImage(col, product.category, activeFilter);
+            var isStandaloneCard = !isBack && isStandaloneShowcase(col, product.category, activeFilter);
+            var cardCropClass = isStandaloneCard ? 'object-contain object-center' : product.cardCrop;
             var activeAlt = isBack ? (product.name + ' back view in ' + col.name) : (product.name + ' in ' + col.name);
-            var stageVisualHtml = '<img data-card-img src="' + activeSrc + '" alt="' + activeAlt + '" class="w-full h-full ' + sizeMaxClass + ' mx-auto select-none pointer-events-none ' + product.cardCrop + ' model-turn">';
+            var stageVisualHtml = '<img data-card-img src="' + activeSrc + '" alt="' + activeAlt + '" class="w-full h-full ' + sizeMaxClass + ' mx-auto select-none pointer-events-none ' + cardCropClass + ' model-turn">';
 
             var rotateToggleHtml = '';
             if (hasBackPhoto) {
@@ -2979,15 +2987,24 @@
           }
 
           if (direction && prevColorKey && COLORWAYS[prevColorKey] && orbitExitWrap && orbitExitImg) {
-            orbitExitImg.src = resolveShowcaseImage(COLORWAYS[prevColorKey], product.category, product.category);
+            var prevCol = COLORWAYS[prevColorKey];
+            var standaloneExit = isStandaloneShowcase(prevCol, product.category, product.category);
+            orbitExitImg.src = resolveShowcaseImage(prevCol, product.category, product.category);
+            orbitExitImg.classList.toggle('portrait-bottom-fade', !standaloneExit);
+            orbitExitImg.classList.toggle('object-bottom', !standaloneExit);
+            orbitExitImg.classList.toggle('object-center', standaloneExit);
             orbitExitWrap.classList.remove('orbit-out-fwd', 'orbit-out-rev');
             void orbitExitWrap.offsetWidth;
             orbitExitWrap.classList.add(direction > 0 ? 'orbit-out-fwd' : 'orbit-out-rev');
           }
 
           if (orbitActiveImg) {
+            var standaloneActive = isStandaloneShowcase(col, product.category, product.category);
             orbitActiveImg.src = resolveShowcaseImage(col, product.category, product.category);
             orbitActiveImg.alt = product.name + ' in ' + col.name;
+            orbitActiveImg.classList.toggle('portrait-bottom-fade', !standaloneActive);
+            orbitActiveImg.classList.toggle('object-bottom', !standaloneActive);
+            orbitActiveImg.classList.toggle('object-center', standaloneActive);
           }
           if (orbitActiveWrap && direction) {
             orbitActiveWrap.classList.remove('orbit-in-fwd', 'orbit-in-rev');
