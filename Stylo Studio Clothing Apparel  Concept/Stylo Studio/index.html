@@ -334,16 +334,10 @@
       100% { opacity: 0; filter: blur(10px); transform: translate3d(54%, 28%, 0) scale(0.4) rotate(3.5deg); }
     }
 
-    @keyframes orbitQueueRise {
-      0% { opacity: 0; filter: blur(6px); transform: translate3d(28px, 34px, 0) scale(0.58); }
-      100% { opacity: 0.9; filter: blur(0px); transform: translate3d(0, 0, 0) scale(1); }
-    }
-
     .orbit-in-fwd { animation: orbitArcInFwd 0.82s cubic-bezier(0.22, 1, 0.36, 1) forwards; will-change: transform, opacity; }
     .orbit-out-fwd { animation: orbitArcOutFwd 0.78s cubic-bezier(0.22, 1, 0.36, 1) forwards; will-change: transform, opacity; }
     .orbit-in-rev { animation: orbitArcInRev 0.82s cubic-bezier(0.22, 1, 0.36, 1) forwards; will-change: transform, opacity; }
     .orbit-out-rev { animation: orbitArcOutRev 0.78s cubic-bezier(0.22, 1, 0.36, 1) forwards; will-change: transform, opacity; }
-    .orbit-queue-rise { animation: orbitQueueRise 0.68s cubic-bezier(0.22, 1, 0.36, 1) forwards; will-change: transform, opacity; }
 
     @media (prefers-reduced-motion: reduce) {
 
@@ -677,8 +671,8 @@
             </div>
           </div>
 
-          <!-- Right Column: Price + Size Selector + Colorways + Centered/Docked Next Up Preview -->
-          <div class="relative z-30 order-2 lg:order-3 lg:col-span-3 flex flex-col items-center lg:items-end justify-between h-full gap-7 lg:gap-10">
+          <!-- Right Column: Price + Size Selector + Colorways -->
+          <div class="relative z-30 order-2 lg:order-3 lg:col-span-3 flex flex-col items-center lg:items-end justify-center h-full">
             <div class="w-full flex flex-col items-center lg:items-end">
               <div class="flex items-baseline justify-center lg:justify-end gap-3">
                 <p id="orbit-price" class="text-3xl sm:text-4xl xl:text-[42px] font-extrabold tracking-tight text-stylo-bone">GHC200</p>
@@ -713,18 +707,6 @@
                 <button type="button" data-orbit-swatch="sand-crimson" aria-label="Orbit Sand / Crimson" class="w-7 h-7 rounded-full border border-white/30 opacity-80 hover:opacity-100" style="background:#cbbba0"></button>
               </div>
             </div>
-
-            <!-- Queued Next Colorway Preview (Centered on mobile, docked right on desktop) -->
-            <button id="orbit-queue-btn" type="button"
-              class="group self-center lg:self-end inline-flex items-center gap-4 bg-transparent border-0 p-0 mt-2 opacity-90 hover:opacity-100 transition-all focus-visible:outline focus-visible:outline-2 focus-visible:outline-stylo-cream rounded-lg"
-              aria-label="Preview next colorway in orbit">
-              <div class="text-right space-y-1">
-                <span class="block text-[10px] font-semibold uppercase tracking-widest text-stylo-muted">Next Up</span>
-                <span id="orbit-queue-name" class="block text-xs sm:text-sm font-semibold text-stylo-cream">Obsidian / Cream &rarr;</span>
-              </div>
-              <img id="orbit-queue-img" src="./assets/obsidian-cream.webp" alt="Next colorway preview"
-                class="w-24 h-24 sm:w-28 sm:h-28 object-contain object-bottom portrait-bottom-fade opacity-90 group-hover:opacity-100 group-hover:scale-105 transition-all">
-            </button>
           </div>
         </div>
       </div>
@@ -2943,17 +2925,12 @@
         var orbitCompareEl = document.getElementById('orbit-compare-price');
         var orbitSizeWrap = document.getElementById('orbit-size-wrap');
         var orbitCapFit = document.getElementById('orbit-cap-fit');
-        var orbitQueueBtn = document.getElementById('orbit-queue-btn');
-        var orbitQueueName = document.getElementById('orbit-queue-name');
-        var orbitQueueImg = document.getElementById('orbit-queue-img');
 
         function renderOrbitShowcase(direction, prevColorKey) {
           var key = ORBIT_ORDER[orbitState.index] || 'bone-crimson';
-          var nextKey = ORBIT_ORDER[(orbitState.index + 1) % ORBIT_ORDER.length];
           var col = COLORWAYS[key];
-          var nextCol = COLORWAYS[nextKey];
           var product = findProduct(CATALOG, orbitState.productId) || CATALOG[0];
-          if (!col || !nextCol || !product) return;
+          if (!col || !product) return;
 
           if (orbitAuraEl && ORBIT_AURAS[key]) {
             orbitAuraEl.style.background = ORBIT_AURAS[key];
@@ -3001,17 +2978,6 @@
             orbitActiveWrap.classList.remove('orbit-in-fwd', 'orbit-in-rev');
             void orbitActiveWrap.offsetWidth;
             orbitActiveWrap.classList.add(direction > 0 ? 'orbit-in-fwd' : 'orbit-in-rev');
-          }
-
-          if (orbitQueueName) orbitQueueName.textContent = nextCol.shortName + ' \u2192';
-          if (orbitQueueImg) {
-            orbitQueueImg.src = nextCol.image;
-            orbitQueueImg.alt = nextCol.name + ' preview';
-            if (direction) {
-              orbitQueueImg.classList.remove('orbit-queue-rise');
-              void orbitQueueImg.offsetWidth;
-              orbitQueueImg.classList.add('orbit-queue-rise');
-            }
           }
 
           document.querySelectorAll('[data-orbit-swatch]').forEach(function (sw) {
@@ -3066,7 +3032,6 @@
 
         if (orbitPrevBtn) orbitPrevBtn.addEventListener('click', function () { orbitStep(-1); });
         if (orbitNextBtn) orbitNextBtn.addEventListener('click', function () { orbitStep(1); });
-        if (orbitQueueBtn) orbitQueueBtn.addEventListener('click', function () { orbitStep(1); });
 
         document.querySelectorAll('[data-orbit-product]').forEach(function (tb) {
           tb.addEventListener('click', function () {
