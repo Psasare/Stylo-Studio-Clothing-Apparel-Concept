@@ -621,7 +621,7 @@
             <div class="mt-8 flex flex-wrap items-center gap-3 w-full sm:w-auto">
               <button id="orbit-add-btn" type="button"
                 class="inline-flex items-center justify-center bg-stylo-cream text-stylo-deep font-bold text-xs sm:text-sm px-6 py-3.5 rounded-full transition-all duration-200 hover:scale-[1.03] active:scale-[0.97] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-stylo-cream">
-                Add to Bag &mdash; GHC200
+                Add to Bag - GHC200
               </button>
               <button id="orbit-order-btn" type="button"
                 class="inline-flex items-center justify-center bg-white/[0.06] border border-white/15 hover:bg-white/12 text-stylo-bone font-semibold text-xs sm:text-sm px-6 py-3.5 rounded-full transition-colors">
@@ -701,7 +701,7 @@
               </div>
 
               <div id="orbit-cap-fit" class="hidden mt-6 rounded-2xl bg-white/[0.05] border border-white/10 px-4 py-3 text-xs text-stylo-muted leading-relaxed lg:text-right">
-                <strong class="text-stylo-bone">One Size Fits Most:</strong> 55&ndash;61 cm adjustable buckle crown
+                <strong class="text-stylo-bone">One Size Fits Most:</strong> 55-61 cm adjustable buckle crown
               </div>
 
               <div class="mt-6 flex flex-wrap items-center gap-3">
@@ -1093,7 +1093,7 @@
             <!-- Cap One-Size Note (shown when Cap Only is selected) -->
             <div id="cap-size-note"
               class="hidden mt-4 rounded-xl bg-white/[0.04] border border-white/10 px-3.5 py-2.5 text-xs text-stylo-muted">
-              <strong class="text-stylo-bone">Fit:</strong> One size fits most (55–61 cm adjustable brushed-metal buckle
+              <strong class="text-stylo-bone">Fit:</strong> One size fits most (55-61 cm adjustable brushed-metal buckle
               strap)
             </div>
 
@@ -1311,7 +1311,7 @@
           <span>XL / XXL</span><span>128 / 134</span><span>77 / 79</span>
         </div>
         <p class="mt-4 text-[11px] text-stylo-muted/85">
-          <strong class="text-stylo-bone">6-Panel Cap:</strong> One size (55&ndash;61 cm brushed-metal adjustable strap).
+          <strong class="text-stylo-bone">6-Panel Cap:</strong> One size (55-61 cm brushed-metal adjustable strap).
         </p>
       </div>
     </div>
@@ -1804,7 +1804,7 @@
           care: [
             {
               title: 'Relaxed Boxy Fit',
-              copy: 'Dropped shoulder cut across XS–XXL; take your true size for an effortless drape or size down for closer fit.',
+              copy: 'Dropped shoulder cut across XS-XXL; take your true size for an effortless drape or size down for closer fit.',
               tag: 'True to size',
               details: ['<strong>Chest Range:</strong> 104 cm (XS) up to 134 cm (XXL)', '<strong>Styling:</strong> Slightly cropped boxy hem sits cleanly at mid-hip']
             },
@@ -1818,7 +1818,7 @@
               title: 'Cap Spot Care',
               copy: 'Brush off dust with a soft lint brush and spot-clean the sweatband with cool water to keep the crown structured.',
               tag: 'One size adjustable',
-              details: ['<strong>Sizing:</strong> Adjustable 55–61 cm crown circumference', '<strong>Storage:</strong> Store upright away from direct heat to keep brim curve']
+              details: ['<strong>Sizing:</strong> Adjustable 55-61 cm crown circumference', '<strong>Storage:</strong> Store upright away from direct heat to keep brim curve']
             }
           ]
         };
@@ -2473,7 +2473,7 @@
               sizeControlsHtml = ''
                 + '<div class="mt-5 rounded-xl bg-white/[0.04] border border-white/[0.08] px-3.5 py-2.5 flex items-center justify-between text-[11px] text-stylo-muted">'
                 + '  <span class="font-semibold uppercase tracking-wider text-stylo-bone">One Size</span>'
-                + '  <span>55&ndash;61 cm adjustable buckle</span>'
+                + '  <span>55-61 cm adjustable buckle</span>'
                 + '</div>';
             }
 
@@ -2538,7 +2538,7 @@
               + sizeControlsHtml
               + '  </div>'
               + '  <div class="mt-7 flex items-center gap-3">'
-              + '    <button type="button" data-card-add="' + product.id + '" class="flex-1 bg-stylo-cream text-stylo-deep font-bold text-xs sm:text-sm py-3.5 px-4 rounded-full transition-all duration-200 hover:scale-[1.02] active:scale-[0.98] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-stylo-cream">Add to Bag &mdash; ' + STORE_CONFIG.currency + product.price + '</button>'
+              + '    <button type="button" data-card-add="' + product.id + '" class="flex-1 bg-stylo-cream text-stylo-deep font-bold text-xs sm:text-sm py-3.5 px-4 rounded-full transition-all duration-200 hover:scale-[1.02] active:scale-[0.98] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-stylo-cream">Add to Bag - ' + STORE_CONFIG.currency + product.price + '</button>'
               + '    <button type="button" data-card-order="' + product.id + '" class="px-5 py-3.5 rounded-full bg-white/[0.06] border border-white/15 hover:bg-white/12 text-xs font-semibold text-stylo-bone transition-colors">Order Now</button>'
               + '  </div>'
               + '</div>';
@@ -2770,8 +2770,8 @@
               if (fallbackStatus) {
                 if (!win) {
                   fallbackStatus.textContent = copied
-                    ? 'Order ' + orderRef + ' copied! Popup blocked \u2014 tap Open ' + platformLabel + ' below and paste in chat.'
-                    : 'Popup blocked \u2014 copy the order box below, then tap Open ' + platformLabel + ' (' + orderRef + ').';
+                    ? 'Order ' + orderRef + ' copied! Popup blocked - tap Open ' + platformLabel + ' below and paste in chat.'
+                    : 'Popup blocked - copy the order box below, then tap Open ' + platformLabel + ' (' + orderRef + ').';
                 } else {
                   fallbackStatus.textContent = copied
                     ? 'Order ' + orderRef + ' copied! Paste it into your ' + platformLabel + ' chat (or tap Open ' + platformLabel + ' below).'
@@ -2789,7 +2789,7 @@
           if (fallbackStatus) {
             fallbackStatus.textContent = waWin
               ? 'Order ' + orderRef + ' ready in WhatsApp. If it did not open automatically, tap Open WhatsApp below.'
-              : 'Popup blocked \u2014 tap Open WhatsApp below to send Order ' + orderRef + '.';
+              : 'Popup blocked - tap Open WhatsApp below to send Order ' + orderRef + '.';
           }
           showToast('Opening WhatsApp order (' + orderRef + ')');
           return Promise.resolve({ ok: true, platform: 'whatsapp', copied: false, url: targetUrl, popupBlocked: !waWin, summary: summary });
@@ -2978,7 +2978,7 @@
             orbitCompareEl.classList.toggle('hidden', !product.comparePrice);
           }
           if (orbitAddBtn) {
-            orbitAddBtn.textContent = 'Add to Bag \u2014 ' + STORE_CONFIG.currency + product.price;
+            orbitAddBtn.textContent = 'Add to Bag - ' + STORE_CONFIG.currency + product.price;
           }
           if (orbitSizeWrap && orbitCapFit) {
             orbitSizeWrap.classList.toggle('hidden', !product.hasSize);
